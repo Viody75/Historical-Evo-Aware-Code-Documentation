@@ -1,0 +1,54 @@
+{
+  "artifactType": "pre-modification-baseline",
+  "auditDate": "2026-12-01",
+  "timezone": "Asia/Makassar",
+  "branch": "master",
+  "commitSha": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+  "commitShortSha": "b2bcec6",
+  "commitDate": "2026-11-16T11:45:17+08:00",
+  "commitSubject": "feat: Implement Rationale Evaluation Service for quantitative assessment of generated PR rationales",
+  "workingTreeAtAudit": {
+    "clean": false,
+    "preExistingUntracked": [
+      "docs/4-plus-1-architecture-view-model.md"
+    ]
+  },
+  "runtime": {
+    "node": "24.7.0",
+    "npm": "11.5.1",
+    "python": "3.14.0",
+    "git": "2.47.0"
+  },
+  "frameworks": {
+    "next": "16.2.4",
+    "react": "19.2.4",
+    "reactDom": "19.2.4",
+    "typescript": "^5",
+    "pg": "^8.23.0",
+    "d3": "^7.9.0"
+  },
+  "configuredEnvironmentKeys": [
+    "GITHUB_TOKEN",
+    "OPENAI_API_KEY",
+    "NEW_OPENAI_API_KEY",
+    "INGESTION_TRIGGER_SECRET",
+    "DATABASE_URL",
+    "DATABASE_URL_UNPOOLED",
+    "NEON_BRANCH",
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_ENDPOINT_URL_S3",
+    "AWS_REGION"
+  ],
+  "storedSnapshotsObserved": [
+    "microsoft-vscode-2026-11-10T05-55-09-991Z",
+    "nodejs-node-2026-11-10T07-51-21-865Z",
+    "vercel-next-js-2026-11-10T08-05-29-044Z"
+  ],
+  "notes": [
+    "Environment values were not exported.",
+    "Stored snapshots and summaries predate this revision task.",
+    "No automated unit or integration test suite existed at baseline."
+  ]
+}
+

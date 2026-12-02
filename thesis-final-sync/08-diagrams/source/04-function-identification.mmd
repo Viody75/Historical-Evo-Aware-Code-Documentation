@@ -1,0 +1,7 @@
+flowchart TD
+  P[Unified patch] --> H[Parse hunks and line ranges]
+  H --> C{Callable signature?}
+  C -->|one supported candidate| M[Mapped function change]
+  C -->|ambiguous or absent| U[Unresolved]
+  C -->|non-source/module-only| O[Outside function]
+  M --> V[Before/after versions]

@@ -456,6 +456,13 @@ export class GitHubIngestionService {
         createdAt: comment.created_at,
         url: comment.html_url,
         body: comment.body,
+        path: comment.path,
+        commitSha: comment.commit_id,
+        originalCommitSha: comment.original_commit_id,
+        diffHunk: comment.diff_hunk,
+        line: comment.line,
+        originalLine: comment.original_line,
+        side: comment.side,
       })),
     ].sort(
       (left, right) =>

@@ -1,0 +1,41 @@
+{
+  "artifactType": "baseline-and-post-revision-implementation-inventory",
+  "scopeNote": "items[] preserves the pre-revision baseline. postRevisionItems[] is the current implemented status.",
+  "statusVocabulary": [
+    "IMPLEMENTED_AND_VERIFIED",
+    "IMPLEMENTED_NOT_VERIFIED",
+    "PARTIALLY_IMPLEMENTED",
+    "NOT_IMPLEMENTED_AT_BASELINE",
+    "IMPLEMENTED_AND_VERIFIED_HEURISTICALLY",
+    "IMPLEMENTED_AND_VERIFIED_LIMITED",
+    "NOT_APPLICABLE"
+  ],
+  "items": [
+    {"id":"AUD-01","name":"GitHub acquisition","status":"IMPLEMENTED_NOT_VERIFIED","source":["app/history-viewer/lib/GitHubHistoryApi.ts","app/history-viewer/server/GitHubIngestionService.ts"]},
+    {"id":"AUD-02","name":"Historical normalization","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/types.ts","storage/history-snapshots/*/history/history.json"]},
+    {"id":"AUD-03","name":"Snapshot generation","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/server/SnapshotWorkspaceStore.ts","storage/history-snapshots/*/metadata.json"]},
+    {"id":"AUD-04","name":"Deterministic metrics and size","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/lib/issueAnalysis.ts"]},
+    {"id":"AUD-05","name":"Change classification","status":"PARTIALLY_IMPLEMENTED","source":["app/history-viewer/lib/issueAnalysis.ts","app/history-viewer/lib/changeSignificanceRules.ts"]},
+    {"id":"AUD-06","name":"Per-instance seed identity","status":"NOT_IMPLEMENTED_AT_BASELINE","source":["app/history-viewer/lib/issueAnalysis.ts"]},
+    {"id":"AUD-07","name":"Function identification","status":"NOT_IMPLEMENTED_AT_BASELINE","source":[]},
+    {"id":"AUD-08","name":"Function lineage","status":"NOT_IMPLEMENTED_AT_BASELINE","source":[]},
+    {"id":"AUD-09","name":"PostgreSQL persistence","status":"IMPLEMENTED_NOT_VERIFIED","source":["app/history-viewer/server/PostgresHistoryStore.ts"]},
+    {"id":"AUD-10","name":"Temporal lexical retrieval","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/server/PostgresHistoryStore.ts","storage/history-snapshots/*/history/summary/index.json"]},
+    {"id":"AUD-11","name":"LLM structured generation","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/server/SnapshotSummaryService.ts","storage/history-snapshots/*/history/summary/index.json"]},
+    {"id":"AUD-12","name":"Evidence reference validity","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/server/SnapshotSummaryService.ts"]},
+    {"id":"AUD-13","name":"Evidence semantic support","status":"PARTIALLY_IMPLEMENTED","source":["app/history-viewer/server/RationaleEvaluationService.ts","scripts/evaluate-rationales.py"]},
+    {"id":"AUD-14","name":"Historical visualization","status":"IMPLEMENTED_NOT_VERIFIED","source":["app/history-viewer/components/HistorySnapshotViewer.tsx","app/history-viewer/components/EvolutionTimelineViewer.tsx"]},
+    {"id":"AUD-15","name":"CI/CD trigger integration","status":"PARTIALLY_IMPLEMENTED","source":["app/api/ingestion/trigger/route.ts","app/api/webhook/route.ts"]},
+    {"id":"AUD-16","name":"Automated functional tests","status":"NOT_IMPLEMENTED_AT_BASELINE","source":[]}
+  ],
+  "postRevisionItems": [
+    {"id":"REV-01","name":"Per-instance seed identity","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/lib/issueAnalysis.ts","tests/function-granularity.test.ts"]},
+    {"id":"REV-02","name":"Function identification","status":"IMPLEMENTED_AND_VERIFIED_HEURISTICALLY","source":["app/history-viewer/lib/functionGranularity.ts","tests/function-granularity.test.ts"]},
+    {"id":"REV-03","name":"Function before/after version objects","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/types.ts","app/history-viewer/lib/functionGranularity.ts"]},
+    {"id":"REV-04","name":"Function hunk and range mapping","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/lib/functionGranularity.ts","thesis-revision-sync/04-real-case-study/function-change-mapping.json"]},
+    {"id":"REV-05","name":"Cross-PR function lineage","status":"IMPLEMENTED_AND_VERIFIED_LIMITED","source":["app/history-viewer/lib/functionGranularity.ts","tests/function-granularity.test.ts"]},
+    {"id":"REV-06","name":"Developer function visualization","status":"IMPLEMENTED_AND_VERIFIED","source":["app/history-viewer/components/FunctionEvolutionExplorer.tsx","app/history-viewer/components/HistorySnapshotViewer.tsx"]},
+    {"id":"REV-07","name":"Automated functional tests","status":"IMPLEMENTED_AND_VERIFIED","source":["tests/function-granularity.test.ts","thesis-revision-sync/05-testing-evidence/test-execution.log"]}
+  ]
+}
+

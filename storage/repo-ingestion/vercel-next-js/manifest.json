@@ -1,0 +1,82 @@
+{
+  "repo": "vercel/next.js",
+  "createdAt": "2026-12-01T16:34:51.139Z",
+  "updatedAt": "2026-12-01T17:09:39.315Z",
+  "batchSize": 3,
+  "processedIssueNumbers": [
+    100612,
+    101540,
+    101978
+  ],
+  "totalIssues": 3,
+  "backfill": {
+    "page": 1,
+    "hasMore": true
+  },
+  "forward": {
+    "lastMergedAt": "2026-11-11T06:52:03Z"
+  },
+  "runs": [
+    {
+      "id": "vercel-next.js-2026-12-01T17-09-18-468Z",
+      "repo": "vercel/next.js",
+      "mode": "issue",
+      "status": "completed",
+      "startedAt": "2026-12-01T17:09:18.468Z",
+      "batchSize": 3,
+      "issueNumbers": [
+        101540
+      ],
+      "generatedSummary": false,
+      "completedAt": "2026-12-01T17:09:39.315Z",
+      "snapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+      "message": "Processed 1 issue(s)."
+    },
+    {
+      "id": "vercel-next.js-2026-12-01T17-01-41-066Z",
+      "repo": "vercel/next.js",
+      "mode": "issue",
+      "status": "completed",
+      "startedAt": "2026-12-01T17:01:41.066Z",
+      "batchSize": 3,
+      "issueNumbers": [
+        100612
+      ],
+      "generatedSummary": false,
+      "completedAt": "2026-12-01T17:08:20.274Z",
+      "snapshotId": "vercel-next-js-2026-12-01T17-01-43-983Z",
+      "message": "Processed 1 issue(s). Summary generation failed and can be retried later: Expected ',' or ']' after array element in JSON at position 12272 (line 2730 column 1)"
+    },
+    {
+      "id": "vercel-next.js-2026-12-01T16-41-25-175Z",
+      "repo": "vercel/next.js",
+      "mode": "issue",
+      "status": "completed",
+      "startedAt": "2026-12-01T16:41:25.175Z",
+      "batchSize": 3,
+      "issueNumbers": [
+        101978
+      ],
+      "generatedSummary": true,
+      "completedAt": "2026-12-01T16:42:45.598Z",
+      "snapshotId": "vercel-next-js-2026-12-01T16-41-27-602Z",
+      "message": "Processed 1 issue(s). Generated 1 summary item(s), reused 0."
+    },
+    {
+      "id": "vercel-next.js-2026-12-01T16-34-51-137Z",
+      "repo": "vercel/next.js",
+      "mode": "issue",
+      "status": "completed",
+      "startedAt": "2026-12-01T16:34:51.137Z",
+      "batchSize": 3,
+      "issueNumbers": [
+        101978
+      ],
+      "generatedSummary": true,
+      "completedAt": "2026-12-01T16:37:07.016Z",
+      "snapshotId": "vercel-next-js-2026-12-01T16-34-54-538Z",
+      "message": "Processed 1 issue(s). Generated 1 summary item(s), reused 0."
+    }
+  ],
+  "latestSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z"
+}

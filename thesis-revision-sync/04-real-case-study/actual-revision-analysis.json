@@ -1,0 +1,2278 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_system_output",
+    "generatedAt": "2026-12-01T14:51:54.728Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "functionChanges": [
+    {
+      "changeId": "chg_0qdjaxi",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "committedAt": "2026-06-22T18:51:12Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -119,9 +119,11 @@ impl EcmascriptBrowserChunkContent {",
+          "beforeStart": 119,
+          "beforeEnd": 127,
+          "afterStart": 119,
+          "afterEnd": 129,
+          "addedLines": 4,
+          "deletedLines": 2,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        chunk_items.sort_by_key(|item| item.first().map(|(id, _)| id.clone()));\n        for item in &chunk_items {\n            for (id, item_code) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "afterSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0uy14p8",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "committedAt": "2026-06-22T18:51:12Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,9 +1,10 @@",
+          "beforeStart": 1,
+          "beforeEnd": 9,
+          "afterStart": 1,
+          "afterEnd": 10,
+          "addedLines": 3,
+          "deletedLines": 2,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": "use anyhow::Result;\nuse rustc_hash::FxHashMap;\nuse smallvec::{SmallVec, smallvec};\nuse turbo_tasks::{ReadRef, TryJoinIterExt, Vc};\nuse turbopack_core::{\n    chunk::{ChunkItemExt, ModuleId},\n    code_builder::Code,\n};",
+      "afterSnippet": "use anyhow::Result;\nuse rustc_hash::FxHashMap;\nuse smallvec::{SmallVec, smallvec};\nuse turbo_rcstr::RcStr;\nuse turbo_tasks::{ReadRef, TryJoinIterExt, ValueToString, Vc};\nuse turbopack_core::{\n    chunk::{ChunkItem, ChunkItemExt, ModuleId},\n    code_builder::Code,\n};",
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0tfmyl1",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "committedAt": "2026-06-22T18:51:12Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -13,7 +14,7 @@ use crate::chunk::{",
+          "beforeStart": 13,
+          "beforeEnd": 19,
+          "afterStart": 14,
+          "afterEnd": 20,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:1"
+        }
+      ],
+      "beforeSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeAndIds(",
+      "afterSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeAndIds(",
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0f4y8uf",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "committedAt": "2026-06-22T18:51:12Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "functionId": "fn_0l7r6io",
+      "beforeVersionId": "fv_1m0nfwu",
+      "afterVersionId": "fv_1ka180p",
+      "functionName": "item_code_and_ids",
+      "qualifiedName": "item_code_and_ids",
+      "signature": "pub async fn item_code_and_ids(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0l7r6io",
+        "repository": "vercel/next.js",
+        "functionName": "item_code_and_ids",
+        "qualifiedName": "item_code_and_ids",
+        "currentFilePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_1m0nfwu",
+        "functionId": "fn_0l7r6io",
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "side": "before",
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "signature": "pub async fn item_code_and_ids(",
+        "startLine": 50,
+        "endLine": 55,
+        "rangeSource": "hunk_estimate",
+        "snippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            smallvec![(id, code.await?)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_1ka180p",
+        "functionId": "fn_0l7r6io",
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "side": "after",
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "signature": "pub async fn item_code_and_ids(",
+        "startLine": 50,
+        "endLine": 57,
+        "rangeSource": "hunk_estimate",
+        "snippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            let path = chunk_item.asset_ident().to_string().owned().await?;\n            smallvec![(id, code.await?, path)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 50,
+      "endLine": 57,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 2,
+          "header": "@@ -49,7 +50,8 @@ pub async fn item_code_and_ids(",
+          "beforeStart": 49,
+          "beforeEnd": 55,
+          "afterStart": 50,
+          "afterEnd": 57,
+          "addedLines": 2,
+          "deletedLines": 1,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:2"
+        }
+      ],
+      "beforeSnippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            smallvec![(id, code.await?)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+      "afterSnippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            let path = chunk_item.asset_ident().to_string().owned().await?;\n            smallvec![(id, code.await?, path)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:2"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_0nfkrqy",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "committedAt": "2026-06-22T18:51:12Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "functionId": "fn_0l7r6io",
+      "beforeVersionId": "fv_1m0nfwu",
+      "afterVersionId": "fv_1ka180p",
+      "functionName": "item_code_and_ids",
+      "qualifiedName": "item_code_and_ids",
+      "signature": "pub async fn item_code_and_ids(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0l7r6io",
+        "repository": "vercel/next.js",
+        "functionName": "item_code_and_ids",
+        "qualifiedName": "item_code_and_ids",
+        "currentFilePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_1m0nfwu",
+        "functionId": "fn_0l7r6io",
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "side": "before",
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "signature": "pub async fn item_code_and_ids(",
+        "startLine": 63,
+        "endLine": 66,
+        "rangeSource": "hunk_estimate",
+        "snippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                ))\n            })\n            .try_join()",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_1ka180p",
+        "functionId": "fn_0l7r6io",
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "side": "after",
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "signature": "pub async fn item_code_and_ids(",
+        "startLine": 63,
+        "endLine": 69,
+        "rangeSource": "hunk_estimate",
+        "snippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                    item.chunk_item.asset_ident().to_string().owned().await?,\n                ))\n            })\n            .try_join()",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 63,
+      "endLine": 69,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 3,
+          "header": "@@ -61,6 +63,7 @@ pub async fn item_code_and_ids(",
+          "beforeStart": 61,
+          "beforeEnd": 66,
+          "afterStart": 63,
+          "afterEnd": 69,
+          "addedLines": 1,
+          "deletedLines": 0,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:3"
+        }
+      ],
+      "beforeSnippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                ))\n            })\n            .try_join()",
+      "afterSnippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                    item.chunk_item.asset_ident().to_string().owned().await?,\n                ))\n            })\n            .try_join()",
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:3"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_1ytcckq",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "committedAt": "2026-06-22T18:51:12Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -70,7 +70,7 @@ impl EcmascriptBuildNodeChunkContent {",
+          "beforeStart": 70,
+          "beforeEnd": 76,
+          "afterStart": 70,
+          "afterEnd": 76,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": "let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "afterSnippet": "let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0yzst5f",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -118,10 +118,11 @@ impl EcmascriptBrowserChunkContent {",
+          "beforeStart": 118,
+          "beforeEnd": 127,
+          "afterStart": 118,
+          "afterEnd": 128,
+          "addedLines": 3,
+          "deletedLines": 2,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": ")?;\n\n        let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "afterSnippet": ")?;\n\n        let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_module_ids_and_paths().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items\n            .sort_by_key(|item| item.first().map(|(id, _, path)| (path.clone(), id.clone())));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_073ti9h",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "possible_rename_or_ambiguous_multiple_callables",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -14,23 +14,28 @@ use crate::chunk::{",
+          "beforeStart": 14,
+          "beforeEnd": 36,
+          "afterStart": 14,
+          "afterEnd": 41,
+          "addedLines": 11,
+          "deletedLines": 6,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeAndIds(\n    FxHashMap<EcmascriptChunkItemOrBatchWithAsyncInfo, ReadRef<CodeAndIds>>,\n);\n\n#[turbo_tasks::function]\npub async fn batch_group_code_and_ids(\n    batch_group: Vc<EcmascriptChunkItemBatchGroup>,\n) -> Result<Vc<BatchGroupCodeAndIds>> {\n    Ok(Vc::cell(\n        batch_group\n            .await?\n            .items\n            .iter()\n            .map(async |item| Ok((item.clone(), item_code_and_ids(item.clone()).await?)))\n            .try_join()\n            .await?\n            .into_iter()",
+      "afterSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeModuleIdsAndPaths(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeModuleIdsAndPaths(\n    FxHashMap<EcmascriptChunkItemOrBatchWithAsyncInfo, ReadRef<CodeModuleIdsAndPaths>>,\n);\n\n#[turbo_tasks::function]\npub async fn batch_group_code_module_ids_and_paths(\n    batch_group: Vc<EcmascriptChunkItemBatchGroup>,\n) -> Result<Vc<BatchGroupCodeModuleIdsAndPaths>> {\n    Ok(Vc::cell(\n        batch_group\n            .await?\n            .items\n            .iter()\n            .map(async |item| {\n                Ok((\n                    item.clone(),\n                    item_code_module_ids_and_paths(item.clone()).await?,\n                ))\n            })\n            .try_join()\n            .await?\n            .into_iter()",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0rqxfsc",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "possible_rename_or_ambiguous_multiple_callables",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -39,9 +44,9 @@ pub async fn batch_group_code_and_ids(",
+          "beforeStart": 39,
+          "beforeEnd": 47,
+          "afterStart": 44,
+          "afterEnd": 52,
+          "addedLines": 2,
+          "deletedLines": 2,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs:hunk:1"
+        }
+      ],
+      "beforeSnippet": "}\n\n#[turbo_tasks::function]\npub async fn item_code_and_ids(\n    item: EcmascriptChunkItemOrBatchWithAsyncInfo,\n) -> Result<Vc<CodeAndIds>> {\n    Ok(Vc::cell(match item {\n        EcmascriptChunkItemOrBatchWithAsyncInfo::ChunkItem(EcmascriptChunkItemWithAsyncInfo {\n            chunk_item,",
+      "afterSnippet": "}\n\n#[turbo_tasks::function]\npub async fn item_code_module_ids_and_paths(\n    item: EcmascriptChunkItemOrBatchWithAsyncInfo,\n) -> Result<Vc<CodeModuleIdsAndPaths>> {\n    Ok(Vc::cell(match item {\n        EcmascriptChunkItemOrBatchWithAsyncInfo::ChunkItem(EcmascriptChunkItemWithAsyncInfo {\n            chunk_item,",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0wzefa6",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -6,9 +6,9 @@ use turbo_tasks::{ReadRef, ResolvedVc, TryJoinIterExt, Vc};",
+          "beforeStart": 6,
+          "beforeEnd": 14,
+          "afterStart": 6,
+          "afterEnd": 14,
+          "addedLines": 2,
+          "deletedLines": 2,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": "use turbopack_core::chunk::{ChunkItem, ChunkItems, batch_info};\n\nuse crate::chunk::{\n    CodeAndIds,\n    batch::{EcmascriptChunkItemBatchGroup, EcmascriptChunkItemOrBatchWithAsyncInfo},\n    batch_group_code_and_ids, item_code_and_ids,\n};\n\n#[turbo_tasks::value(shared)]",
+      "afterSnippet": "use turbopack_core::chunk::{ChunkItem, ChunkItems, batch_info};\n\nuse crate::chunk::{\n    CodeModuleIdsAndPaths,\n    batch::{EcmascriptChunkItemBatchGroup, EcmascriptChunkItemOrBatchWithAsyncInfo},\n    batch_group_code_module_ids_and_paths, item_code_module_ids_and_paths,\n};\n\n#[turbo_tasks::value(shared)]",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_05xvhgf",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "possible_rename_or_ambiguous_multiple_callables",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -49,12 +49,14 @@ impl EcmascriptChunkContent {",
+          "beforeStart": 49,
+          "beforeEnd": 60,
+          "afterStart": 49,
+          "afterEnd": 62,
+          "addedLines": 5,
+          "deletedLines": 3,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs:hunk:1"
+        }
+      ],
+      "beforeSnippet": "}\n\nimpl EcmascriptChunkContent {\n    pub async fn chunk_item_code_and_ids(&self) -> Result<Vec<ReadRef<CodeAndIds>>> {\n        batch_info(\n            &self.batch_groups,\n            &self.chunk_items,\n            |batch| batch_group_code_and_ids(batch).into_future(),\n            |item| item_code_and_ids(item.clone()).into_future(),\n        )\n        .await\n    }",
+      "afterSnippet": "}\n\nimpl EcmascriptChunkContent {\n    pub async fn chunk_item_code_module_ids_and_paths(\n        &self,\n    ) -> Result<Vec<ReadRef<CodeModuleIdsAndPaths>>> {\n        batch_info(\n            &self.batch_groups,\n            &self.chunk_items,\n            |batch| batch_group_code_module_ids_and_paths(batch).into_future(),\n            |item| item_code_module_ids_and_paths(item.clone()).into_future(),\n        )\n        .await\n    }",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0hjhv73",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,6 +1,6 @@",
+          "beforeStart": 1,
+          "beforeEnd": 6,
+          "afterStart": 1,
+          "afterEnd": 6,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": "pub(crate) mod batch;\npub(crate) mod chunk_type;\npub(crate) mod code_and_ids;\npub(crate) mod content;\npub(crate) mod content_entry;\npub(crate) mod data;",
+      "afterSnippet": "pub(crate) mod batch;\npub(crate) mod chunk_type;\npub(crate) mod code_module_ids_and_paths;\npub(crate) mod content;\npub(crate) mod content_entry;\npub(crate) mod data;",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_10klg32",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -30,7 +30,10 @@ pub use self::{",
+          "beforeStart": 30,
+          "beforeEnd": 36,
+          "afterStart": 30,
+          "afterEnd": 39,
+          "addedLines": 4,
+          "deletedLines": 1,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs:hunk:1"
+        }
+      ],
+      "beforeSnippet": "EcmascriptChunkItemOrBatchWithAsyncInfo,\n    },\n    chunk_type::EcmascriptChunkType,\n    code_and_ids::{BatchGroupCodeAndIds, CodeAndIds, batch_group_code_and_ids, item_code_and_ids},\n    content::EcmascriptChunkContent,\n    content_entry::{EcmascriptChunkContentEntries, EcmascriptChunkContentEntry},\n    data::EcmascriptChunkData,",
+      "afterSnippet": "EcmascriptChunkItemOrBatchWithAsyncInfo,\n    },\n    chunk_type::EcmascriptChunkType,\n    code_module_ids_and_paths::{\n        BatchGroupCodeModuleIdsAndPaths, CodeModuleIdsAndPaths,\n        batch_group_code_module_ids_and_paths, item_code_module_ids_and_paths,\n    },\n    content::EcmascriptChunkContent,\n    content_entry::{EcmascriptChunkContentEntries, EcmascriptChunkContentEntry},\n    data::EcmascriptChunkData,",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_0by6mfj",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -68,7 +68,9 @@ impl EcmascriptBuildNodeChunkContent {",
+          "beforeStart": 68,
+          "beforeEnd": 74,
+          "afterStart": 68,
+          "afterEnd": 76,
+          "addedLines": 3,
+          "deletedLines": 1,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs:hunk:0"
+        }
+      ],
+      "beforeSnippet": "write!(code, \"module.exports = [\")?;\n\n        let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "afterSnippet": "write!(code, \"module.exports = [\")?;\n\n        let content = self.content.await?;\n        let mut chunk_items = content.chunk_item_code_module_ids_and_paths().await?;\n        chunk_items\n            .sort_by_key(|item| item.first().map(|(id, _, path)| (path.clone(), id.clone())));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_1oy3rpa",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "parentCommitSha": null,
+      "filePath": "test/development/acceptance/ReactRefreshLogBox.test.ts",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -169,7 +169,7 @@ describe('ReactRefreshLogBox', () => {",
+          "beforeStart": 169,
+          "beforeEnd": 175,
+          "afterStart": 169,
+          "afterEnd": 175,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts:hunk:0"
+        }
+      ],
+      "beforeSnippet": "\"stack\": [\n             \"module evaluation index.js (3:7)\",\n             \"module evaluation pages/index.js (1:1)\",\n             \"module evaluation pages/index.js (1:1)\",\n             \"<FIXME-next-dist-dir>\",\n           ],\n         }",
+      "afterSnippet": "\"stack\": [\n             \"module evaluation index.js (3:7)\",\n             \"module evaluation pages/index.js (1:1)\",\n             \"module evaluation index.js (9:16)\",\n             \"<FIXME-next-dist-dir>\",\n           ],\n         }",
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_1sv5072",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+      "functionId": "fn_0e0yzgm",
+      "beforeVersionId": "fv_1vj2s33",
+      "afterVersionId": null,
+      "functionName": "foo",
+      "qualifiedName": "foo",
+      "signature": "function foo(value) {",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0e0yzgm",
+        "repository": "vercel/next.js",
+        "functionName": "foo",
+        "qualifiedName": "foo",
+        "currentFilePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_1vj2s33",
+        "functionId": "fn_0e0yzgm",
+        "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+        "side": "before",
+        "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+        "signature": "function foo(value) {",
+        "startLine": 9,
+        "endLine": 15,
+        "rangeSource": "signature_line",
+        "snippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"foo\",\n    ()=>foo\n]);\nfunction foo(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+        "detectionMethod": "changed_signature"
+      },
+      "afterVersion": null,
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "startLine": 9,
+      "endLine": 23,
+      "rangeSource": "signature_line",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,15 +1,4 @@",
+          "beforeStart": 1,
+          "beforeEnd": 15,
+          "afterStart": 1,
+          "afterEnd": 4,
+          "addedLines": 0,
+          "deletedLines": 11,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js:hunk:0"
+        }
+      ],
+      "beforeSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"foo\",\n    ()=>foo\n]);\nfunction foo(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "afterSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_1ch45gf",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+      "functionId": "fn_0e0yzgm",
+      "beforeVersionId": null,
+      "afterVersionId": "fv_03pv15q",
+      "functionName": "foo",
+      "qualifiedName": "foo",
+      "signature": "function foo(value) {",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0e0yzgm",
+        "repository": "vercel/next.js",
+        "functionName": "foo",
+        "qualifiedName": "foo",
+        "currentFilePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+        "functionKind": "function"
+      },
+      "beforeVersion": null,
+      "afterVersion": {
+        "versionId": "fv_03pv15q",
+        "functionId": "fn_0e0yzgm",
+        "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+        "side": "after",
+        "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+        "signature": "function foo(value) {",
+        "startLine": 22,
+        "endLine": 28,
+        "rangeSource": "signature_line",
+        "snippet": "(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$foo$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"foo\"])(true);\n(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$bar$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"bar\"])(true);\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"foo\",\n    ()=>foo\n]);\nfunction foo(value) {\n    console.assert(value);\n}\n}),\n];\n\n//# sourceMappingURL=1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+        "detectionMethod": "changed_signature"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "startLine": 22,
+      "endLine": 38,
+      "rangeSource": "signature_line",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -23,6 +12,17 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbo",
+          "beforeStart": 23,
+          "beforeEnd": 28,
+          "afterStart": 12,
+          "afterEnd": 28,
+          "addedLines": 11,
+          "deletedLines": 0,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js:hunk:1"
+        }
+      ],
+      "beforeSnippet": "(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$foo$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"foo\"])(true);\n(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$bar$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"bar\"])(true);\n}),\n];\n\n//# sourceMappingURL=1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+      "afterSnippet": "(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$foo$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"foo\"])(true);\n(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$bar$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"bar\"])(true);\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"foo\",\n    ()=>foo\n]);\nfunction foo(value) {\n    console.assert(value);\n}\n}),\n];\n\n//# sourceMappingURL=1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_1yk9wfs",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -2,6 +2,6 @@",
+          "beforeStart": 2,
+          "beforeEnd": 7,
+          "afterStart": 2,
+          "afterEnd": 7,
+          "addedLines": 2,
+          "deletedLines": 2,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map:hunk:0"
+        }
+      ],
+      "beforeSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js\"],\"sourcesContent\":[\"export function foo(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"foo\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 15, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js\"],\"sourcesContent\":[\"import { foo } from 'foo'\\nimport { bar } from 'bar'\\nimport './shared'\\n\\nfoo(true)\\nbar(true)\\n\"],\"names\":[],\"mappings\":\";AAAA;AACA;AACA;;;;AAEA,IAAA,sOAAG,EAAC;AACJ,IAAA,sOAAG,EAAC\"}}]\n}",
+      "afterSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js\"],\"sourcesContent\":[\"import { foo } from 'foo'\\nimport { bar } from 'bar'\\nimport './shared'\\n\\nfoo(true)\\nbar(true)\\n\"],\"names\":[],\"mappings\":\";AAAA;AACA;AACA;;;;AAEA,IAAA,sOAAG,EAAC;AACJ,IAAA,sOAAG,EAAC\"}},\n    {\"offset\": {\"line\": 17, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js\"],\"sourcesContent\":[\"export function foo(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"foo\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}}]\n}",
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    },
+    {
+      "changeId": "chg_1n2skyp",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": "fv_05it9jz",
+      "afterVersionId": null,
+      "functionName": "bar",
+      "qualifiedName": "bar",
+      "signature": "function bar(value) {",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0l7j4zi",
+        "repository": "vercel/next.js",
+        "functionName": "bar",
+        "qualifiedName": "bar",
+        "currentFilePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_05it9jz",
+        "functionId": "fn_0l7j4zi",
+        "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+        "side": "before",
+        "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+        "signature": "function bar(value) {",
+        "startLine": 9,
+        "endLine": 18,
+        "rangeSource": "signature_line",
+        "snippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+        "detectionMethod": "changed_signature"
+      },
+      "afterVersion": null,
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "startLine": 9,
+      "endLine": 26,
+      "rangeSource": "signature_line",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,18 +1,13 @@",
+          "beforeStart": 1,
+          "beforeEnd": 18,
+          "afterStart": 1,
+          "afterEnd": 13,
+          "addedLines": 8,
+          "deletedLines": 13,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:0"
+        }
+      ],
+      "beforeSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "afterSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_1tjz1oc",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": null,
+      "afterVersionId": "fv_0wsba8e",
+      "functionName": "bar",
+      "qualifiedName": "bar",
+      "signature": "function bar(value) {",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0l7j4zi",
+        "repository": "vercel/next.js",
+        "functionName": "bar",
+        "qualifiedName": "bar",
+        "currentFilePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+        "functionKind": "function"
+      },
+      "beforeVersion": null,
+      "afterVersion": {
+        "versionId": "fv_0wsba8e",
+        "functionId": "fn_0l7j4zi",
+        "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+        "side": "after",
+        "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+        "signature": "function bar(value) {",
+        "startLine": 32,
+        "endLine": 41,
+        "rangeSource": "signature_line",
+        "snippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n];",
+        "detectionMethod": "changed_signature"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "startLine": 32,
+      "endLine": 51,
+      "rangeSource": "signature_line",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -27,15 +22,20 @@ __turbopack_context__.A(\"[project]/turbopack/crates/turbopack-tests/tests/snapsh",
+          "beforeStart": 27,
+          "beforeEnd": 41,
+          "afterStart": 22,
+          "afterEnd": 41,
+          "addedLines": 13,
+          "deletedLines": 8,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:1"
+        }
+      ],
+      "beforeSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n];",
+      "afterSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n];",
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_0z2d2u3",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 95065,
+      "commitSha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "parentCommitSha": null,
+      "filePath": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "qualifiedName": null,
+      "signature": null,
+      "functionKind": null,
+      "identity": null,
+      "beforeVersion": null,
+      "afterVersion": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "startLine": null,
+      "endLine": null,
+      "rangeSource": "unavailable",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -2,7 +2,7 @@",
+          "beforeStart": 2,
+          "beforeEnd": 8,
+          "afterStart": 2,
+          "afterEnd": 8,
+          "addedLines": 3,
+          "deletedLines": 3,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map:hunk:0"
+        }
+      ],
+      "beforeSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}},\n    {\"offset\": {\"line\": 19, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}}]\n}",
+      "afterSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}},\n    {\"offset\": {\"line\": 27, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 37, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}}]\n}",
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "unresolved"
+    }
+  ],
+  "seeds": [
+    {
+      "changeId": "chg_0qdjaxi:comment-insert-delete",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -119,9 +119,11 @@ impl EcmascriptBrowserChunkContent {",
+          "beforeStart": 119,
+          "beforeEnd": 127,
+          "afterStart": 119,
+          "afterEnd": 129,
+          "addedLines": 4,
+          "deletedLines": 2,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        chunk_items.sort_by_key(|item| item.first().map(|(id, _)| id.clone()));\n        for item in &chunk_items {\n            for (id, item_code) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "afterSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch only inserts or deletes comments, so it does not change runtime behavior.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0qdjaxi:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -119,9 +119,11 @@ impl EcmascriptBrowserChunkContent {",
+          "beforeStart": 119,
+          "beforeEnd": 127,
+          "afterStart": 119,
+          "afterEnd": 129,
+          "addedLines": 4,
+          "deletedLines": 2,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        chunk_items.sort_by_key(|item| item.first().map(|(id, _)| id.clone()));\n        for item in &chunk_items {\n            for (id, item_code) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "afterSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0qdjaxi:loop-condition",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -119,9 +119,11 @@ impl EcmascriptBrowserChunkContent {",
+          "beforeStart": 119,
+          "beforeEnd": 127,
+          "afterStart": 119,
+          "afterEnd": 129,
+          "addedLines": 4,
+          "deletedLines": 2,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        chunk_items.sort_by_key(|item| item.first().map(|(id, _)| id.clone()));\n        for item in &chunk_items {\n            for (id, item_code) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "afterSnippet": "let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "change": "Loop condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "reason": "The patch changes a loop condition, so the iteration count or termination condition may change.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0uy14p8:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,9 +1,10 @@",
+          "beforeStart": 1,
+          "beforeEnd": 9,
+          "afterStart": 1,
+          "afterEnd": 10,
+          "addedLines": 3,
+          "deletedLines": 2,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "use anyhow::Result;\nuse rustc_hash::FxHashMap;\nuse smallvec::{SmallVec, smallvec};\nuse turbo_tasks::{ReadRef, TryJoinIterExt, Vc};\nuse turbopack_core::{\n    chunk::{ChunkItemExt, ModuleId},\n    code_builder::Code,\n};",
+      "afterSnippet": "use anyhow::Result;\nuse rustc_hash::FxHashMap;\nuse smallvec::{SmallVec, smallvec};\nuse turbo_rcstr::RcStr;\nuse turbo_tasks::{ReadRef, TryJoinIterExt, ValueToString, Vc};\nuse turbopack_core::{\n    chunk::{ChunkItem, ChunkItemExt, ModuleId},\n    code_builder::Code,\n};",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0tfmyl1:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -13,7 +14,7 @@ use crate::chunk::{",
+          "beforeStart": 13,
+          "beforeEnd": 19,
+          "afterStart": 14,
+          "afterEnd": 20,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeAndIds(",
+      "afterSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeAndIds(",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0f4y8uf:statement-update",
+      "functionId": "fn_0l7r6io",
+      "beforeVersionId": "fv_1m0nfwu",
+      "afterVersionId": "fv_1ka180p",
+      "functionName": "item_code_and_ids",
+      "functionSignature": "pub async fn item_code_and_ids(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 2,
+          "header": "@@ -49,7 +50,8 @@ pub async fn item_code_and_ids(",
+          "beforeStart": 49,
+          "beforeEnd": 55,
+          "afterStart": 50,
+          "afterEnd": 57,
+          "addedLines": 2,
+          "deletedLines": 1,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:2"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            smallvec![(id, code.await?)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+      "afterSnippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            let path = chunk_item.asset_ident().to_string().owned().await?;\n            smallvec![(id, code.await?, path)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0nfkrqy:statement-insert-delete",
+      "functionId": "fn_0l7r6io",
+      "beforeVersionId": "fv_1m0nfwu",
+      "afterVersionId": "fv_1ka180p",
+      "functionName": "item_code_and_ids",
+      "functionSignature": "pub async fn item_code_and_ids(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 3,
+          "header": "@@ -61,6 +63,7 @@ pub async fn item_code_and_ids(",
+          "beforeStart": 61,
+          "beforeEnd": 66,
+          "afterStart": 63,
+          "afterEnd": 69,
+          "addedLines": 1,
+          "deletedLines": 0,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:3"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                ))\n            })\n            .try_join()",
+      "afterSnippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                    item.chunk_item.asset_ident().to_string().owned().await?,\n                ))\n            })\n            .try_join()",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1ytcckq:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -70,7 +70,7 @@ impl EcmascriptBuildNodeChunkContent {",
+          "beforeStart": 70,
+          "beforeEnd": 76,
+          "afterStart": 70,
+          "afterEnd": 76,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "afterSnippet": "let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1ytcckq:loop-condition",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -70,7 +70,7 @@ impl EcmascriptBuildNodeChunkContent {",
+          "beforeStart": 70,
+          "beforeEnd": 76,
+          "afterStart": 70,
+          "afterEnd": 76,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "afterSnippet": "let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;\n                code.push_code(item_code);\n                write!(code, \",\")?;",
+      "change": "Loop condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "reason": "The patch changes a loop condition, so the iteration count or termination condition may change.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0yzst5f:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -118,10 +118,11 @@ impl EcmascriptBrowserChunkContent {",
+          "beforeStart": 118,
+          "beforeEnd": 127,
+          "afterStart": 118,
+          "afterEnd": 128,
+          "addedLines": 3,
+          "deletedLines": 2,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")?;\n\n        let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "afterSnippet": ")?;\n\n        let content = this.content.await?;\n        let mut chunk_items = content.chunk_item_code_module_ids_and_paths().await?;\n        // Sort items by their module path so that similar modules stay\n        // together so that the chunks gzips better.\n        chunk_items\n            .sort_by_key(|item| item.first().map(|(id, _, path)| (path.clone(), id.clone())));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_073ti9h:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "possible_rename_or_ambiguous_multiple_callables",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -14,23 +14,28 @@ use crate::chunk::{",
+          "beforeStart": 14,
+          "beforeEnd": 36,
+          "afterStart": 14,
+          "afterEnd": 41,
+          "addedLines": 11,
+          "deletedLines": 6,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeAndIds(\n    FxHashMap<EcmascriptChunkItemOrBatchWithAsyncInfo, ReadRef<CodeAndIds>>,\n);\n\n#[turbo_tasks::function]\npub async fn batch_group_code_and_ids(\n    batch_group: Vc<EcmascriptChunkItemBatchGroup>,\n) -> Result<Vc<BatchGroupCodeAndIds>> {\n    Ok(Vc::cell(\n        batch_group\n            .await?\n            .items\n            .iter()\n            .map(async |item| Ok((item.clone(), item_code_and_ids(item.clone()).await?)))\n            .try_join()\n            .await?\n            .into_iter()",
+      "afterSnippet": "};\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct CodeModuleIdsAndPaths(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n\n#[turbo_tasks::value(transparent, serialization = \"skip\")]\npub struct BatchGroupCodeModuleIdsAndPaths(\n    FxHashMap<EcmascriptChunkItemOrBatchWithAsyncInfo, ReadRef<CodeModuleIdsAndPaths>>,\n);\n\n#[turbo_tasks::function]\npub async fn batch_group_code_module_ids_and_paths(\n    batch_group: Vc<EcmascriptChunkItemBatchGroup>,\n) -> Result<Vc<BatchGroupCodeModuleIdsAndPaths>> {\n    Ok(Vc::cell(\n        batch_group\n            .await?\n            .items\n            .iter()\n            .map(async |item| {\n                Ok((\n                    item.clone(),\n                    item_code_module_ids_and_paths(item.clone()).await?,\n                ))\n            })\n            .try_join()\n            .await?\n            .into_iter()",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0rqxfsc:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "possible_rename_or_ambiguous_multiple_callables",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -39,9 +44,9 @@ pub async fn batch_group_code_and_ids(",
+          "beforeStart": 39,
+          "beforeEnd": 47,
+          "afterStart": 44,
+          "afterEnd": 52,
+          "addedLines": 2,
+          "deletedLines": 2,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "}\n\n#[turbo_tasks::function]\npub async fn item_code_and_ids(\n    item: EcmascriptChunkItemOrBatchWithAsyncInfo,\n) -> Result<Vc<CodeAndIds>> {\n    Ok(Vc::cell(match item {\n        EcmascriptChunkItemOrBatchWithAsyncInfo::ChunkItem(EcmascriptChunkItemWithAsyncInfo {\n            chunk_item,",
+      "afterSnippet": "}\n\n#[turbo_tasks::function]\npub async fn item_code_module_ids_and_paths(\n    item: EcmascriptChunkItemOrBatchWithAsyncInfo,\n) -> Result<Vc<CodeModuleIdsAndPaths>> {\n    Ok(Vc::cell(match item {\n        EcmascriptChunkItemOrBatchWithAsyncInfo::ChunkItem(EcmascriptChunkItemWithAsyncInfo {\n            chunk_item,",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0wzefa6:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -6,9 +6,9 @@ use turbo_tasks::{ReadRef, ResolvedVc, TryJoinIterExt, Vc};",
+          "beforeStart": 6,
+          "beforeEnd": 14,
+          "afterStart": 6,
+          "afterEnd": 14,
+          "addedLines": 2,
+          "deletedLines": 2,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "use turbopack_core::chunk::{ChunkItem, ChunkItems, batch_info};\n\nuse crate::chunk::{\n    CodeAndIds,\n    batch::{EcmascriptChunkItemBatchGroup, EcmascriptChunkItemOrBatchWithAsyncInfo},\n    batch_group_code_and_ids, item_code_and_ids,\n};\n\n#[turbo_tasks::value(shared)]",
+      "afterSnippet": "use turbopack_core::chunk::{ChunkItem, ChunkItems, batch_info};\n\nuse crate::chunk::{\n    CodeModuleIdsAndPaths,\n    batch::{EcmascriptChunkItemBatchGroup, EcmascriptChunkItemOrBatchWithAsyncInfo},\n    batch_group_code_module_ids_and_paths, item_code_module_ids_and_paths,\n};\n\n#[turbo_tasks::value(shared)]",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_05xvhgf:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "possible_rename_or_ambiguous_multiple_callables",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -49,12 +49,14 @@ impl EcmascriptChunkContent {",
+          "beforeStart": 49,
+          "beforeEnd": 60,
+          "afterStart": 49,
+          "afterEnd": 62,
+          "addedLines": 5,
+          "deletedLines": 3,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "}\n\nimpl EcmascriptChunkContent {\n    pub async fn chunk_item_code_and_ids(&self) -> Result<Vec<ReadRef<CodeAndIds>>> {\n        batch_info(\n            &self.batch_groups,\n            &self.chunk_items,\n            |batch| batch_group_code_and_ids(batch).into_future(),\n            |item| item_code_and_ids(item.clone()).into_future(),\n        )\n        .await\n    }",
+      "afterSnippet": "}\n\nimpl EcmascriptChunkContent {\n    pub async fn chunk_item_code_module_ids_and_paths(\n        &self,\n    ) -> Result<Vec<ReadRef<CodeModuleIdsAndPaths>>> {\n        batch_info(\n            &self.batch_groups,\n            &self.chunk_items,\n            |batch| batch_group_code_module_ids_and_paths(batch).into_future(),\n            |item| item_code_module_ids_and_paths(item.clone()).into_future(),\n        )\n        .await\n    }",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0hjhv73:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,6 +1,6 @@",
+          "beforeStart": 1,
+          "beforeEnd": 6,
+          "afterStart": 1,
+          "afterEnd": 6,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "pub(crate) mod batch;\npub(crate) mod chunk_type;\npub(crate) mod code_and_ids;\npub(crate) mod content;\npub(crate) mod content_entry;\npub(crate) mod data;",
+      "afterSnippet": "pub(crate) mod batch;\npub(crate) mod chunk_type;\npub(crate) mod code_module_ids_and_paths;\npub(crate) mod content;\npub(crate) mod content_entry;\npub(crate) mod data;",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_10klg32:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -30,7 +30,10 @@ pub use self::{",
+          "beforeStart": 30,
+          "beforeEnd": 36,
+          "afterStart": 30,
+          "afterEnd": 39,
+          "addedLines": 4,
+          "deletedLines": 1,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "EcmascriptChunkItemOrBatchWithAsyncInfo,\n    },\n    chunk_type::EcmascriptChunkType,\n    code_and_ids::{BatchGroupCodeAndIds, CodeAndIds, batch_group_code_and_ids, item_code_and_ids},\n    content::EcmascriptChunkContent,\n    content_entry::{EcmascriptChunkContentEntries, EcmascriptChunkContentEntry},\n    data::EcmascriptChunkData,",
+      "afterSnippet": "EcmascriptChunkItemOrBatchWithAsyncInfo,\n    },\n    chunk_type::EcmascriptChunkType,\n    code_module_ids_and_paths::{\n        BatchGroupCodeModuleIdsAndPaths, CodeModuleIdsAndPaths,\n        batch_group_code_module_ids_and_paths, item_code_module_ids_and_paths,\n    },\n    content::EcmascriptChunkContent,\n    content_entry::{EcmascriptChunkContentEntries, EcmascriptChunkContentEntry},\n    data::EcmascriptChunkData,",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0by6mfj:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -68,7 +68,9 @@ impl EcmascriptBuildNodeChunkContent {",
+          "beforeStart": 68,
+          "beforeEnd": 74,
+          "afterStart": 68,
+          "afterEnd": 76,
+          "addedLines": 3,
+          "deletedLines": 1,
+          "evidenceRef": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "write!(code, \"module.exports = [\")?;\n\n        let content = self.content.await?;\n        let chunk_items = content.chunk_item_code_and_ids().await?;\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "afterSnippet": "write!(code, \"module.exports = [\")?;\n\n        let content = self.content.await?;\n        let mut chunk_items = content.chunk_item_code_module_ids_and_paths().await?;\n        chunk_items\n            .sort_by_key(|item| item.first().map(|(id, _, path)| (path.clone(), id.clone())));\n        for item in &chunk_items {\n            for (id, item_code, _) in &**item {\n                write!(code, \"\\n{}, \", StringifyJs(id))?;",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1oy3rpa:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "test/development/acceptance/ReactRefreshLogBox.test.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -169,7 +169,7 @@ describe('ReactRefreshLogBox', () => {",
+          "beforeStart": 169,
+          "beforeEnd": 175,
+          "afterStart": 169,
+          "afterEnd": 175,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "\"stack\": [\n             \"module evaluation index.js (3:7)\",\n             \"module evaluation pages/index.js (1:1)\",\n             \"module evaluation pages/index.js (1:1)\",\n             \"<FIXME-next-dist-dir>\",\n           ],\n         }",
+      "afterSnippet": "\"stack\": [\n             \"module evaluation index.js (3:7)\",\n             \"module evaluation pages/index.js (1:1)\",\n             \"module evaluation index.js (9:16)\",\n             \"<FIXME-next-dist-dir>\",\n           ],\n         }",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1sv5072:statement-insert-delete",
+      "functionId": "fn_0e0yzgm",
+      "beforeVersionId": "fv_1vj2s33",
+      "afterVersionId": null,
+      "functionName": "foo",
+      "functionSignature": "function foo(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,15 +1,4 @@",
+          "beforeStart": 1,
+          "beforeEnd": 15,
+          "afterStart": 1,
+          "afterEnd": 4,
+          "addedLines": 0,
+          "deletedLines": 11,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"foo\",\n    ()=>foo\n]);\nfunction foo(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "afterSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1ch45gf:statement-insert-delete",
+      "functionId": "fn_0e0yzgm",
+      "beforeVersionId": null,
+      "afterVersionId": "fv_03pv15q",
+      "functionName": "foo",
+      "functionSignature": "function foo(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -23,6 +12,17 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbo",
+          "beforeStart": 23,
+          "beforeEnd": 28,
+          "afterStart": 12,
+          "afterEnd": 28,
+          "addedLines": 11,
+          "deletedLines": 0,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$foo$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"foo\"])(true);\n(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$bar$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"bar\"])(true);\n}),\n];\n\n//# sourceMappingURL=1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+      "afterSnippet": "(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$foo$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"foo\"])(true);\n(0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$bar$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"bar\"])(true);\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"foo\",\n    ()=>foo\n]);\nfunction foo(value) {\n    console.assert(value);\n}\n}),\n];\n\n//# sourceMappingURL=1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1yk9wfs:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -2,6 +2,6 @@",
+          "beforeStart": 2,
+          "beforeEnd": 7,
+          "afterStart": 2,
+          "afterEnd": 7,
+          "addedLines": 2,
+          "deletedLines": 2,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js\"],\"sourcesContent\":[\"export function foo(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"foo\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 15, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js\"],\"sourcesContent\":[\"import { foo } from 'foo'\\nimport { bar } from 'bar'\\nimport './shared'\\n\\nfoo(true)\\nbar(true)\\n\"],\"names\":[],\"mappings\":\";AAAA;AACA;AACA;;;;AAEA,IAAA,sOAAG,EAAC;AACJ,IAAA,sOAAG,EAAC\"}}]\n}",
+      "afterSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js\"],\"sourcesContent\":[\"import { foo } from 'foo'\\nimport { bar } from 'bar'\\nimport './shared'\\n\\nfoo(true)\\nbar(true)\\n\"],\"names\":[],\"mappings\":\";AAAA;AACA;AACA;;;;AAEA,IAAA,sOAAG,EAAC;AACJ,IAAA,sOAAG,EAAC\"}},\n    {\"offset\": {\"line\": 17, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js\"],\"sourcesContent\":[\"export function foo(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"foo\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}}]\n}",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1n2skyp:comment-insert-delete",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": "fv_05it9jz",
+      "afterVersionId": null,
+      "functionName": "bar",
+      "functionSignature": "function bar(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,18 +1,13 @@",
+          "beforeStart": 1,
+          "beforeEnd": 18,
+          "afterStart": 1,
+          "afterEnd": 13,
+          "addedLines": 8,
+          "deletedLines": 13,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "afterSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch only inserts or deletes comments, so it does not change runtime behavior.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1n2skyp:statement-update",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": "fv_05it9jz",
+      "afterVersionId": null,
+      "functionName": "bar",
+      "functionSignature": "function bar(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,18 +1,13 @@",
+          "beforeStart": 1,
+          "beforeEnd": 18,
+          "afterStart": 1,
+          "afterEnd": 13,
+          "addedLines": 8,
+          "deletedLines": 13,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "afterSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1n2skyp:parameter-insert-delete",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": "fv_05it9jz",
+      "afterVersionId": null,
+      "functionName": "bar",
+      "functionSignature": "function bar(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1,18 +1,13 @@",
+          "beforeStart": 1,
+          "beforeEnd": 18,
+          "afterStart": 1,
+          "afterEnd": 13,
+          "addedLines": 8,
+          "deletedLines": 13,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "afterSnippet": "module.exports = [\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";",
+      "change": "Parameter insert/delete",
+      "significance": "Crucial",
+      "group": "declaration.parameters",
+      "reason": "The patch inserts or deletes a parameter, so the function or API calling contract may change.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1tjz1oc:comment-insert-delete",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": null,
+      "afterVersionId": "fv_0wsba8e",
+      "functionName": "bar",
+      "functionSignature": "function bar(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -27,15 +22,20 @@ __turbopack_context__.A(\"[project]/turbopack/crates/turbopack-tests/tests/snapsh",
+          "beforeStart": 27,
+          "beforeEnd": 41,
+          "afterStart": 22,
+          "afterEnd": 41,
+          "addedLines": 13,
+          "deletedLines": 8,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n];",
+      "afterSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n];",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch only inserts or deletes comments, so it does not change runtime behavior.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1tjz1oc:statement-update",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": null,
+      "afterVersionId": "fv_0wsba8e",
+      "functionName": "bar",
+      "functionSignature": "function bar(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -27,15 +22,20 @@ __turbopack_context__.A(\"[project]/turbopack/crates/turbopack-tests/tests/snapsh",
+          "beforeStart": 27,
+          "beforeEnd": 41,
+          "afterStart": 22,
+          "afterEnd": 41,
+          "addedLines": 13,
+          "deletedLines": 8,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n];",
+      "afterSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n];",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1tjz1oc:parameter-insert-delete",
+      "functionId": "fn_0l7j4zi",
+      "beforeVersionId": null,
+      "afterVersionId": "fv_0wsba8e",
+      "functionName": "bar",
+      "functionSignature": "function bar(value) {",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "changed_signature",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -27,15 +22,20 @@ __turbopack_context__.A(\"[project]/turbopack/crates/turbopack-tests/tests/snapsh",
+          "beforeStart": 27,
+          "beforeEnd": 41,
+          "afterStart": 22,
+          "afterEnd": 41,
+          "addedLines": 13,
+          "deletedLines": 8,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n\n__turbopack_context__.v((parentImport) => {\n    return Promise.all([\n  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n    });\n});\n}),\n];",
+      "afterSnippet": "foo(true);\n});\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n\"use strict\";\n\n__turbopack_context__.s([\n    \"bar\",\n    ()=>bar\n]);\nfunction bar(value) {\n    console.assert(value);\n}\n}),\n\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n\n// shared package\n}),\n];",
+      "change": "Parameter insert/delete",
+      "significance": "Crucial",
+      "group": "declaration.parameters",
+      "reason": "The patch inserts or deletes a parameter, so the function or API calling contract may change.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0z2d2u3:statement-update",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -2,7 +2,7 @@",
+          "beforeStart": 2,
+          "beforeEnd": 8,
+          "afterStart": 2,
+          "afterEnd": 8,
+          "addedLines": 3,
+          "deletedLines": 3,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}},\n    {\"offset\": {\"line\": 19, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}}]\n}",
+      "afterSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}},\n    {\"offset\": {\"line\": 27, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 37, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}}]\n}",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0z2d2u3:parameter-renaming",
+      "functionId": null,
+      "beforeVersionId": null,
+      "afterVersionId": null,
+      "functionName": null,
+      "functionSignature": null,
+      "functionKind": null,
+      "mappingStatus": "unresolved",
+      "confidence": "unresolved",
+      "detectionMethod": "no_supported_signature_in_patch_context",
+      "affectedFile": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -2,7 +2,7 @@",
+          "beforeStart": 2,
+          "beforeEnd": 8,
+          "afterStart": 2,
+          "afterEnd": 8,
+          "addedLines": 3,
+          "deletedLines": 3,
+          "evidenceRef": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}},\n    {\"offset\": {\"line\": 19, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}}]\n}",
+      "afterSnippet": "\"version\": 3,\n  \"sources\": [],\n  \"sections\": [\n    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}},\n    {\"offset\": {\"line\": 27, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n    {\"offset\": {\"line\": 37, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}}]\n}",
+      "change": "Parameter renaming",
+      "significance": "Medium",
+      "group": "declaration.parameters",
+      "reason": "The patch renames a parameter, so the readable function contract changes even if the value shape remains the same.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "fixtureType": "isolated-local-merged-pr-event",
+  "sourceDataset": "vercel-next-js-2026-12-01T17-09-21-464Z",
+  "action": "closed",
+  "repository": {
+    "full_name": "vercel/next.js",
+    "default_branch": "canary"
+  },
+  "pull_request": {
+    "number": 101978,
+    "merged": true,
+    "base": {
+      "ref": "canary"
+    }
+  },
+  "notice": "Local verification fixture derived from the frozen research dataset; not a newly delivered GitHub webhook."
+}

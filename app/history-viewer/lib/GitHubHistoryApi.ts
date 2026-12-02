@@ -190,6 +190,7 @@ export class GitHubHistoryApi {
     snapshotId: string;
     apiKey?: string;
     model?: string;
+    forceRegenerate?: boolean;
   }): Promise<
     SnapshotSummaryArtifacts & {
       defaultModel: string;
@@ -203,6 +204,7 @@ export class GitHubHistoryApi {
       body: JSON.stringify({
         apiKey: input.apiKey,
         model: input.model,
+        forceRegenerate: input.forceRegenerate,
       }),
     });
 

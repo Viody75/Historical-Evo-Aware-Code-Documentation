@@ -1,0 +1,17 @@
+Test ID,Objective,Input,Expected Result,Method
+TC-01,Map one function and both patch sides,Synthetic unified diff,Mapped instance with before/after versions,Automated node:test
+TC-02,Keep multiple functions in one PR separate,Two supported signatures,Two distinct instances,Automated node:test
+TC-03,Do not merge same category across functions,"Same rule, different functions",Distinct function/change IDs,Automated node:test
+TC-04,Preserve one logical ID across PRs,"Two PR fixtures, same name/path","One lineage, ordered changes",Automated node:test
+TC-05,Avoid claiming intent from patch only,Patch without discussion,Patch evidence; no human-intent claim,Automated node:test
+TC-06,Expose possible rename as unresolved,Old/new function names,Unresolved rather than false lineage,Automated node:test
+TC-07,Represent non-function config change,Configuration patch,outside_function status,Automated node:test
+TC-08,Remove invalid LLM evidence ref,Invented ref,Real commit fallback plus inferred,Automated node:test
+TC-09,Route same-file review evidence,Human review on changed file,Local seed receives discussion evidence,Automated node:test
+TC-10,Validate final research data,vercel-next-js-2026-12-01T17-09-21-464Z,3 PRs; unique changes; three-PR build lineage,Exporter assertions
+TC-11,Type-check application,Current source tree,No TypeScript errors,npx tsc --noEmit
+TC-12,Lint application and exporter,Current source tree,No lint errors or warnings,npm run lint
+TC-13,Build production application,Next.js webpack build,Successful production routes,npm run build -- --webpack
+TC-14,Verify external CI/webhook deployment,Real external event,Workflow evidence,Workflow installed locally; external execution requires repository secrets
+TC-15,"Verify normal, delayed, and failed documentation processing",Isolated merged-PR fixture and controlled documentation worker,"Durations, documentation status, and critical-path isolation are recorded",scripts/verify-cicd-integration.mjs
+TC-16,Run explicit BERTScore configuration,Stored three-PR reference and candidate,"roberta-large revision/hash, package versions, extraction rules, and metrics are stored",Offline local evaluation runner

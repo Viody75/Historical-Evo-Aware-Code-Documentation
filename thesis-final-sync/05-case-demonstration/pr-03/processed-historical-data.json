@@ -1,0 +1,573 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-02T13:53:56.911Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true
+  },
+  "metrics": {
+    "discussionCount": 16,
+    "commitCount": 6,
+    "fileChangedCount": 18,
+    "codeChangeCount": 28,
+    "additions": 402,
+    "deletions": 118,
+    "hunkCount": 34
+  },
+  "changeSize": {
+    "level": "large",
+    "rationale": "The change spans many files, commits, or hunks, so it has a broad cross-area impact."
+  },
+  "functionChanges": [
+    {
+      "changeId": "chg_0ilz7yh",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 100612,
+      "commitSha": "064ee6835617c78920a241b9c52d93da715272e8",
+      "committedAt": "2026-11-12T21:47:04Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0nm3u38",
+      "afterVersionId": "fv_16k4hur",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_0nm3u38",
+        "functionId": "fn_0v5580s",
+        "commitSha": "064ee6835617c78920a241b9c52d93da715272e8",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1701,
+        "endLine": 1705,
+        "rangeSource": "hunk_estimate",
+        "snippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_16k4hur",
+        "functionId": "fn_0v5580s",
+        "commitSha": "064ee6835617c78920a241b9c52d93da715272e8",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1701,
+        "endLine": 1716,
+        "rangeSource": "hunk_estimate",
+        "snippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 1701,
+      "endLine": 1716,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -1700,6 +1701,16 @@ export default async function build(",
+          "beforeStart": 1700,
+          "beforeEnd": 1705,
+          "afterStart": 1701,
+          "afterEnd": 1716,
+          "addedLines": 10,
+          "deletedLines": 0,
+          "evidenceRef": "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "beforeSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "afterSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "evidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_0uhlrbf",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 100612,
+      "commitSha": "0812bab3efebb543d7f898ec19e4f84856ebe7c6",
+      "committedAt": "2026-11-12T21:47:07Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0sxsq4x",
+      "afterVersionId": "fv_05at1fw",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_0sxsq4x",
+        "functionId": "fn_0v5580s",
+        "commitSha": "0812bab3efebb543d7f898ec19e4f84856ebe7c6",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1709,
+        "endLine": 1715,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_05at1fw",
+        "functionId": "fn_0v5580s",
+        "commitSha": "0812bab3efebb543d7f898ec19e4f84856ebe7c6",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1709,
+        "endLine": 1714,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n          })\n        })",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 1709,
+      "endLine": 1715,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1709,7 +1709,6 @@ export default async function build(",
+          "beforeStart": 1709,
+          "beforeEnd": 1715,
+          "afterStart": 1709,
+          "afterEnd": 1714,
+          "addedLines": 0,
+          "deletedLines": 1,
+          "evidenceRef": "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "beforeSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })",
+      "afterSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n          })\n        })",
+      "evidenceRefs": [
+        "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+        "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    }
+  ],
+  "seeds": [
+    {
+      "changeId": "chg_0ilz7yh:comment-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0nm3u38",
+      "afterVersionId": "fv_16k4hur",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -1700,6 +1701,16 @@ export default async function build(",
+          "beforeStart": 1700,
+          "beforeEnd": 1705,
+          "afterStart": 1701,
+          "afterEnd": 1716,
+          "addedLines": 10,
+          "deletedLines": 0,
+          "evidenceRef": "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "afterSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch only inserts or deletes comments, so it does not change runtime behavior.",
+      "relatedCommitIds": [
+        "064ee6835617c78920a241b9c52d93da715272e8"
+      ],
+      "evidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0ilz7yh:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0nm3u38",
+      "afterVersionId": "fv_16k4hur",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -1700,6 +1701,16 @@ export default async function build(",
+          "beforeStart": 1700,
+          "beforeEnd": 1705,
+          "afterStart": 1701,
+          "afterEnd": 1716,
+          "addedLines": 10,
+          "deletedLines": 0,
+          "evidenceRef": "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "afterSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "064ee6835617c78920a241b9c52d93da715272e8"
+      ],
+      "evidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0uhlrbf:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0sxsq4x",
+      "afterVersionId": "fv_05at1fw",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1709,7 +1709,6 @@ export default async function build(",
+          "beforeStart": 1709,
+          "beforeEnd": 1715,
+          "afterStart": 1709,
+          "afterEnd": 1714,
+          "addedLines": 0,
+          "deletedLines": 1,
+          "evidenceRef": "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })",
+      "afterSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n          })\n        })",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "0812bab3efebb543d7f898ec19e4f84856ebe7c6"
+      ],
+      "evidenceRefs": [
+        "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ],
+  "rationales": [
+    {
+      "changeId": "chg_0ilz7yh:comment-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0nm3u38",
+      "afterVersionId": "fv_16k4hur",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -1700,6 +1701,16 @@ export default async function build(",
+          "beforeStart": 1700,
+          "beforeEnd": 1705,
+          "afterStart": 1701,
+          "afterEnd": 1716,
+          "addedLines": 10,
+          "deletedLines": 0,
+          "evidenceRef": "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "afterSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "before": "The build function ended its route-type generation block without removing dev types.",
+      "after": "The build function now includes comments explaining that the TypeScript CLI checks the whole tsconfig and so calls `removeStaleDevTypes` (with distDirRoot and lockDistDir) to delete `.next/dev/types` when appropriate.",
+      "rationale": "Because the TypeScript CLI includes all files in tsconfig and stale `.next/dev/types` written by a stopped `next dev` can cause type-check failures. Therefore the build flow must remove those dev-only types prior to CLI checking. Solution: call `removeStaleDevTypes` from the build flow and document why it runs (passes distDirRoot and lockDistDir).",
+      "relatedCommitIds": [
+        "064ee6835617c78920a241b9c52d93da715272e8"
+      ],
+      "evidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+        "review_comment:4371618054"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_0ilz7yh:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0nm3u38",
+      "afterVersionId": "fv_16k4hur",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -1700,6 +1701,16 @@ export default async function build(",
+          "beforeStart": 1700,
+          "beforeEnd": 1705,
+          "afterStart": 1701,
+          "afterEnd": 1716,
+          "addedLines": 10,
+          "deletedLines": 0,
+          "evidenceRef": "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "afterSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "The build function did not call any helper to remove `.next/dev/types` before type checking.",
+      "after": "The build function awaits removeStaleDevTypes({ distDirRoot: path.join(dir, config.distDirRoot), lockDistDir: Boolean(config.experimental.lockDistDir) }) before continuing to type checking.",
+      "rationale": "Because stale dev-only types would otherwise remain and cause TypeScript CLI checks to fail after routes change. Therefore the build step invokes a removal helper to eliminate those stale dev types. Solution: await `removeStaleDevTypes` with the configured distDirRoot and lockDistDir flag before running CLI type checking.",
+      "relatedCommitIds": [
+        "064ee6835617c78920a241b9c52d93da715272e8"
+      ],
+      "evidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+        "review_comment:4371618054"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_0uhlrbf:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0sxsq4x",
+      "afterVersionId": "fv_05at1fw",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1709,7 +1709,6 @@ export default async function build(",
+          "beforeStart": 1709,
+          "beforeEnd": 1715,
+          "afterStart": 1709,
+          "afterEnd": 1714,
+          "addedLines": 0,
+          "deletedLines": 1,
+          "evidenceRef": "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })",
+      "afterSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n          })\n        })",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "build(...) called removeStaleDevTypes with distDirRoot and an explicit lockDistDir flag derived from config.experimental.lockDistDir.",
+      "after": "build(...) calls removeStaleDevTypes with only distDirRoot (removed the explicit lockDistDir argument).",
+      "rationale": "Because the removal logic now always uses the dist dir lock internally rather than being toggled by a caller flag. Therefore, callers no longer need to pass lockDistDir and the parameter was removed. Solution: stop passing lockDistDir and call removeStaleDevTypes({ distDirRoot }).",
+      "relatedCommitIds": [
+        "0812bab3efebb543d7f898ec19e4f84856ebe7c6"
+      ],
+      "evidenceRefs": [
+        "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+        "review_comment:4371618054"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "file"
+    }
+  ],
+  "retrievalContext": {
+    "query": "\"docs/01-app/03-api-reference/05-config/01-next-config-js/usetypescriptcli.mdx\" OR \"docs/01-app/03-api-reference/05-config/02-typescript.mdx\" OR \"docs/01-app/03-api-reference/06-cli/next.mdx\" OR \"packages/next/src/build/index.ts\" OR \"packages/next/src/cli/next-typegen.ts\" OR \"packages/next/src/lib/typescript/remove-stale-dev-types.ts\" OR \"packages/next/src/lib/typescript/runtypecheck.ts\" OR \"packages/next/src/lib/typescript/type-paths.ts\" OR \"test/development/stale-dev-types/fixture/app/before/layout.tsx\" OR \"test/development/stale-dev-types/fixture/app/before/page.tsx\" OR \"test/development/stale-dev-types/fixture/app/layout.tsx\" OR \"test/development/stale-dev-types/fixture/app/page.tsx\" OR \"test/development/stale-dev-types/fixture/app/temp-route/page.tsx\" OR \"test/development/stale-dev-types/stale-dev-types.test.ts\" OR \"test/production/app-dir/typescript-cli/typescript-cli.test.ts\" OR \"test/production/next-server-nft/next-server-nft.test.ts\" OR \"packages/next/src/build/lockfile.test.ts\" OR \"packages/next/src/build/lockfile.ts\"",
+    "targetAt": "2026-11-12T21:47:07.000Z",
+    "retrievalMethod": "postgres-full-text",
+    "documents": [
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101540,
+        "commitSha": "cbc19549823e96fbc644336220219864316c31e9",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in cbc1954 for PR #101540",
+        "sourceAt": "2026-11-12T09:20:54.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts",
+          "commit:cbc19549823e96fbc644336220219864316c31e9"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 062fc1d for PR #101978",
+        "sourceAt": "2026-11-25T07:10:08.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts",
+          "commit:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 148ad9a for PR #101978",
+        "sourceAt": "2026-11-30T20:07:21.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts",
+          "commit:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "4c2121488153dae33806167fc2c618f20320f45e",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 4c21214 for PR #101978",
+        "sourceAt": "2026-11-30T19:46:05.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts",
+          "commit:4c2121488153dae33806167fc2c618f20320f45e"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in ab296f8 for PR #101978",
+        "sourceAt": "2026-11-18T00:53:38.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts",
+          "commit:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "fa157cd61fb930255035a0becf34669a78142aed",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in fa157cd for PR #101978",
+        "sourceAt": "2026-11-24T19:14:42.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts",
+          "commit:fa157cd61fb930255035a0becf34669a78142aed"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:discussion:issue_comment:7149025100:chunk-2",
+        "kind": "discussion",
+        "issueNumber": 101978,
+        "commitSha": null,
+        "filename": null,
+        "title": "issue_comment by vercel[bot] on PR #101978 (part 2/3)",
+        "sourceAt": "2026-11-25T00:55:17.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "issue_comment:7149025100"
+        ],
+        "score": 0.4444444477558136
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:discussion:issue_comment:7149025100:chunk-3",
+        "kind": "discussion",
+        "issueNumber": 101978,
+        "commitSha": null,
+        "filename": null,
+        "title": "issue_comment by vercel[bot] on PR #101978 (part 3/3)",
+        "sourceAt": "2026-11-25T00:55:17.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "issue_comment:7149025100"
+        ],
+        "score": 0.2857142984867096
+      }
+    ]
+  }
+}

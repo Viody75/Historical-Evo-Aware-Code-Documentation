@@ -1,0 +1,34 @@
+profile: isolated-test-repository
+purpose: Verify the continuous-documentation workflow without changing an external repository.
+
+event:
+  fixture: tests/fixtures/merged-pr-event.json
+  accepted_when:
+    action: closed
+    pull_request.merged: true
+
+workflow:
+  file: .github/workflows/historical-autodocs.yml
+  critical_path:
+    - npm run test:function-granularity
+    - npm run build -- --webpack
+  documentation_path:
+    normal: run the isolated documentation worker immediately
+    slow: wait for CICD_SLOW_DELAY_MS, then run the same worker
+    failed: raise a controlled documentation-stage failure
+  isolation_rule: A documentation failure must not change a successful critical-path result.
+
+deployed_endpoint_profile:
+  required_repository_secrets:
+    - HISTORICAL_AUTODOCS_TRIGGER_URL
+    - HISTORICAL_AUTODOCS_TRIGGER_SECRET
+  request:
+    method: POST
+    endpoint: $HISTORICAL_AUTODOCS_TRIGGER_URL
+    body:
+      repo: $GITHUB_REPOSITORY
+      mode: issue
+      issueNumber: $PULL_REQUEST_NUMBER
+      batchSize: 1
+      generateSummaries: true
+  note: Secret values and an external test-repository URL are intentionally not stored in source control.

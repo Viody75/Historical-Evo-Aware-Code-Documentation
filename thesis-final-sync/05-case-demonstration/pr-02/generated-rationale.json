@@ -1,0 +1,138 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-01T17:44:09.749Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true,
+    "model": "gpt-5-mini"
+  },
+  "discussionNarratives": [
+    {
+      "narrative": "Multiple reviewers requested adjustments to the initial Rust implementation: ensure forward-slash paths across platforms, avoid unnecessary batching (prefer one turbo-tasks function per route), compute final stats directly instead of extra indirection, and avoid a separate post-build operation when possible. Test and test harness changes were iterated to make tests robust and reuse helper utilities.",
+      "outcome": "Author split work into per-route turbo tasks, normalized path separators, replaced intermediary structures with direct computation of stats, and moved emission into normal output-assets emission. Tests were updated to exercise multiple distDir cases and App Router page grouping.",
+      "participants": [
+        "sokra",
+        "mischnic"
+      ],
+      "evidenceRefs": [
+        "review_comment:4547821462",
+        "review_comment:4547831339",
+        "review_comment:4547833846",
+        "review_comment:4547849306",
+        "review_comment:4547876686",
+        "review_comment:4548598002",
+        "review_comment:4548641099",
+        "review_comment:4548655317",
+        "review_comment:4626700884",
+        "review_comment:4626715101",
+        "review_comment:4626737721",
+        "review_comment:4626787318",
+        "review_comment:4626926227"
+      ],
+      "relatedCommitIds": [
+        "cbc19549823e96fbc644336220219864316c31e9",
+        "197ab62cf9520ea17665e2121c178ebe6f96e30c",
+        "bbd0dc668f3cfb9a85d2e59fb9f0ac8dfac0b570"
+      ]
+    }
+  ],
+  "functionChangeRationales": [
+    {
+      "changeId": "chg_1vehn0r:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0cn48jt",
+      "afterVersionId": "fv_1067vs4",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -4853,14 +4852,6 @@ export default async function build(",
+          "beforeStart": 4853,
+          "beforeEnd": 4866,
+          "afterStart": 4852,
+          "afterEnd": 4857,
+          "addedLines": 0,
+          "deletedLines": 8,
+          "evidenceRef": "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "afterSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "The build flow explicitly called writeRouteBundleStats for Turbopack builds before telemetry flush.",
+      "after": "The explicit Turbopack-only writeRouteBundleStats call was removed; telemetry flush now follows directly.",
+      "rationale": "Because route bundle stats emission was moved into the normal output assets emission in Rust. Therefore, the explicit JS step in build is no longer needed. Solution: remove the conditional Turbopack write-route-bundle-stats invocation from build.",
+      "relatedCommitIds": [
+        "cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "evidenceRefs": [
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "commit:cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "rationaleEvidenceSource": "patch_excerpt",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_1vehn0r:control-structure-condition",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0cn48jt",
+      "afterVersionId": "fv_1067vs4",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -4853,14 +4852,6 @@ export default async function build(",
+          "beforeStart": 4853,
+          "beforeEnd": 4866,
+          "afterStart": 4852,
+          "afterEnd": 4857,
+          "addedLines": 0,
+          "deletedLines": 8,
+          "evidenceRef": "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "afterSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "change": "Control structure condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "before": "The build had a conditional block that ran writeRouteBundleStats when bundler === Bundler.Turbopack.",
+      "after": "That conditional block was removed, changing the control flow so the Turbopack-specific step no longer runs.",
+      "rationale": "Because the stats are now emitted as part of the general output assets process and not selectively for Turbopack. Therefore, the Bundler.Turbopack guard around the JS stat writer was unnecessary. Solution: remove the conditional and its body so the build no longer performs the JS-only stats write.",
+      "relatedCommitIds": [
+        "cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "evidenceRefs": [
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "commit:cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "rationaleEvidenceSource": "patch_excerpt",
+      "rationaleEvidenceScope": "diff_hunk"
+    }
+  ]
+}

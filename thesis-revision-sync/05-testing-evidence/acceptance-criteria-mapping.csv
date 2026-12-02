@@ -1,0 +1,11 @@
+requirement_id,acceptance_criterion,test_id,status,evidence
+FG-01,"function before/after and hunk preserved",T01,PASS,"tests/function-granularity.test.ts"
+FG-02,"multiple function changes remain separate",T02,PASS,"tests/function-granularity.test.ts"
+SEED-01,"same classification does not merge evidence",T03,PASS,"tests/function-granularity.test.ts"
+LINEAGE-01,"stable name/path connects and orders versions across PRs",T04,PASS,"tests/function-granularity.test.ts"
+EVID-01,"missing rationale is not promoted to human intent",T05,PASS,"tests/function-granularity.test.ts"
+LINEAGE-02,"ambiguous rename is unresolved",T06,PASS,"tests/function-granularity.test.ts"
+FG-03,"non-function changes remain distinguishable",T07,PASS,"tests/function-granularity.test.ts"
+EVID-02,"invalid reference is sanitized",T08,PASS,"tests/function-granularity.test.ts"
+BUILD-01,"new contracts and integration type-check",TC,PASS,"test-execution.log"
+UI-01,"developer can inspect identity versions hunks evidence and lineage",VIS-01,PASS,"FunctionEvolutionExplorer.tsx; production build"

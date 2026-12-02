@@ -1,0 +1,202 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-02T13:53:56.911Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true
+  },
+  "implementation": {
+    "service": "app/history-viewer/server/RationaleEvaluationService.ts",
+    "script": "scripts/evaluate-rationales.py",
+    "library": "bert-score==0.3.13",
+    "language": "en",
+    "modelType": "roberta-large",
+    "encoder": {
+      "identifier": "roberta-large",
+      "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "numLayers": 17,
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=5.22.2)"
+    },
+    "runtimePackages": {
+      "bert-score": "0.3.13",
+      "bert-score-module": "0.3.12",
+      "transformers": "5.22.2",
+      "torch": "2.15.0",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.4.0",
+      "numpy": "2.5.4"
+    },
+    "python": "3.13.5",
+    "numLayers": 17,
+    "batchSize": 64,
+    "nthreads": 4,
+    "idf": false,
+    "rescaleWithBaseline": false,
+    "aggregation": "macro arithmetic mean across PR-level candidate/reference pairs",
+    "maximumClaimsPerIssue": 24,
+    "maximumCharactersPerClaim": 1500,
+    "referenceExtractionPolicy": {
+      "maximumClaimsPerIssue": 24,
+      "maximumCharactersPerClaim": 1500,
+      "evidenceSelection": "balanced-round-robin",
+      "evidenceTypes": [
+        "issue",
+        "discussion",
+        "commit",
+        "patch"
+      ]
+    },
+    "candidateExtractionPolicy": {
+      "preferredInput": "generatedClaims",
+      "issueCandidateJoin": "newline in generatedClaims order"
+    }
+  },
+  "actualStoredResult": {
+    "dataset": "vercel/next.js-vercel-next-js-2026-12-01T17-09-21-464Z-raw-evidence-v1",
+    "generatedInput": "/Users/viodyalfairizi/Documents/Projects/0_projects_study/mock_projects/analyze-repo-history-via-github/nextjs-app/storage/history-snapshots/vercel-next-js-2026-12-01T17-09-21-464Z/history/evaluation/generated-comparison.json",
+    "groundTruth": "/Users/viodyalfairizi/Documents/Projects/0_projects_study/mock_projects/analyze-repo-history-via-github/nextjs-app/storage/history-snapshots/vercel-next-js-2026-12-01T17-09-21-464Z/history/evaluation/ground-truth.json",
+    "language": "en",
+    "modelType": "roberta-large",
+    "numLayers": 17,
+    "batchSize": 64,
+    "nthreads": 4,
+    "idf": false,
+    "rescaleWithBaseline": false,
+    "runtime": {
+      "python": "3.13.5",
+      "packages": {
+        "bert-score": "0.3.13",
+        "bert-score-module": "0.3.12",
+        "transformers": "5.22.2",
+        "torch": "2.15.0",
+        "tokenizers": "0.23.3",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4"
+      },
+      "encoder": {
+        "identifier": "roberta-large",
+        "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+        "numLayers": 17,
+        "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=5.22.2)"
+      }
+    },
+    "candidateExtractionPolicy": {
+      "preferredInput": "generatedClaims",
+      "issueCandidateJoin": "newline in generatedClaims order"
+    },
+    "referenceExtractionPolicy": {
+      "maximumClaimsPerIssue": 24,
+      "maximumCharactersPerClaim": 1500,
+      "evidenceSelection": "balanced-round-robin",
+      "evidenceTypes": [
+        "issue",
+        "discussion",
+        "commit",
+        "patch"
+      ]
+    },
+    "metricEngine": {
+      "name": "bert-score",
+      "semantic": true,
+      "fallback": false
+    },
+    "aggregate": {
+      "issueCount": 3,
+      "similarityScoreMacro": {
+        "precision": 0.837549646695455,
+        "recall": 0.8050535519917806,
+        "f1": 0.820978045463562
+      },
+      "bertScoreMacro": {
+        "precision": 0.837549646695455,
+        "recall": 0.8050535519917806,
+        "f1": 0.820978045463562
+      }
+    },
+    "issues": [
+      {
+        "issueNumber": 101978,
+        "similarityScore": {
+          "precision": 0.8388451337814331,
+          "recall": 0.8067166805267334,
+          "f1": 0.8224672675132751
+        },
+        "claimCounts": {
+          "generated": 6,
+          "reference": 24
+        },
+        "discussionUtilization": {
+          "discussionNarrativeCount": 1,
+          "whatChangedEvidenceSources": {
+            "patch_excerpt": 5
+          },
+          "discussionEvidenceRate": 0
+        },
+        "bertScore": {
+          "precision": 0.8388451337814331,
+          "recall": 0.8067166805267334,
+          "f1": 0.8224672675132751
+        }
+      },
+      {
+        "issueNumber": 101540,
+        "similarityScore": {
+          "precision": 0.8421210050582886,
+          "recall": 0.8060932159423828,
+          "f1": 0.8237133026123047
+        },
+        "claimCounts": {
+          "generated": 7,
+          "reference": 24
+        },
+        "discussionUtilization": {
+          "discussionNarrativeCount": 1,
+          "whatChangedEvidenceSources": {
+            "commit_message": 1,
+            "patch_excerpt": 4,
+            "discussion": 1
+          },
+          "discussionEvidenceRate": 0.16666666666666666
+        },
+        "bertScore": {
+          "precision": 0.8421210050582886,
+          "recall": 0.8060932159423828,
+          "f1": 0.8237133026123047
+        }
+      },
+      {
+        "issueNumber": 100612,
+        "similarityScore": {
+          "precision": 0.8316828012466431,
+          "recall": 0.8023507595062256,
+          "f1": 0.8167535662651062
+        },
+        "claimCounts": {
+          "generated": 6,
+          "reference": 24
+        },
+        "discussionUtilization": {
+          "discussionNarrativeCount": 1,
+          "whatChangedEvidenceSources": {
+            "patch_excerpt": 4,
+            "inferred": 1
+          },
+          "discussionEvidenceRate": 0
+        },
+        "bertScore": {
+          "precision": 0.8316828012466431,
+          "recall": 0.8023507595062256,
+          "f1": 0.8167535662651062
+        }
+      }
+    ],
+    "methodologicalNote": "BERTScore measures semantic similarity to the reference text; it does not by itself prove factual correctness."
+  },
+  "warnings": [
+    "The ground truth is a raw GitHub evidence proxy and requires human review.",
+    "No GitHub Copilot or GitKraken AI outputs are present locally."
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "dataset": "vercel/next.js-vercel-next-js-2026-12-01T17-09-21-464Z-raw-evidence-v1",
+  "language": "en",
+  "groundTruthType": "raw-github-evidence-proxy",
+  "requiresHumanReview": true,
+  "annotatorProtocol": "Review referenceRationale and atomic claims against the PR body, human discussions, commit messages, and patches. Record any corrections before reporting BERTScore.",
+  "selectionPolicy": {
+    "maximumClaimsPerIssue": 24,
+    "maximumCharactersPerClaim": 1500,
+    "evidenceSelection": "balanced-round-robin",
+    "evidenceTypes": [
+      "issue",
+      "discussion",
+      "commit",
+      "patch"
+    ]
+  },
+  "issues": [
+    {
+      "issueNumber": 101978,
+      "referenceRationale": "### What? `next build` now fails early, before compiling, with a clear error when `NODE_ENV=development` is set and the build isn't opted into development builds. A common cause is a leftover `NODE_ENV=development` in a shell profile, Dockerfile or CI config. ``` > \"NODE_ENV\" is set to \"development\", but `next build` creates a production build. Remove NODE_ENV from the environment that runs `next build` (e.g. your shell, Dockerfile or CI settings). To create a development build instead, set NODE_ENV=development and enable `experimental.allowDevelopmentBuild`. Read more: https://nextjs.org/docs/messages/non-standard-node-env ``` Before this change, an App Router build compiled and then failed while prerendering, and the error didn't mention `NODE_ENV`: ``` Error occurred prerendering page \"/_global-error\". TypeError: Cannot read properties of null (reading 'useContext') ``` These cases are unchanged: - `NODE_ENV` unset (the CLI defaults it to `production`), `production` and `test`. - Other non-standard values such as `staging`: they still only get the existing generic warning, and the build continues. - `NODE_ENV=development` with `experimental.allowDevelopmentBuild`, or `next build --debug-prerender` (which enables it). Both produce a consistent development build that can prerender. - `next dev` and `next start`. > [!WARNING] > **Breaking change:** `next build` with `NODE_ENV=development` and no opt-in now fails, including builds that used to succeed (e.g. some Pages Router b\n<!-- vercel-agent-review-status --> **Vercel Agent** finished reviewing your changes. <sub>[ab296f8](https://github.com/vercel/next.js/commit/ab296f8b66a993a32e86e3b0272eacf9fcb02bc9) • <relative-time datetime=\"2026-11-18T00:56:19.889Z\">Wed, 18 Nov 2026 00:56:19 GMT</relative-time></sub> Vercel Agent's latest review does not approve this pull request under the repository's review policy. <details> <summary>Explanation</summary> \\@timneutkens or \\@mischnic should review the NODE\\_ENV override in packages\\/next\\/src\\/build\\/index\\.ts\\:1227–1236\\: changing public build behavior triggers human review under the merge\\-base policy\\. I checked environment normalization\\, development\\-build opt\\-outs\\, worker inheritance\\, documentation\\, and regression coverage without confirming a defect\\. Full build tests were unavailable because dependencies and framework build artifacts are absent\\. </details> <details> <summary>Review steps (1m 36s)</summary> Preparing the workspace <sub>19.4s</sub> Analyzing the changes <sub>1m 14s</sub> Finalizing the review <sub>2.5s</sub> </details>\nUse NODE_ENV=production for next build when NODE_ENV=development Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n+- If `NODE_ENV` is set to `development` when running `next build`, Next.js warns and uses `production` for that build. See [Non-Standard `NODE_ENV`](/docs/messages/non-standard-node-env).\n<!-- __NEXT_TEST_REPORT_COMMENT__ --> ## Tests Passed <!-- ## Failing test suites --> Commit: 148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b [View workflow run](https://github.com/vercel/next.js/actions/runs/46502681390)\nNormalize non-standard NODE_ENV values during next build Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n+### `NODE_ENV=development` during `next build` + +`next build` creates a production build by default. If `NODE_ENV` is set to `development` when you run `next build`, Next.js warns and uses `NODE_ENV=production` for the rest of the build, so that the built code and the code running during the build (for example, while prerendering pages) agree on the environment. + +If you intentionally want a development build, for example to debug errors with React development warnings, enable `experimental.allowDevelopmentBuild` in `next.config.js` and set `NODE_ENV=development` explicitly. To debug prerendering errors, use `next build --debug-prerender` instead. +\nShould we just check that it isn't production? Theoretically this could be set to values other than `'development'` and `'production'`.\nFail next build early on a non-production NODE_ENV instead of overriding it Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n- // TODO: enforce `NODE_ENV` on `process.env`, and add a test: + // `next build` sets the runtime `process.env.NODE_ENV` to 'production' + // unless development builds are explicitly allowed.\n> To debug prerendering errors, use `next build --debug-prerender` instead. Is the prerendering error in Next.js itself? If it is, we should just say that prerendering is not expected to work with debug or non-prod builds?\nOnly fail next build early for NODE_ENV=development Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n+ // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender` + // also enables), the bundles inline `process.env.NODE_ENV` as + // 'production'. Keeping 'development' at runtime would make modules that + // read it at runtime load development builds next to the production + // ones (e.g. two copies of React), which fails during prerendering. Use + // 'production' for the rest of the build and its workers instead. + if ( + process.env.NODE_ENV === 'development' && + !config.experimental.allowDevelopmentBuild + ) { + Log.warn( + `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` + + `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` + + `Read more: https://nextjs.org/docs/messages/non-standard-node-env` + ) + Object.assign(process.env, { NODE_ENV: 'production' }) + } +\n:robot: Good call, updated in fa157cd. The override now applies to any NODE_ENV other than `production` or `test` (when `allowDevelopmentBuild` is off), and the warning names the actual value. I kept `test` as-is because it already builds fine and has existing DCE coverage (`non-standard-node-env-warning` › `should still DCE NODE_ENV specific code`). Note that `NODE_ENV=abc` didn't crash before this change on either bundler: `module.compiled.js` only branches on `development`, so the new `abc` test case covers normalization and the warning, not a crash fix.\nDon't point NODE_ENV build error at .env files Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n- // `next build`). Building with NODE_ENV=development additionally - // triggers unrelated turbopack production-build issues. + // `next build`). `next build` with NODE_ENV=development is covered by + // test/production/app-dir/build-node-env-development.\n:robot: The crash isn't in user code. Dev builds can prerender, as long as they're consistent: with `allowDevelopmentBuild` (which `--debug-prerender` enables) the bundles are compiled for development too, and the `allow-development-build` tests and the new `--debug-prerender` case pass. The crash only happened when the compiled code (production) and the runtime `NODE_ENV` (development) disagreed. I reworded the section in fa157cd: it now explains that the runtime value has to match the compiled code, and mentions `--debug-prerender` only as a debugging aid for errors in your own pages, not as a fix for this.\n+import type { ReactNode } from 'react' + +export default function Root({ children }: { children: ReactNode }) { + return ( + <html> + <body>{children}</body> + </html> + ) +}\nwhy object.assign instead of direct assignment to the property? we already know .env exists\n+export default function Page() { + return <p>hello world</p> +}\n<!-- vercel-agent-verified-review-status --> <!-- vercel-agent-review-parts:1VjdctvGFX6VU-RCFgf8tSXLrMSMEsmOMrKsMKrdqddjLoEDYi1gF9mzIMVk3PFVn6AznTxJ7vMofpLO2QUpSnaVuJ1JmjsCxJ49u-f7vvPzQ2QxQVW5aPgyGksN-xYL6dQc206VCKl0yD8ORDToDXbb_X77fu9i0Bv2e8PeXudhv_83EY2eGh3D_R6cmTnwZ7D6AJ48vdjv3jA5iuJoUMKgT1EcvWy1xihTcDlCYlIEi3OFC7BYGevg_T_-1Wq9upc7V9Gw252jTbDoJKZsfnb_3pUz1I4fVaYS6ZTR1O31n-590987fnL21ZOn3-xd9L_5YudJ79HXL77ajl7FUWUxkwnyiUfw8k8nT8-fjS8Ozy5eRXE0glbrDDElkFChJaOHrRa4XJH3iZQzdvn-3Y-09rQukCCRRQGZsetVG5902Kw3vZ-ik6qg5onqspR2OXqRLz_f766err-mejoC_mN6_fIiR5C1y40FIe4V9SWS1OkU7UyIbVDsdqHIYQpmodGC0o0X3Wcvzo7H3_KqhEiIttSpEG1yy0JpXhzDtHa8ikAbjWAyHxVn6iTHFKRFSUJ0vAdJLvUMoZSXSCDEROOVg2mtilSICSyUy-Hs2dGxEK-Pz54fpDjHwlQlagd4pRz0YZGjRVAOasIUnAmLY1jkKsn9vudjUI6wyPzd8rmmFuWl0rNm9-CLdOHQ5KzRM6jqaaESIdpTzOVcGQvOqtkMbeO5RT4IQ1WVVYHskscMFEojxUDGb07qe1ythNQg6S0HsqqKZQxSe7g2lrSBypo5asiUTpWere8oxUQRm1YUbMoSQYbfKG2h0Dah2eI16wi34SJsPIQv_UEJGFdpqjy4-bLCKeHw_MT_tzorwb2XE6VTvOo4GvYH9_uTa-7MlMvr6SZ3OGidN9SdFmba7T_Yk-kjuTfAB9OsN5W93UeDh7so9xLMkmw3ub-zm_Wmu9NuJZNLOUPyy7tkk64PXXe172envDGI6Jc-FNH2dgcOq4qvRDqwUn8alDgQ2oCpnBBtpWNQOilqjgGc88YwNrVDG4w1m6zgRnWSIKYxaLOATKoCjIa6mlmZYhMMABjB4YeoGwKZEl3O77zNhamLFGSWYcJOMU4Y39rDO5gkxjLM0XpAmAzO8MoJ0Xnj0fL-3T9hMj5-fnL8olOmkzUSnjGDfcADTobgVKmxdpeoKYZSUZJrlXRuKsZjmTiCzJrSQ20qCb0YTSixqnLUDcbaidGOEVC-ockw0HsIqUkohsToTM3WGpEVckbxKihtU7uqdut_S6lVhuQIfv7pFqtOmVRDZtvPP4EzThbNm_7Oo1u6tt_d0EYW6UYOo2G0AYmJj5fLrVkw6c-enb3-9uLw7OhwfPSaUcIYef3FX05OjwCtNRbe1ORAZgwDHa48nA0KI1MKYVotFOIDeOFV\n+import { nextTestSetup } from 'e2e-utils' +import fs from 'fs-extra' +import path from 'path' + +describe('build-node-env-development', () => { + const { next } = nextTestSetup({ + files: __dirname, + skipStart: true, + env: { NODE_ENV: 'development' }, + }) + + it('should build in production mode and name NODE_ENV in a warning', async () => { + const { exitCode, cliOutput } = await next.build() + + expect(cliOutput).toContain( + `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build.` + ) + // A mismatch between the inlined and the runtime NODE_ENV used to crash + // prerendering the built-in global error page. + expect(cliOutput).not.toContain(\"reading 'useContext'\") + expect(cliOutput).not.toContain('Error occurred prerendering page') + expect(exitCode).toBe(0) + + const html = await fs.readFile( + path.join(next.testDir, next.distDir, 'server/app/index.html'), + 'utf8' + ) + expect(html).toContain('hello world') + }) + + it('should keep NODE_ENV=development with --debug-prerender', async () => { + const { exitCode, cliOutput } = await next.build({ + args: ['--debug-prerender'], + }) + + expect(cliOutput).toContain( + `Prerendering is running in debug mode with NODE_ENV='development'.` + ) + expect(cliOutput).not.toContain('Using NODE_ENV=production for this build') + expect(exitCode).toBe(0)\n> [!WARNING] > **Confirmed · Major** — next\\.config gives different results in the main process and the build workers > > The override runs after the main process has loaded next\\.config with NODE_ENV\\=development\\. Processes started later evaluate next\\.config again, this time with NODE_ENV\\=production\\: the webpack build worker \\(webpack\\-build/impl\\.ts\\:429\\) and Turbopack's onBeforeDeferredEntries\\. So a config that branches on NODE_ENV resolves two different ways in one build, which contradicts the PR's claim that next\\.config still sees the caller's NODE_ENV\\. With `basePath: NODE_ENV==='development' ? '' : '/docs'`, the build now succeeds but writes a broken app\\: routes\\-manifest\\.json and the HTML use basePath '', while the compiled webpack runtime loads chunks from '/docs/_next/'\\. Before this change, the build failed loudly\\. > > Confirmed by running its repro on this commit and on the base: Its repro fails on the head as it says \\(exit 1\\); the base fails it differently \\(exit 1\\), so what it tests is new in this change\\. <!-- vercel-agent-verified-review-finding:f1 -->\n+import type { NextConfig } from 'next' + +const nextConfig: NextConfig = {} + +export default nextConfig",
+      "claims": [
+        {
+          "id": "RAW-101978-01",
+          "text": "### What? `next build` now fails early, before compiling, with a clear error when `NODE_ENV=development` is set and the build isn't opted into development builds. A common cause is a leftover `NODE_ENV=development` in a shell profile, Dockerfile or CI config. ``` > \"NODE_ENV\" is set to \"development\", but `next build` creates a production build. Remove NODE_ENV from the environment that runs `next build` (e.g. your shell, Dockerfile or CI settings). To create a development build instead, set NODE_ENV=development and enable `experimental.allowDevelopmentBuild`. Read more: https://nextjs.org/docs/messages/non-standard-node-env ``` Before this change, an App Router build compiled and then failed while prerendering, and the error didn't mention `NODE_ENV`: ``` Error occurred prerendering page \"/_global-error\". TypeError: Cannot read properties of null (reading 'useContext') ``` These cases are unchanged: - `NODE_ENV` unset (the CLI defaults it to `production`), `production` and `test`. - Other non-standard values such as `staging`: they still only get the existing generic warning, and the build continues. - `NODE_ENV=development` with `experimental.allowDevelopmentBuild`, or `next build --debug-prerender` (which enables it). Both produce a consistent development build that can prerender. - `next dev` and `next start`. > [!WARNING] > **Breaking change:** `next build` with `NODE_ENV=development` and no opt-in now fails, including builds that used to succeed (e.g. some Pages Router b",
+          "evidenceRefs": [
+            "issue:101978"
+          ],
+          "evidenceType": "issue"
+        },
+        {
+          "id": "RAW-101978-02",
+          "text": "<!-- vercel-agent-review-status --> **Vercel Agent** finished reviewing your changes. <sub>[ab296f8](https://github.com/vercel/next.js/commit/ab296f8b66a993a32e86e3b0272eacf9fcb02bc9) • <relative-time datetime=\"2026-11-18T00:56:19.889Z\">Wed, 18 Nov 2026 00:56:19 GMT</relative-time></sub> Vercel Agent's latest review does not approve this pull request under the repository's review policy. <details> <summary>Explanation</summary> \\@timneutkens or \\@mischnic should review the NODE\\_ENV override in packages\\/next\\/src\\/build\\/index\\.ts\\:1227–1236\\: changing public build behavior triggers human review under the merge\\-base policy\\. I checked environment normalization\\, development\\-build opt\\-outs\\, worker inheritance\\, documentation\\, and regression coverage without confirming a defect\\. Full build tests were unavailable because dependencies and framework build artifacts are absent\\. </details> <details> <summary>Review steps (1m 36s)</summary> Preparing the workspace <sub>19.4s</sub> Analyzing the changes <sub>1m 14s</sub> Finalizing the review <sub>2.5s</sub> </details>",
+          "evidenceRefs": [
+            "issue_comment:6965621905"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-03",
+          "text": "Use NODE_ENV=production for next build when NODE_ENV=development Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101978-04",
+          "text": "+- If `NODE_ENV` is set to `development` when running `next build`, Next.js warns and uses `production` for that build. See [Non-Standard `NODE_ENV`](/docs/messages/non-standard-node-env).",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:docs/01-app/02-guides/environment-variables.mdx"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-05",
+          "text": "<!-- __NEXT_TEST_REPORT_COMMENT__ --> ## Tests Passed <!-- ## Failing test suites --> Commit: 148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b [View workflow run](https://github.com/vercel/next.js/actions/runs/46502681390)",
+          "evidenceRefs": [
+            "issue_comment:6965625342"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-06",
+          "text": "Normalize non-standard NODE_ENV values during next build Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:fa157cd61fb930255035a0becf34669a78142aed"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101978-07",
+          "text": "+### `NODE_ENV=development` during `next build` + +`next build` creates a production build by default. If `NODE_ENV` is set to `development` when you run `next build`, Next.js warns and uses `NODE_ENV=production` for the rest of the build, so that the built code and the code running during the build (for example, while prerendering pages) agree on the environment. + +If you intentionally want a development build, for example to debug errors with React development warnings, enable `experimental.allowDevelopmentBuild` in `next.config.js` and set `NODE_ENV=development` explicitly. To debug prerendering errors, use `next build --debug-prerender` instead. +",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:errors/non-standard-node-env.mdx"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-08",
+          "text": "Should we just check that it isn't production? Theoretically this could be set to values other than `'development'` and `'production'`.",
+          "evidenceRefs": [
+            "review_comment:4669330347"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-09",
+          "text": "Fail next build early on a non-production NODE_ENV instead of overriding it Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101978-10",
+          "text": "- // TODO: enforce `NODE_ENV` on `process.env`, and add a test: + // `next build` sets the runtime `process.env.NODE_ENV` to 'production' + // unless development builds are explicitly allowed.",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/define-env.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-11",
+          "text": "> To debug prerendering errors, use `next build --debug-prerender` instead. Is the prerendering error in Next.js itself? If it is, we should just say that prerendering is not expected to work with debug or non-prod builds?",
+          "evidenceRefs": [
+            "review_comment:4669351666"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-12",
+          "text": "Only fail next build early for NODE_ENV=development Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:4c2121488153dae33806167fc2c618f20320f45e"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101978-13",
+          "text": "+ // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender` + // also enables), the bundles inline `process.env.NODE_ENV` as + // 'production'. Keeping 'development' at runtime would make modules that + // read it at runtime load development builds next to the production + // ones (e.g. two copies of React), which fails during prerendering. Use + // 'production' for the rest of the build and its workers instead. + if ( + process.env.NODE_ENV === 'development' && + !config.experimental.allowDevelopmentBuild + ) { + Log.warn( + `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` + + `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` + + `Read more: https://nextjs.org/docs/messages/non-standard-node-env` + ) + Object.assign(process.env, { NODE_ENV: 'production' }) + } +",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-14",
+          "text": ":robot: Good call, updated in fa157cd. The override now applies to any NODE_ENV other than `production` or `test` (when `allowDevelopmentBuild` is off), and the warning names the actual value. I kept `test` as-is because it already builds fine and has existing DCE coverage (`non-standard-node-env-warning` › `should still DCE NODE_ENV specific code`). Note that `NODE_ENV=abc` didn't crash before this change on either bundler: `module.compiled.js` only branches on `development`, so the new `abc` test case covers normalization and the warning, not a crash fix.",
+          "evidenceRefs": [
+            "review_comment:4685231923"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-15",
+          "text": "Don't point NODE_ENV build error at .env files Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101978-16",
+          "text": "- // `next build`). Building with NODE_ENV=development additionally - // triggers unrelated turbopack production-build issues. + // `next build`). `next build` with NODE_ENV=development is covered by + // test/production/app-dir/build-node-env-development.",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:test/e2e/non-standard-node-env-warning/non-standard-node-env-warning.test.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-17",
+          "text": ":robot: The crash isn't in user code. Dev builds can prerender, as long as they're consistent: with `allowDevelopmentBuild` (which `--debug-prerender` enables) the bundles are compiled for development too, and the `allow-development-build` tests and the new `--debug-prerender` case pass. The crash only happened when the compiled code (production) and the runtime `NODE_ENV` (development) disagreed. I reworded the section in fa157cd: it now explains that the runtime value has to match the compiled code, and mentions `--debug-prerender` only as a debugging aid for errors in your own pages, not as a fix for this.",
+          "evidenceRefs": [
+            "review_comment:4685232782"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-18",
+          "text": "+import type { ReactNode } from 'react' + +export default function Root({ children }: { children: ReactNode }) { + return ( + <html> + <body>{children}</body> + </html> + ) +}",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:test/production/app-dir/build-node-env-development/app/layout.tsx"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-19",
+          "text": "why object.assign instead of direct assignment to the property? we already know .env exists",
+          "evidenceRefs": [
+            "review_comment:4688694506"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-20",
+          "text": "+export default function Page() { + return <p>hello world</p> +}",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:test/production/app-dir/build-node-env-development/app/page.tsx"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-21",
+          "text": "<!-- vercel-agent-verified-review-status --> <!-- vercel-agent-review-parts:1VjdctvGFX6VU-RCFgf8tSXLrMSMEsmOMrKsMKrdqddjLoEDYi1gF9mzIMVk3PFVn6AznTxJ7vMofpLO2QUpSnaVuJ1JmjsCxJ49u-f7vvPzQ2QxQVW5aPgyGksN-xYL6dQc206VCKl0yD8ORDToDXbb_X77fu9i0Bv2e8PeXudhv_83EY2eGh3D_R6cmTnwZ7D6AJ48vdjv3jA5iuJoUMKgT1EcvWy1xihTcDlCYlIEi3OFC7BYGevg_T_-1Wq9upc7V9Gw252jTbDoJKZsfnb_3pUz1I4fVaYS6ZTR1O31n-590987fnL21ZOn3-xd9L_5YudJ79HXL77ajl7FUWUxkwnyiUfw8k8nT8-fjS8Ozy5eRXE0glbrDDElkFChJaOHrRa4XJH3iZQzdvn-3Y-09rQukCCRRQGZsetVG5902Kw3vZ-ik6qg5onqspR2OXqRLz_f766err-mejoC_mN6_fIiR5C1y40FIe4V9SWS1OkU7UyIbVDsdqHIYQpmodGC0o0X3Wcvzo7H3_KqhEiIttSpEG1yy0JpXhzDtHa8ikAbjWAyHxVn6iTHFKRFSUJ0vAdJLvUMoZSXSCDEROOVg2mtilSICSyUy-Hs2dGxEK-Pz54fpDjHwlQlagd4pRz0YZGjRVAOasIUnAmLY1jkKsn9vudjUI6wyPzd8rmmFuWl0rNm9-CLdOHQ5KzRM6jqaaESIdpTzOVcGQvOqtkMbeO5RT4IQ1WVVYHskscMFEojxUDGb07qe1ythNQg6S0HsqqKZQxSe7g2lrSBypo5asiUTpWere8oxUQRm1YUbMoSQYbfKG2h0Dah2eI16wi34SJsPIQv_UEJGFdpqjy4-bLCKeHw_MT_tzorwb2XE6VTvOo4GvYH9_uTa-7MlMvr6SZ3OGidN9SdFmba7T_Yk-kjuTfAB9OsN5W93UeDh7so9xLMkmw3ub-zm_Wmu9NuJZNLOUPyy7tkk64PXXe172envDGI6Jc-FNH2dgcOq4qvRDqwUn8alDgQ2oCpnBBtpWNQOilqjgGc88YwNrVDG4w1m6zgRnWSIKYxaLOATKoCjIa6mlmZYhMMABjB4YeoGwKZEl3O77zNhamLFGSWYcJOMU4Y39rDO5gkxjLM0XpAmAzO8MoJ0Xnj0fL-3T9hMj5-fnL8olOmkzUSnjGDfcADTobgVKmxdpeoKYZSUZJrlXRuKsZjmTiCzJrSQ20qCb0YTSixqnLUDcbaidGOEVC-ockw0HsIqUkohsToTM3WGpEVckbxKihtU7uqdut_S6lVhuQIfv7pFqtOmVRDZtvPP4EzThbNm_7Oo1u6tt_d0EYW6UYOo2G0AYmJj5fLrVkw6c-enb3-9uLw7OhwfPSaUcIYef3FX05OjwCtNRbe1ORAZgwDHa48nA0KI1MKYVotFOIDeOFV",
+          "evidenceRefs": [
+            "issue_comment:7149025100"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-22",
+          "text": "+import { nextTestSetup } from 'e2e-utils' +import fs from 'fs-extra' +import path from 'path' + +describe('build-node-env-development', () => { + const { next } = nextTestSetup({ + files: __dirname, + skipStart: true, + env: { NODE_ENV: 'development' }, + }) + + it('should build in production mode and name NODE_ENV in a warning', async () => { + const { exitCode, cliOutput } = await next.build() + + expect(cliOutput).toContain( + `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build.` + ) + // A mismatch between the inlined and the runtime NODE_ENV used to crash + // prerendering the built-in global error page. + expect(cliOutput).not.toContain(\"reading 'useContext'\") + expect(cliOutput).not.toContain('Error occurred prerendering page') + expect(exitCode).toBe(0) + + const html = await fs.readFile( + path.join(next.testDir, next.distDir, 'server/app/index.html'), + 'utf8' + ) + expect(html).toContain('hello world') + }) + + it('should keep NODE_ENV=development with --debug-prerender', async () => { + const { exitCode, cliOutput } = await next.build({ + args: ['--debug-prerender'], + }) + + expect(cliOutput).toContain( + `Prerendering is running in debug mode with NODE_ENV='development'.` + ) + expect(cliOutput).not.toContain('Using NODE_ENV=production for this build') + expect(exitCode).toBe(0)",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101978-23",
+          "text": "> [!WARNING] > **Confirmed · Major** — next\\.config gives different results in the main process and the build workers > > The override runs after the main process has loaded next\\.config with NODE_ENV\\=development\\. Processes started later evaluate next\\.config again, this time with NODE_ENV\\=production\\: the webpack build worker \\(webpack\\-build/impl\\.ts\\:429\\) and Turbopack's onBeforeDeferredEntries\\. So a config that branches on NODE_ENV resolves two different ways in one build, which contradicts the PR's claim that next\\.config still sees the caller's NODE_ENV\\. With `basePath: NODE_ENV==='development' ? '' : '/docs'`, the build now succeeds but writes a broken app\\: routes\\-manifest\\.json and the HTML use basePath '', while the compiled webpack runtime loads chunks from '/docs/_next/'\\. Before this change, the build failed loudly\\. > > Confirmed by running its repro on this commit and on the base: Its repro fails on the head as it says \\(exit 1\\); the base fails it differently \\(exit 1\\), so what it tests is new in this change\\. <!-- vercel-agent-verified-review-finding:f1 -->",
+          "evidenceRefs": [
+            "review_comment:4688715056"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101978-24",
+          "text": "+import type { NextConfig } from 'next' + +const nextConfig: NextConfig = {} + +export default nextConfig",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:test/production/app-dir/build-node-env-development/next.config.ts"
+          ],
+          "evidenceType": "patch"
+        }
+      ],
+      "rawEvidenceSummary": {
+        "issueUrl": "https://github.com/vercel/next.js/pull/101978",
+        "discussionCount": 17,
+        "commitCount": 5,
+        "patchCount": 28,
+        "selectedClaimCount": 24
+      }
+    },
+    {
+      "issueNumber": 101540,
+      "referenceRationale": "> [!NOTE] > Built on #101617 (merged). Alternative approach: #101506. ## What? Turbopack now computes `.next/diagnostics/route-bundle-stats.json` itself and emits it as a normal production output asset. This removes the JS `writeRouteBundleStats` step. - **Endpoint data:** In production, page endpoints expose the inputs for their first-load chunks through `EndpointOutput::first_load_chunks` (`FirstLoadChunks`). These point to data the endpoint already computes: - **App Router:** client references, client reference chunks and shared client chunks. Entry chunks use the same CSS and component-chunk filtering as `entryJSFiles`, followed by the shared root chunks. - **Pages Router:** the page's client chunk group, plus the `/_app` chunks. - **Per-route stats:** `route_bundle_stat` is one turbo-tasks function per route. It reads the first-load chunks from all of the route's endpoints, then: - dedupes chunks by path in endpoint order; - sums their `Asset::size()` values. - **Endpoint lists:** - Pages pages list their HTML endpoint followed by `/_app`. - App routes list all of their HTML endpoints. - **Excluded routes:** Pages Router API routes and App Router route handlers ship no client JS, so they have no row. - **Chunk size:** the new default `Asset::size()` returns `Vc<Option<u64>>`, reusing `AssetContent::len()`. Missing files and redirects have no size, so they aren't counted. - **Emission:** the asset is included in `output_assets_operation` for the full build or deferred pha\n<!-- __NEXT_TEST_REPORT_COMMENT__ --> ## Tests Passed <!-- ## Failing test suites --> Commit: bbd0dc668f3cfb9a85d2e59fb9f0ac8dfac0b570 [View workflow run](https://github.com/vercel/next.js/actions/runs/44505699026)\nCompute Turbopack route bundle stats in Rust Co-authored-by: Tobias Koppers <1365881+sokra@users.noreply.github.com>\n- AppPageRoute, Endpoint, EndpointOutput, EndpointOutputPaths, ModuleGraphs, Route, Routes, + AppPageRoute, Endpoint, EndpointOutput, EndpointOutputPaths, FirstLoadJs, ModuleGraphs, + Route, Routes, + first_load_js: None, + first_load_js: None, + first_load_js: None, - let (availability_info, client_shared_chunks, client_chunk_group_bootstrap_params) = - if is_app_page { - let client_shared_chunk_group = get_app_client_shared_chunk_group( - AssetIdent::from_path(project.project_path().owned().await?) - .with_modifier(rcstr!(\"client-shared-chunks\")) - .into_vc(), - this.app_project.client_runtime_entries(), - *module_graphs.full, - *client_chunking_context, - ); + let ( + availability_info, + client_shared_chunks, + client_shared_chunks_vc, + client_chunk_group_bootstrap_params, + ) = if is_app_page { + let client_shared_chunk_group = get_app_client_shared_chunk_group( + AssetIdent::from_path(project.project_path().owned().await?) + .with_modifier(rcstr!(\"client-shared-chunks\")) + .into_vc(), + this.app_project.client_runtime_entries(), + *module_graphs.full, + *client_chunking_context, + ); - client_assets.extend(client_shared_chunk_group.all_assets().await?); + client_assets.extend(client_shared_chunk_group.all_assets().await?); - let client_shared_chunk_group = client_shared_chunk_group.await?; - ( - client_shared_chunk_group.availability_info, - client_shared_chunk_group.assets.owned().await?, - client_shared_chunk_group - .chunk_group_bootstrap_params - .clone(), - )\nI don't think this was intentionally in windows path separator format. Make a PR below this to change the route bundle stats file to always use forward slashes\nAddress route bundle stats review feedback Co-authored-by: Tobias Koppers <1365881+sokra@users.noreply.github.com>\n+ first_load_js: None,\nThe batching doesn't make sense to me. Remove that\nExclude API routes from route bundle stats Co-authored-by: Tobias Koppers <1365881+sokra@users.noreply.github.com>\n+pub mod route_bundle_stats;\nKeep each route as a separate turbo-tasks function\n+ first_load_js: None,\nWhy do we compute FirstLoadJs first and convert to RouteBundleStats afterwards. This is unnecessary indirection. Can we compute the final data directly?\n- EndpointOutputPaths, ModuleGraphs, Route, Routes, + EndpointOutputPaths, FirstLoadJs, ModuleGraphs, Route, Routes, + // Only needed for the route bundle stats of production builds: the chunks listed for + // this page in its `build-manifest.json`. + let first_load_js = if this.ty == PageEndpointType::Html + && project.next_mode().await?.is_production() + { + Some(FirstLoadJs::PagesPage( + if this.pages_structure.await?.should_create_pages_entries { + self.client_chunk_group().await?.assets + } else { + OutputAssets::empty_resolved() + }, + )) + } else { + None + }; + + first_load_js,\nAvoid using a separate operation for that. Merge the logic into emit_all_output_assets and emit the file as OutputAsset on the normal way.\n-use next_core::app_structure::FileSystemPathVec; +use next_core::{ + app_structure::FileSystemPathVec, next_app::ClientReferencesChunks, + next_client_reference::ClientReferenceGraphResult, +}; + /// What the endpoint's page loads on first load, for the route bundle stats of production + /// builds. `None` for endpoints that don't render a page, and outside of production builds. + pub first_load_js: Option<FirstLoadJs>, +} + +/// The already computed values the first load JS of a page is derived from. See +/// [`crate::route_bundle_stats`]. +#[derive(Clone, Debug, PartialEq, Eq, NonLocalValue, Encode, Decode)] +pub enum FirstLoadJs { + /// An App Router page. + AppPage { + client_references: ResolvedVc<ClientReferenceGraphResult>, + client_references_chunks: ResolvedVc<ClientReferencesChunks>, + client_shared_chunks: ResolvedVc<OutputAssets>, + }, + /// A Pages Router page: the chunks listed in its build manifest. + PagesPage(ResolvedVc<OutputAssets>),\n:robot: Done. #101617 (now the base of this PR) makes the JS implementation always use forward slashes, and the Rust side here joins with `/` directly, so the `MAIN_SEPARATOR` conversion is gone.\n+//! Route bundle stats of production builds (`diagnostics/route-bundle-stats.json`). +//! +//! For every page route of both routers, lists the client JS chunks loaded on first load and +//! their total uncompressed size, sorted by size (largest first), then by route. + +use anyhow::{Context, Result}; +use bincode::{Decode, Encode}; +use next_core::next_manifests::route_bundle_stats::app_page_first_load_js_chunks; +use serde::Serialize; +use turbo_rcstr::RcStr; +use turbo_tasks::{FxIndexMap, ResolvedVc, TryJoinIterExt, Vc}; +use turbo_tasks_fs::{FileContent, FileSystem, FileSystemPath}; +use turbopack_core::{ + asset::{Asset, AssetContent}, + output::{OutputAsset, OutputAssets, OutputAssetsReference}, +}; + +use crate::{ + project::Project, + route::{Endpoint, FirstLoadJs, Route}, +}; + +/// The uncompressed size of an emitted asset. +#[turbo_tasks::function] +async fn asset_size(asset: ResolvedVc<Box<dyn OutputAsset>>) -> Result<Vc<u64>> { + Ok(Vc::cell(match &*asset.content().await? { + AssetContent::File(content) => match &*content.await? { + FileContent::Content(file) => file.content().len() as u64, + FileContent::NotFound => 0, + }, + AssetContent::Redirect { .. } => 0, + })) +} + +/// The first load JS chunks of an endpoint (`.js` files only, each once, in load order), with +/// their paths relative to `client_relative_path`, or `None` if the endpoint doesn't render a +/// page. +async fn endpoint_first_load_js_chunks( + endpoint: Vc<Box<dyn Endpoint>>, + client_relativ\n:robot: Done. Batching is removed; each route is now its own turbo-tasks function (`route_bundle_stat`).\n+pub mod route_bundle_stats;\n:robot: Done. Removed the `endpoint_first_load_js`/`ChunkStats` layer: `route_bundle_stat` reads the `EndpointOutput::first_load_js` inputs and builds the final row (chunk paths + bytes) directly. Sizes still come from a small per-chunk `asset_size` task, so a route doesn't depend on the full chunk contents.\n+use anyhow::Result; +use rustc_hash::FxHashSet; +use turbo_rcstr::RcStr; +use turbo_tasks::{FxIndexMap, ResolvedVc}; +use turbo_tasks_fs::FileSystemPath; +use turbopack_core::output::{OutputAsset, OutputAssets}; + +use crate::{ + next_app::ClientReferencesChunks, + next_client_reference::{ClientReferenceGraphResult, ClientReferenceType}, +}; + +/// The client JS chunks an App Router page loads on first load, for the route bundle stats +/// (`diagnostics/route-bundle-stats.json`) of production builds, with their paths relative to +/// `client_relative_path`. +/// +/// These are the page's entry JS files (the client reference manifest's `entryJSFiles`, across all +/// layout segments, in the same order) followed by the client chunks shared by all pages (the +/// build manifest's `rootMainFiles`). Only `.js` files are included, each once. +/// +/// This is not a turbo-tasks function: it only reads values that were already computed for the +/// page's output. It is called from the per-route task of `next_api::route_bundle_stats`. +pub async fn app_page_first_load_js_chunks( + client_references: ResolvedVc<ClientReferenceGraphResult>, + client_references_chunks: ResolvedVc<ClientReferencesChunks>, + client_shared_chunks: ResolvedVc<OutputAssets>, + client_relative_path: &FileSystemPath, + generate_component_chunks: bool, +) -> Result<Vec<(RcStr, ResolvedVc<Box<dyn OutputAsset>>)>> { + let ClientReferencesChunks { + client_component_client_chunks, + layout_segment_client_chunks, +\n:robot: Done. The separate operation is gone. `RouteBundleStatsAsset` is a regular `OutputAsset`, added to the output assets in `output_assets_operation` (whole build or deferred phase) and written by `emit_all_output_assets`. Interleaved benchmark vs canary: wall time -3.9s at 32 CPUs and unchanged at 16 CPUs (details in the description).\n+ route_bundle_stats::route_bundle_stats_asset_if_enabled, + let route_bundle_stats = route_bundle_stats_asset_if_enabled(project, app_dir_only).await?; + .chain(route_bundle_stats.iter().copied())",
+      "claims": [
+        {
+          "id": "RAW-101540-01",
+          "text": "> [!NOTE] > Built on #101617 (merged). Alternative approach: #101506. ## What? Turbopack now computes `.next/diagnostics/route-bundle-stats.json` itself and emits it as a normal production output asset. This removes the JS `writeRouteBundleStats` step. - **Endpoint data:** In production, page endpoints expose the inputs for their first-load chunks through `EndpointOutput::first_load_chunks` (`FirstLoadChunks`). These point to data the endpoint already computes: - **App Router:** client references, client reference chunks and shared client chunks. Entry chunks use the same CSS and component-chunk filtering as `entryJSFiles`, followed by the shared root chunks. - **Pages Router:** the page's client chunk group, plus the `/_app` chunks. - **Per-route stats:** `route_bundle_stat` is one turbo-tasks function per route. It reads the first-load chunks from all of the route's endpoints, then: - dedupes chunks by path in endpoint order; - sums their `Asset::size()` values. - **Endpoint lists:** - Pages pages list their HTML endpoint followed by `/_app`. - App routes list all of their HTML endpoints. - **Excluded routes:** Pages Router API routes and App Router route handlers ship no client JS, so they have no row. - **Chunk size:** the new default `Asset::size()` returns `Vc<Option<u64>>`, reusing `AssetContent::len()`. Missing files and redirects have no size, so they aren't counted. - **Emission:** the asset is included in `output_assets_operation` for the full build or deferred pha",
+          "evidenceRefs": [
+            "issue:101540"
+          ],
+          "evidenceType": "issue"
+        },
+        {
+          "id": "RAW-101540-02",
+          "text": "<!-- __NEXT_TEST_REPORT_COMMENT__ --> ## Tests Passed <!-- ## Failing test suites --> Commit: bbd0dc668f3cfb9a85d2e59fb9f0ac8dfac0b570 [View workflow run](https://github.com/vercel/next.js/actions/runs/44505699026)",
+          "evidenceRefs": [
+            "issue_comment:6789193773"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-03",
+          "text": "Compute Turbopack route bundle stats in Rust Co-authored-by: Tobias Koppers <1365881+sokra@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:cbc19549823e96fbc644336220219864316c31e9"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101540-04",
+          "text": "- AppPageRoute, Endpoint, EndpointOutput, EndpointOutputPaths, ModuleGraphs, Route, Routes, + AppPageRoute, Endpoint, EndpointOutput, EndpointOutputPaths, FirstLoadJs, ModuleGraphs, + Route, Routes, + first_load_js: None, + first_load_js: None, + first_load_js: None, - let (availability_info, client_shared_chunks, client_chunk_group_bootstrap_params) = - if is_app_page { - let client_shared_chunk_group = get_app_client_shared_chunk_group( - AssetIdent::from_path(project.project_path().owned().await?) - .with_modifier(rcstr!(\"client-shared-chunks\")) - .into_vc(), - this.app_project.client_runtime_entries(), - *module_graphs.full, - *client_chunking_context, - ); + let ( + availability_info, + client_shared_chunks, + client_shared_chunks_vc, + client_chunk_group_bootstrap_params, + ) = if is_app_page { + let client_shared_chunk_group = get_app_client_shared_chunk_group( + AssetIdent::from_path(project.project_path().owned().await?) + .with_modifier(rcstr!(\"client-shared-chunks\")) + .into_vc(), + this.app_project.client_runtime_entries(), + *module_graphs.full, + *client_chunking_context, + ); - client_assets.extend(client_shared_chunk_group.all_assets().await?); + client_assets.extend(client_shared_chunk_group.all_assets().await?); - let client_shared_chunk_group = client_shared_chunk_group.await?; - ( - client_shared_chunk_group.availability_info, - client_shared_chunk_group.assets.owned().await?, - client_shared_chunk_group - .chunk_group_bootstrap_params - .clone(), - )",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/app.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-05",
+          "text": "I don't think this was intentionally in windows path separator format. Make a PR below this to change the route bundle stats file to always use forward slashes",
+          "evidenceRefs": [
+            "review_comment:4547821462"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-06",
+          "text": "Address route bundle stats review feedback Co-authored-by: Tobias Koppers <1365881+sokra@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:197ab62cf9520ea17665e2121c178ebe6f96e30c"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101540-07",
+          "text": "+ first_load_js: None,",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/instrumentation.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-08",
+          "text": "The batching doesn't make sense to me. Remove that",
+          "evidenceRefs": [
+            "review_comment:4547831339"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-09",
+          "text": "Exclude API routes from route bundle stats Co-authored-by: Tobias Koppers <1365881+sokra@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:bbd0dc668f3cfb9a85d2e59fb9f0ac8dfac0b570"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-101540-10",
+          "text": "+pub mod route_bundle_stats;",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/lib.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-11",
+          "text": "Keep each route as a separate turbo-tasks function",
+          "evidenceRefs": [
+            "review_comment:4547833846"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-12",
+          "text": "+ first_load_js: None,",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/middleware.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-13",
+          "text": "Why do we compute FirstLoadJs first and convert to RouteBundleStats afterwards. This is unnecessary indirection. Can we compute the final data directly?",
+          "evidenceRefs": [
+            "review_comment:4547849306"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-14",
+          "text": "- EndpointOutputPaths, ModuleGraphs, Route, Routes, + EndpointOutputPaths, FirstLoadJs, ModuleGraphs, Route, Routes, + // Only needed for the route bundle stats of production builds: the chunks listed for + // this page in its `build-manifest.json`. + let first_load_js = if this.ty == PageEndpointType::Html + && project.next_mode().await?.is_production() + { + Some(FirstLoadJs::PagesPage( + if this.pages_structure.await?.should_create_pages_entries { + self.client_chunk_group().await?.assets + } else { + OutputAssets::empty_resolved() + }, + )) + } else { + None + }; + + first_load_js,",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/pages.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-15",
+          "text": "Avoid using a separate operation for that. Merge the logic into emit_all_output_assets and emit the file as OutputAsset on the normal way.",
+          "evidenceRefs": [
+            "review_comment:4547876686"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-16",
+          "text": "-use next_core::app_structure::FileSystemPathVec; +use next_core::{ + app_structure::FileSystemPathVec, next_app::ClientReferencesChunks, + next_client_reference::ClientReferenceGraphResult, +}; + /// What the endpoint's page loads on first load, for the route bundle stats of production + /// builds. `None` for endpoints that don't render a page, and outside of production builds. + pub first_load_js: Option<FirstLoadJs>, +} + +/// The already computed values the first load JS of a page is derived from. See +/// [`crate::route_bundle_stats`]. +#[derive(Clone, Debug, PartialEq, Eq, NonLocalValue, Encode, Decode)] +pub enum FirstLoadJs { + /// An App Router page. + AppPage { + client_references: ResolvedVc<ClientReferenceGraphResult>, + client_references_chunks: ResolvedVc<ClientReferencesChunks>, + client_shared_chunks: ResolvedVc<OutputAssets>, + }, + /// A Pages Router page: the chunks listed in its build manifest. + PagesPage(ResolvedVc<OutputAssets>),",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/route.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-17",
+          "text": ":robot: Done. #101617 (now the base of this PR) makes the JS implementation always use forward slashes, and the Rust side here joins with `/` directly, so the `MAIN_SEPARATOR` conversion is gone.",
+          "evidenceRefs": [
+            "review_comment:4548538713"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-18",
+          "text": "+//! Route bundle stats of production builds (`diagnostics/route-bundle-stats.json`). +//! +//! For every page route of both routers, lists the client JS chunks loaded on first load and +//! their total uncompressed size, sorted by size (largest first), then by route. + +use anyhow::{Context, Result}; +use bincode::{Decode, Encode}; +use next_core::next_manifests::route_bundle_stats::app_page_first_load_js_chunks; +use serde::Serialize; +use turbo_rcstr::RcStr; +use turbo_tasks::{FxIndexMap, ResolvedVc, TryJoinIterExt, Vc}; +use turbo_tasks_fs::{FileContent, FileSystem, FileSystemPath}; +use turbopack_core::{ + asset::{Asset, AssetContent}, + output::{OutputAsset, OutputAssets, OutputAssetsReference}, +}; + +use crate::{ + project::Project, + route::{Endpoint, FirstLoadJs, Route}, +}; + +/// The uncompressed size of an emitted asset. +#[turbo_tasks::function] +async fn asset_size(asset: ResolvedVc<Box<dyn OutputAsset>>) -> Result<Vc<u64>> { + Ok(Vc::cell(match &*asset.content().await? { + AssetContent::File(content) => match &*content.await? { + FileContent::Content(file) => file.content().len() as u64, + FileContent::NotFound => 0, + }, + AssetContent::Redirect { .. } => 0, + })) +} + +/// The first load JS chunks of an endpoint (`.js` files only, each once, in load order), with +/// their paths relative to `client_relative_path`, or `None` if the endpoint doesn't render a +/// page. +async fn endpoint_first_load_js_chunks( + endpoint: Vc<Box<dyn Endpoint>>, + client_relativ",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/route_bundle_stats.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-19",
+          "text": ":robot: Done. Batching is removed; each route is now its own turbo-tasks function (`route_bundle_stat`).",
+          "evidenceRefs": [
+            "review_comment:4548539938"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-20",
+          "text": "+pub mod route_bundle_stats;",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-core/src/next_manifests/mod.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-21",
+          "text": ":robot: Done. Removed the `endpoint_first_load_js`/`ChunkStats` layer: `route_bundle_stat` reads the `EndpointOutput::first_load_js` inputs and builds the final row (chunk paths + bytes) directly. Sizes still come from a small per-chunk `asset_size` task, so a route doesn't depend on the full chunk contents.",
+          "evidenceRefs": [
+            "review_comment:4548540929"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-22",
+          "text": "+use anyhow::Result; +use rustc_hash::FxHashSet; +use turbo_rcstr::RcStr; +use turbo_tasks::{FxIndexMap, ResolvedVc}; +use turbo_tasks_fs::FileSystemPath; +use turbopack_core::output::{OutputAsset, OutputAssets}; + +use crate::{ + next_app::ClientReferencesChunks, + next_client_reference::{ClientReferenceGraphResult, ClientReferenceType}, +}; + +/// The client JS chunks an App Router page loads on first load, for the route bundle stats +/// (`diagnostics/route-bundle-stats.json`) of production builds, with their paths relative to +/// `client_relative_path`. +/// +/// These are the page's entry JS files (the client reference manifest's `entryJSFiles`, across all +/// layout segments, in the same order) followed by the client chunks shared by all pages (the +/// build manifest's `rootMainFiles`). Only `.js` files are included, each once. +/// +/// This is not a turbo-tasks function: it only reads values that were already computed for the +/// page's output. It is called from the per-route task of `next_api::route_bundle_stats`. +pub async fn app_page_first_load_js_chunks( + client_references: ResolvedVc<ClientReferenceGraphResult>, + client_references_chunks: ResolvedVc<ClientReferencesChunks>, + client_shared_chunks: ResolvedVc<OutputAssets>, + client_relative_path: &FileSystemPath, + generate_component_chunks: bool, +) -> Result<Vec<(RcStr, ResolvedVc<Box<dyn OutputAsset>>)>> { + let ClientReferencesChunks { + client_component_client_chunks, + layout_segment_client_chunks, +",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-core/src/next_manifests/route_bundle_stats.rs"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-101540-23",
+          "text": ":robot: Done. The separate operation is gone. `RouteBundleStatsAsset` is a regular `OutputAsset`, added to the output assets in `output_assets_operation` (whole build or deferred phase) and written by `emit_all_output_assets`. Interleaved benchmark vs canary: wall time -3.9s at 32 CPUs and unchanged at 16 CPUs (details in the description).",
+          "evidenceRefs": [
+            "review_comment:4548542027"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-101540-24",
+          "text": "+ route_bundle_stats::route_bundle_stats_asset_if_enabled, + let route_bundle_stats = route_bundle_stats_asset_if_enabled(project, app_dir_only).await?; + .chain(route_bundle_stats.iter().copied())",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-napi-bindings/src/next_api/project.rs"
+          ],
+          "evidenceType": "patch"
+        }
+      ],
+      "rawEvidenceSummary": {
+        "issueUrl": "https://github.com/vercel/next.js/pull/101540",
+        "discussionCount": 26,
+        "commitCount": 3,
+        "patchCount": 31,
+        "selectedClaimCount": 24
+      }
+    },
+    {
+      "issueNumber": 100612,
+      "referenceRationale": "## Summary `tsconfig.json` includes both `.next/types/**/*.ts` and `.next/dev/types/**/*.ts`. After `next dev` stops, nothing updates `.next/dev/types` again. If a route is then moved, renamed or deleted, the stale `validator.ts` still imports the old files and constrains the old routes: - `next typegen && tsc --noEmit` fails with TS2307 (`Cannot find module '../../../app/before/page.js'`) and TS2344 (`LayoutRoutes` constraint). Running `next typegen` again does not help. - `next build` fails the same way with the default TypeScript CLI type check (`experimental.useTypeScriptCli`). That check covers the whole tsconfig project, so the existing dev-types filter on the TypeScript API path doesn't apply (#96620). Until now, the only workaround was deleting `.next/dev/types` by hand. This PR makes `next typegen` and `next build` (before type checking) remove `<distDir>/dev/types` when no `next dev` server is running. `next dev` regenerates these files on startup, so nothing is lost. - **Running dev server:** detected through the existing dev lockfile (`experimental.lockDistDir`, `<distDir>/dev/lock`). - If the lock is held, the types are left alone, since that server keeps them up to date. - Otherwise the lock is held while deleting, so a `next dev` that starts at the same time waits instead of having its fresh types removed. - Without a real lock (`lockDistDir` disabled, or WASM bindings) this is best-effort. - **Scope:** only `dev/types` is removed. The rest of `.next/dev` (cach\n<!-- __NEXT_TEST_REPORT_COMMENT__ --> ## Tests Passed <!-- ## Failing test suites --> Commit: 0812bab3efebb543d7f898ec19e4f84856ebe7c6 [View workflow run](https://github.com/vercel/next.js/actions/runs/43313662415)\nRemove stale .next/dev/types in next typegen and next build Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n-- The complete project selected by the configured `tsconfig` file is checked, including test files and `.next/dev/types` when included. The [`--debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) option does not limit this set and produces a warning when combined with the CLI checker. +- The complete project selected by the configured `tsconfig` file is checked, including test files and `.next/dev/types` when included. When no `next dev` server is running, `next build` removes `.next/dev/types` before type checking, so types for moved or deleted routes don't fail the build. The [`--debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) option does not limit this set and produces a warning when combined with the CLI checker.\ni don't think we need to document the deletion behavior here\nUpdate next-server NFT snapshot for remove-stale-dev-types Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n-> - The CLI checks the complete project selected by your `tsconfig` file. This includes test files and `.next/dev/types` when they are included by that configuration. [`next build --debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) does not narrow the files that are type checked and produces a warning when used with this option. +> - The CLI checks the complete project selected by your `tsconfig` file. This includes test files and `.next/dev/types` when they are included by that configuration. When no `next dev` server is running, `next build` removes `.next/dev/types` before type checking. [`next build --debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) does not narrow the files that are type checked and produces a warning when used with this option.\nditto\nAddress review feedback for stale dev type cleanup Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n-Output files are written to `<distDir>/types` (typically: `.next/dev/types` in development or `.next/types` in production): +Output files are written to `<distDir>/types` (typically `.next/types`). `next dev` writes its own types to `.next/dev/types`. When no `next dev` server is running, `next typegen` removes `.next/dev/types` so that types for moved or deleted routes don't fail type checking. `next dev` regenerates them when it starts.\nsimplify comment, something like: Optimistically removes types that are managed by next dev, unless we can tell that a next dev session is running. We do this because tsconfig includes both sets of types and without next dev running they will become stale. The types between build and dev merge so just deleting dev works.\nMake Lockfile.unlock regression test independent of process spies Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n+import { removeStaleDevTypes } from '../lib/typescript/remove-stale-dev-types' + + // The TypeScript CLI type check includes every file in tsconfig, + // so types left behind by a stopped `next dev` would fail it after + // routes are moved or deleted. `next dev` writes below the + // configured `distDir`, which can differ from the build output with + // `output: 'export'`. + await removeStaleDevTypes({ + distDirRoot: path.join(dir, config.distDirRoot), + lockDistDir: Boolean(config.experimental.lockDistDir), + })\ndo we need the type declaration here, i suspect that inference will figure it out?\nUpdate Lockfile.unlock test for the result-based lockfile API Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n+import { removeStaleDevTypes } from '../lib/typescript/remove-stale-dev-types' + // Types left behind by a stopped `next dev` would otherwise fail type checking + // after routes are moved or deleted. + await removeStaleDevTypes({ + distDirRoot: distDir, + lockDistDir: Boolean(nextConfig.experimental.lockDistDir), + }) +\nadd something like \". This may lead to unexpected type checking errors\"\nAlways use the dist dir lock for stale dev types Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>\n+import { existsSync } from 'fs' +import { rm } from 'fs/promises' +import path from 'path' + +import * as Log from '../../build/output/log' + +/** + * Removes the route types a previous `next dev` session wrote to + * `{distDirRoot}/dev/types`. + * + * tsconfig includes both `{distDirRoot}/types` and `{distDirRoot}/dev/types` to avoid + * config churn between dev and build. Once `next dev` has stopped, its types are + * no longer updated, so after a route is moved or deleted they reference files + * that no longer exist and fail type checking (e.g. a `tsc` run after + * `next typegen`, or the TypeScript CLI type check of `next build`). `next dev` + * regenerates them on startup, so removing them loses nothing. + * + * The types of a running `next dev` server are kept up to date by that server, + * so they are left in place. Running servers are detected through the dev + * lockfile (`experimental.lockDistDir`). The lock is held while removing the + * types, so a `next dev` starting concurrently waits instead of writing types + * that are then removed. Without a lockfile (`lockDistDir` disabled, or WASM + * bindings, which can't lock) a running server can't be detected and the types + * are removed regardless; that server writes them again on the next change. + * + * Must be called after the SWC bindings are loaded. + */ +export async function removeStaleDevTypes({ + distDirRoot, + lockDistDir, +}: { + /** The absolute configured `distDir`, before `next dev` appends `dev`. */ \ncan we just make `unlock` unfailable and document it as such\n- // the last dev session. + // the last dev session. Build also removes the types of a stopped dev server + // (see `removeStaleDevTypes`), but keeps those of a running one.\n:robot: Removed the sentence about deleting `.next/dev/types` (ce52da3d). <!-- NEXT_JS_LLM -->\n- // between dev/build modes + // between dev/build modes. `next build` and `next typegen` remove the dev types + // once the dev server has stopped, so they don't go stale (see `removeStaleDevTypes`).\n:robot: Removed here as well (ce52da3d). <!-- NEXT_JS_LLM -->",
+      "claims": [
+        {
+          "id": "RAW-100612-01",
+          "text": "## Summary `tsconfig.json` includes both `.next/types/**/*.ts` and `.next/dev/types/**/*.ts`. After `next dev` stops, nothing updates `.next/dev/types` again. If a route is then moved, renamed or deleted, the stale `validator.ts` still imports the old files and constrains the old routes: - `next typegen && tsc --noEmit` fails with TS2307 (`Cannot find module '../../../app/before/page.js'`) and TS2344 (`LayoutRoutes` constraint). Running `next typegen` again does not help. - `next build` fails the same way with the default TypeScript CLI type check (`experimental.useTypeScriptCli`). That check covers the whole tsconfig project, so the existing dev-types filter on the TypeScript API path doesn't apply (#96620). Until now, the only workaround was deleting `.next/dev/types` by hand. This PR makes `next typegen` and `next build` (before type checking) remove `<distDir>/dev/types` when no `next dev` server is running. `next dev` regenerates these files on startup, so nothing is lost. - **Running dev server:** detected through the existing dev lockfile (`experimental.lockDistDir`, `<distDir>/dev/lock`). - If the lock is held, the types are left alone, since that server keeps them up to date. - Otherwise the lock is held while deleting, so a `next dev` that starts at the same time waits instead of having its fresh types removed. - Without a real lock (`lockDistDir` disabled, or WASM bindings) this is best-effort. - **Scope:** only `dev/types` is removed. The rest of `.next/dev` (cach",
+          "evidenceRefs": [
+            "issue:100612"
+          ],
+          "evidenceType": "issue"
+        },
+        {
+          "id": "RAW-100612-02",
+          "text": "<!-- __NEXT_TEST_REPORT_COMMENT__ --> ## Tests Passed <!-- ## Failing test suites --> Commit: 0812bab3efebb543d7f898ec19e4f84856ebe7c6 [View workflow run](https://github.com/vercel/next.js/actions/runs/43313662415)",
+          "evidenceRefs": [
+            "issue_comment:6349597676"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-03",
+          "text": "Remove stale .next/dev/types in next typegen and next build Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:064ee6835617c78920a241b9c52d93da715272e8"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-100612-04",
+          "text": "-- The complete project selected by the configured `tsconfig` file is checked, including test files and `.next/dev/types` when included. The [`--debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) option does not limit this set and produces a warning when combined with the CLI checker. +- The complete project selected by the configured `tsconfig` file is checked, including test files and `.next/dev/types` when included. When no `next dev` server is running, `next build` removes `.next/dev/types` before type checking, so types for moved or deleted routes don't fail the build. The [`--debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) option does not limit this set and produces a warning when combined with the CLI checker.",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-05",
+          "text": "i don't think we need to document the deletion behavior here",
+          "evidenceRefs": [
+            "review_comment:4371608636"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-06",
+          "text": "Update next-server NFT snapshot for remove-stale-dev-types Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:701b2748be7f814f7799adfcad8dba67a20d0d6a"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-100612-07",
+          "text": "-> - The CLI checks the complete project selected by your `tsconfig` file. This includes test files and `.next/dev/types` when they are included by that configuration. [`next build --debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) does not narrow the files that are type checked and produces a warning when used with this option. +> - The CLI checks the complete project selected by your `tsconfig` file. This includes test files and `.next/dev/types` when they are included by that configuration. When no `next dev` server is running, `next build` removes `.next/dev/types` before type checking. [`next build --debug-build-paths`](/docs/app/api-reference/cli/next#next-build-options) does not narrow the files that are type checked and produces a warning when used with this option.",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/02-typescript.mdx"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-08",
+          "text": "ditto",
+          "evidenceRefs": [
+            "review_comment:4371609063"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-09",
+          "text": "Address review feedback for stale dev type cleanup Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:52d6c23e48172d6b42b977275c85c29b457af598"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-100612-10",
+          "text": "-Output files are written to `<distDir>/types` (typically: `.next/dev/types` in development or `.next/types` in production): +Output files are written to `<distDir>/types` (typically `.next/types`). `next dev` writes its own types to `.next/dev/types`. When no `next dev` server is running, `next typegen` removes `.next/dev/types` so that types for moved or deleted routes don't fail type checking. `next dev` regenerates them when it starts.",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/06-cli/next.mdx"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-11",
+          "text": "simplify comment, something like: Optimistically removes types that are managed by next dev, unless we can tell that a next dev session is running. We do this because tsconfig includes both sets of types and without next dev running they will become stale. The types between build and dev merge so just deleting dev works.",
+          "evidenceRefs": [
+            "review_comment:4371618054"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-12",
+          "text": "Make Lockfile.unlock regression test independent of process spies Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:37d3cb200c41b0900e383c97de49e3d59cba84eb"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-100612-13",
+          "text": "+import { removeStaleDevTypes } from '../lib/typescript/remove-stale-dev-types' + + // The TypeScript CLI type check includes every file in tsconfig, + // so types left behind by a stopped `next dev` would fail it after + // routes are moved or deleted. `next dev` writes below the + // configured `distDir`, which can differ from the build output with + // `output: 'export'`. + await removeStaleDevTypes({ + distDirRoot: path.join(dir, config.distDirRoot), + lockDistDir: Boolean(config.experimental.lockDistDir), + })",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-14",
+          "text": "do we need the type declaration here, i suspect that inference will figure it out?",
+          "evidenceRefs": [
+            "review_comment:4371639867"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-15",
+          "text": "Update Lockfile.unlock test for the result-based lockfile API Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:720af3cf25b38fabb29ea1fc6ac5d9dfcaee7c4f"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-100612-16",
+          "text": "+import { removeStaleDevTypes } from '../lib/typescript/remove-stale-dev-types' + // Types left behind by a stopped `next dev` would otherwise fail type checking + // after routes are moved or deleted. + await removeStaleDevTypes({ + distDirRoot: distDir, + lockDistDir: Boolean(nextConfig.experimental.lockDistDir), + }) +",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/cli/next-typegen.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-17",
+          "text": "add something like \". This may lead to unexpected type checking errors\"",
+          "evidenceRefs": [
+            "review_comment:4371641750"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-18",
+          "text": "Always use the dist dir lock for stale dev types Co-authored-by: Luke Sandberg <210140+lukesandberg@users.noreply.github.com>",
+          "evidenceRefs": [
+            "commit:0812bab3efebb543d7f898ec19e4f84856ebe7c6"
+          ],
+          "evidenceType": "commit"
+        },
+        {
+          "id": "RAW-100612-19",
+          "text": "+import { existsSync } from 'fs' +import { rm } from 'fs/promises' +import path from 'path' + +import * as Log from '../../build/output/log' + +/** + * Removes the route types a previous `next dev` session wrote to + * `{distDirRoot}/dev/types`. + * + * tsconfig includes both `{distDirRoot}/types` and `{distDirRoot}/dev/types` to avoid + * config churn between dev and build. Once `next dev` has stopped, its types are + * no longer updated, so after a route is moved or deleted they reference files + * that no longer exist and fail type checking (e.g. a `tsc` run after + * `next typegen`, or the TypeScript CLI type check of `next build`). `next dev` + * regenerates them on startup, so removing them loses nothing. + * + * The types of a running `next dev` server are kept up to date by that server, + * so they are left in place. Running servers are detected through the dev + * lockfile (`experimental.lockDistDir`). The lock is held while removing the + * types, so a `next dev` starting concurrently waits instead of writing types + * that are then removed. Without a lockfile (`lockDistDir` disabled, or WASM + * bindings, which can't lock) a running server can't be detected and the types + * are removed regardless; that server writes them again on the next change. + * + * Must be called after the SWC bindings are loaded. + */ +export async function removeStaleDevTypes({ + distDirRoot, + lockDistDir, +}: { + /** The absolute configured `distDir`, before `next dev` appends `dev`. */ ",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/remove-stale-dev-types.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-20",
+          "text": "can we just make `unlock` unfailable and document it as such",
+          "evidenceRefs": [
+            "review_comment:4371642989"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-21",
+          "text": "- // the last dev session. + // the last dev session. Build also removes the types of a stopped dev server + // (see `removeStaleDevTypes`), but keeps those of a running one.",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/runTypeCheck.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-22",
+          "text": ":robot: Removed the sentence about deleting `.next/dev/types` (ce52da3d). <!-- NEXT_JS_LLM -->",
+          "evidenceRefs": [
+            "review_comment:4383744314"
+          ],
+          "evidenceType": "discussion"
+        },
+        {
+          "id": "RAW-100612-23",
+          "text": "- // between dev/build modes + // between dev/build modes. `next build` and `next typegen` remove the dev types + // once the dev server has stopped, so they don't go stale (see `removeStaleDevTypes`).",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/type-paths.ts"
+          ],
+          "evidenceType": "patch"
+        },
+        {
+          "id": "RAW-100612-24",
+          "text": ":robot: Removed here as well (ce52da3d). <!-- NEXT_JS_LLM -->",
+          "evidenceRefs": [
+            "review_comment:4383745012"
+          ],
+          "evidenceType": "discussion"
+        }
+      ],
+      "rawEvidenceSummary": {
+        "issueUrl": "https://github.com/vercel/next.js/pull/100612",
+        "discussionCount": 16,
+        "commitCount": 6,
+        "patchCount": 28,
+        "selectedClaimCount": 24
+      }
+    }
+  ]
+}

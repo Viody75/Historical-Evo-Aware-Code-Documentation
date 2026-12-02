@@ -1,15 +1,20 @@
 import { EvolutionTimelineViewer } from "@/app/history-viewer/components/EvolutionTimelineViewer";
 import type {
   HistoricalExportPayload,
+  SnapshotNavigationTarget,
   SnapshotSummaryArtifacts,
 } from "@/app/history-viewer/types";
 
 export function HistorySnapshotWorkspace({
   payload,
   summaryArtifacts,
+  navigationTarget,
+  navigationRequestId,
 }: {
   payload: HistoricalExportPayload;
   summaryArtifacts: SnapshotSummaryArtifacts;
+  navigationTarget: SnapshotNavigationTarget | null;
+  navigationRequestId: number;
 }) {
   return (
     <div>
@@ -30,8 +35,10 @@ export function HistorySnapshotWorkspace({
         </div>
 
         <EvolutionTimelineViewer
+          key={`timeline-navigation-${navigationRequestId}`}
           payload={payload}
           summaryIndex={summaryArtifacts.index}
+          navigationTarget={navigationTarget}
         />
       </section>
     </div>

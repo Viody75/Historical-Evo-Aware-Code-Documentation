@@ -16,7 +16,12 @@ import type {
 const execFileAsync = promisify(execFile);
 const MAX_CLAIMS_PER_ISSUE = 24;
 const MAX_CLAIM_LENGTH = 1_500;
-const EVALUATION_SCHEMA_VERSION = 2;
+const EVALUATION_SCHEMA_VERSION = 3;
+const BERT_SCORE_LANGUAGE = "en";
+const BERT_SCORE_ENCODER = "roberta-large";
+const BERT_SCORE_NUM_LAYERS = 17;
+const BERT_SCORE_BATCH_SIZE = 64;
+const BERT_SCORE_THREADS = 4;
 
 type GroundTruthClaim = {
   id: string;
@@ -27,6 +32,11 @@ type GroundTruthClaim = {
 
 function normalizeText(value: string | null | undefined, limit = MAX_CLAIM_LENGTH) {
   return (value || "").replace(/\s+/g, " ").trim().slice(0, limit);
+}
+
+function isBotAuthor(author: string) {
+  const normalized = author.trim().toLowerCase();
+  return normalized.includes("[bot]") || normalized.endsWith("bot");
 }
 
 function patchExcerpt(patch: string) {
@@ -64,6 +74,9 @@ function buildIssueClaims(issue: HistoricalIssueEntry): GroundTruthClaim[] {
   }
 
   for (const discussion of issue.discussion) {
+    if (isBotAuthor(discussion.author)) {
+      continue;
+    }
     const text = normalizeText(discussion.body);
     if (!text) {
       continue;
@@ -212,6 +225,15 @@ export class RationaleEvaluationService {
         maximumCharactersPerClaim: MAX_CLAIM_LENGTH,
         evidenceSelection: "balanced-round-robin",
         evidenceTypes: ["issue", "discussion", "commit", "patch"],
+        sourceOrder: ["issue", "discussion", "commit", "patch"],
+        discussionFilter:
+          "exclude authors containing [bot] or ending with bot (case-insensitive)",
+        normalization: "collapse whitespace, trim, then keep the first 1500 characters",
+        patchExtraction:
+          "keep added/deleted lines only, exclude +++/--- headers, take the first 40 lines, join with spaces, then normalize",
+        duplicateHandling: "no semantic deduplication; source order is preserved",
+        fallback: "use the PR title only when every evidence queue is empty",
+        referenceConstruction: "join selected claim text with newline in selection order",
       },
       issues,
     };
@@ -226,6 +248,23 @@ export class RationaleEvaluationService {
       repo: summaryIndex.repo,
       generatedAt: summaryIndex.generatedAt,
       model: summaryIndex.model,
+      candidateExtractionPolicy: {
+        preferredInput: "generatedClaims",
+        includedSources: ["discussionNarratives", "whatChanged"],
+        discussionNarrativeFields: ["narrative", "outcome"],
+        whatChangedFields: ["change", "rationale"],
+        excludedSources: [
+          "background",
+          "changeContrast",
+          "impact",
+          "testingVerification",
+          "retrospectiveOutcomes",
+          "notes",
+        ],
+        fieldJoin: "single space after removing empty values",
+        issueCandidateJoin: "newline in generatedClaims order",
+        emptyRule: "fail evaluation when an issue has no non-empty generated claims",
+      },
       issues: summaryIndex.issues.map((summary) => ({
         issueNumber: summary.issueNumber,
         title: summary.title,
@@ -320,6 +359,16 @@ export class RationaleEvaluationService {
           paths.groundTruth,
           "--output",
           paths.metrics,
+          "--language",
+          BERT_SCORE_LANGUAGE,
+          "--model-type",
+          BERT_SCORE_ENCODER,
+          "--num-layers",
+          String(BERT_SCORE_NUM_LAYERS),
+          "--batch-size",
+          String(BERT_SCORE_BATCH_SIZE),
+          "--nthreads",
+          String(BERT_SCORE_THREADS),
           "--allow-lexical-fallback",
         ],
         {

@@ -1,0 +1,25 @@
+{
+  "artifactType": "reconstructed_from_code_and_actual_metrics",
+  "evaluator": "scripts/evaluate-rationales.py",
+  "dependency": {
+    "bertScore": "0.3.13",
+    "encoderModel": null,
+    "encoderModelNote": "modelType is null in stored metrics; the effective library default/model hash was not persisted",
+    "transformersVersion": null
+  },
+  "actualStoredSettings": {
+    "language": "en",
+    "modelType": null,
+    "rescaleWithBaseline": false,
+    "idfParameterPassed": false,
+    "idfEffectiveValue": "not persisted; evaluator relies on library default",
+    "aggregation": "macro mean across pull requests"
+  },
+  "evaluationUnit": "one pull request",
+  "candidate": "concatenated generatedClaims text",
+  "reference": "silver-ground-truth referenceRationale",
+  "fallback": "token-overlap-fallback only when explicitly allowed and clearly labeled",
+  "generationModelInSelectedSnapshot": "gpt-5-mini",
+  "promptTemplate": "docs/pr-sum-standard/template.txt",
+  "protocol": "docs/rationale-evaluation.md"
+}

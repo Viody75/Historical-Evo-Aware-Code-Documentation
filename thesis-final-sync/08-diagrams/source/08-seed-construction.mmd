@@ -1,0 +1,6 @@
+flowchart TD
+  H[Commit:file:hunk] --> I[Function change identity]
+  R[Change rule] --> I
+  I --> S[Seed: changeId, versions, scope, refs]
+  S --> L[LLM narrative completion]
+  L --> O[Identity-preserving contrast]

@@ -1,0 +1,64 @@
+{
+  "scenario": "slow",
+  "label": "Lambat",
+  "trigger": {
+    "status": "PASS",
+    "source": "tests/fixtures/merged-pr-event.json",
+    "eventType": "pull_request.closed",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 101978,
+    "merged": true,
+    "fixtureNotice": "Local verification fixture derived from the frozen research dataset; not a newly delivered GitHub webhook."
+  },
+  "criticalPath": {
+    "status": "PASS",
+    "reusedAcrossScenarios": true,
+    "test": {
+      "label": "function-tests",
+      "command": "npm run test:function-granularity",
+      "startedAt": "2026-12-02T13:50:23.957Z",
+      "completedAt": "2026-12-02T13:50:24.550Z",
+      "durationMs": 592.88,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdout": "\n> nextjs-app@0.1.0 test:function-granularity\n> node --experimental-strip-types --test tests/function-granularity.test.ts\n\n(node:91567) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/viodyalfairizi/Documents/Projects/0_projects_study/mock_projects/analyze-repo-history-via-github/nextjs-app/tests/function-granularity.test.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /Users/viodyalfairizi/Documents/Projects/0_projects_study/mock_projects/analyze-repo-history-via-github/nextjs-app/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ Test 01 - maps a single function modification and both patch sides (2.293541ms)\n✔ Test 02 - keeps multiple functions in one PR as separate instances (1.290833ms)\n✔ Test 03 - does not merge the same category across different functions (1.612959ms)\n✔ Test 04 - preserves a logical function ID across separate PRs (0.429541ms)\n✔ Test 05 - missing rationale remains patch evidence, not human intent (0.194084ms)\n✔ Test 06 - reports a possible rename as unresolved lineage (0.110959ms)\n✔ Test 07 - keeps configuration changes outside functions (0.154334ms)\n✔ Test 08 - removes invalid evidence and falls back to a real commit (0.191584ms)\n✔ Test 09 - routes same-file human review evidence to the local seed (0.686417ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 152.566792\n",
+      "stderr": ""
+    },
+    "build": {
+      "label": "production-build",
+      "command": "npm run build -- --webpack",
+      "startedAt": "2026-12-02T13:50:24.550Z",
+      "completedAt": "2026-12-02T13:52:04.357Z",
+      "durationMs": 99805.22,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdout": "\n> nextjs-app@0.1.0 build\n> next build --webpack\n\n▲ Next.js 16.2.4 (webpack)\n- Environments: .env.local\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 88s\n  Running TypeScript ...\n  Finished TypeScript in 2.3s ...\n  Collecting page data using 10 workers ...\n  Generating static pages using 10 workers (0/7) ...\n  Generating static pages using 10 workers (1/7) \r\n  Generating static pages using 10 workers (3/7) \r\n  Generating static pages using 10 workers (5/7) \r\n✓ Generating static pages using 10 workers (7/7) in 114ms\n  Finalizing page optimization ...\n  Collecting build traces ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ƒ /api/database\n├ ƒ /api/database/significance-flags\n├ ƒ /api/extension/history-trail\n├ ƒ /api/github\n├ ƒ /api/github/debug\n├ ƒ /api/history-snapshots\n├ ƒ /api/history-snapshots/[snapshotId]/evaluation\n├ ƒ /api/history-snapshots/[snapshotId]/repo\n├ ƒ /api/history-snapshots/[snapshotId]/repo/file\n├ ƒ /api/history-snapshots/[snapshotId]/summary\n├ ƒ /api/ingestion/trigger\n├ ƒ /api/rag/index\n├ ƒ /api/webhook\n└ ƒ /history-snapshots/[snapshotId]\n\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n",
+      "stderr": ""
+    },
+    "durationMs": 100398.1
+  },
+  "documentation": {
+    "scenario": "slow",
+    "startedAt": "2026-12-02T13:52:04.397Z",
+    "completedAt": "2026-12-02T13:52:07.445Z",
+    "durationMs": 3048.17,
+    "status": "PASS",
+    "delayMs": 3000,
+    "command": {
+      "label": "documentation-export",
+      "command": "/Users/viodyalfairizi/.nvm/versions/node/v24.7.0/bin/node scripts/cicd-documentation-worker.mjs slow thesis-final-sync/07-system-verification/cicd-evidence/generated-document-slow.json",
+      "startedAt": "2026-12-02T13:52:07.398Z",
+      "completedAt": "2026-12-02T13:52:07.445Z",
+      "durationMs": 46.71,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdout": "{\"artifactType\":\"isolated-continuous-documentation-output\",\"scenario\":\"slow\",\"generatedAt\":\"2026-12-02T13:52:07.438Z\",\"repository\":\"vercel/next.js\",\"pullRequestNumber\":101978,\"trigger\":\"pull_request.closed + merged=true\",\"stages\":[\"trigger accepted\",\"historical processing requested\",\"documentation artifact emitted\"],\"evidenceBoundary\":\"This fixture verifies CI orchestration only; it does not reacquire GitHub data or call the LLM.\"}\n",
+      "stderr": ""
+    },
+    "error": null
+  },
+  "expectedDocumentationStatus": "PASS",
+  "expectationMet": true,
+  "criticalPathIsolation": "PASS",
+  "finalStatus": "PASS_WITH_DOCUMENTATION_DELAY"
+}

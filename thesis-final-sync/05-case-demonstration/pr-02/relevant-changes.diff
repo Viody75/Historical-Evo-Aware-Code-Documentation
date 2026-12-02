@@ -1,0 +1,25 @@
+# commit cbc19549823e96fbc644336220219864316c31e9
+# file packages/next/src/build/index.ts
+@@ -132,7 +132,6 @@ import * as Log from './output/log'
+ import createSpinner, { finishSpinner } from './spinner'
+ import { trace, flushAllTraces, setGlobal, type Span } from '../trace'
+ import { readAnalyzeRoutes, writeAnalyzeSnapshot } from './analyze/snapshot'
+-import { writeRouteBundleStats } from './route-bundle-stats'
+ import {
+   detectConflictingPaths,
+   printPrerenderMatchers,
+@@ -4853,14 +4852,6 @@ export default async function build(
+         printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)
+       }
+ 
+-      if (bundler === Bundler.Turbopack) {
+-        await nextBuildSpan
+-          .traceChild('write-route-bundle-stats')
+-          .traceAsyncFn(() =>
+-            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)
+-          )
+-      }
+-
+       await nextBuildSpan
+         .traceChild('telemetry-flush')
+         .traceAsyncFn(() => telemetry.flush())

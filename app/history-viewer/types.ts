@@ -19,6 +19,13 @@ export interface DiscussionComment {
   body_html?: string;
   created_at: string;
   html_url?: string;
+  path?: string;
+  commit_id?: string;
+  original_commit_id?: string;
+  diff_hunk?: string;
+  line?: number | null;
+  original_line?: number | null;
+  side?: "LEFT" | "RIGHT" | null;
 }
 
 export interface Issue {
@@ -73,6 +80,13 @@ export interface HistoricalDiscussionEntry {
   createdAt: string;
   url?: string;
   body: string;
+  path?: string;
+  commitSha?: string;
+  originalCommitSha?: string;
+  diffHunk?: string;
+  line?: number | null;
+  originalLine?: number | null;
+  side?: "LEFT" | "RIGHT" | null;
 }
 
 export interface HistoricalCommitEntry {
@@ -304,7 +318,132 @@ export type SummaryChangeKind =
   | "Statement parent change"
   | "Statement update";
 
-export interface SummaryChangeContrastEntry {
+export type FunctionMappingStatus =
+  | "mapped"
+  | "outside_function"
+  | "unresolved";
+
+export type FunctionDetectionConfidence =
+  | "high"
+  | "medium"
+  | "low"
+  | "unresolved";
+
+export type FunctionKind =
+  | "function"
+  | "method"
+  | "arrow_function"
+  | "constructor"
+  | "callable";
+
+export type FunctionEvidenceScope =
+  | "pull_request"
+  | "commit"
+  | "file"
+  | "function"
+  | "diff_hunk";
+
+export interface FunctionPatchHunk {
+  hunkIndex: number;
+  header: string;
+  beforeStart: number;
+  beforeEnd: number;
+  afterStart: number;
+  afterEnd: number;
+  addedLines: number;
+  deletedLines: number;
+  evidenceRef: string;
+}
+
+export interface FunctionIdentityRecord {
+  functionId: string;
+  repository: string;
+  functionName: string;
+  qualifiedName: string;
+  currentFilePath: string;
+  functionKind: FunctionKind;
+}
+
+export interface FunctionVersionRecord {
+  versionId: string;
+  functionId: string;
+  commitSha: string;
+  side: "before" | "after";
+  filePath: string;
+  signature: string;
+  startLine: number;
+  endLine: number;
+  rangeSource: "signature_line" | "hunk_estimate";
+  snippet: string;
+  detectionMethod: string;
+}
+
+/**
+ * Deterministic, patch-based representation of one changed code scope.
+ * A null functionId is intentional for non-function or unresolved changes.
+ */
+export interface FunctionChangeInstance {
+  changeId: string;
+  repository: string;
+  pullRequestNumber: number;
+  commitSha: string;
+  committedAt: string;
+  parentCommitSha: null;
+  filePath: string;
+  functionId: string | null;
+  beforeVersionId: string | null;
+  afterVersionId: string | null;
+  functionName: string | null;
+  qualifiedName: string | null;
+  signature: string | null;
+  functionKind: FunctionKind | null;
+  identity: FunctionIdentityRecord | null;
+  beforeVersion: FunctionVersionRecord | null;
+  afterVersion: FunctionVersionRecord | null;
+  mappingStatus: FunctionMappingStatus;
+  confidence: FunctionDetectionConfidence;
+  detectionMethod: string;
+  startLine: number | null;
+  endLine: number | null;
+  rangeSource: "signature_line" | "hunk_estimate" | "unavailable";
+  affectedHunks: FunctionPatchHunk[];
+  beforeSnippet: string;
+  afterSnippet: string;
+  evidenceRefs: string[];
+  evidenceScope: FunctionEvidenceScope;
+  lineageStatus: "supported_same_path_and_name" | "not_applicable" | "unresolved";
+}
+
+export interface FunctionLineageRecord {
+  functionId: string;
+  identity: FunctionIdentityRecord;
+  firstSeenAt: string;
+  lastSeenAt: string;
+  pullRequestNumbers: number[];
+  versions: FunctionVersionRecord[];
+  changes: FunctionChangeInstance[];
+}
+
+export interface FunctionScopedChangeMetadata {
+  changeId?: string;
+  functionId?: string | null;
+  beforeVersionId?: string | null;
+  afterVersionId?: string | null;
+  functionName?: string | null;
+  functionSignature?: string | null;
+  functionKind?: FunctionKind | null;
+  mappingStatus?: FunctionMappingStatus;
+  confidence?: FunctionDetectionConfidence;
+  detectionMethod?: string;
+  affectedFile?: string;
+  affectedHunks?: FunctionPatchHunk[];
+  evidenceScope?: FunctionEvidenceScope;
+  beforeSnippet?: string;
+  afterSnippet?: string;
+}
+
+export interface SummaryChangeContrastEntry
+  extends FunctionScopedChangeMetadata {
   change: SummaryChangeKind;
   significance: SummaryChangeSignificance;
   group?: SummaryChangeGroup;
@@ -320,9 +459,17 @@ export interface SummaryChangeContrastEntry {
     | "commit_message"
     | "patch_excerpt"
     | "inferred";
+  rationaleEvidenceRefs?: string[];
+  rationaleEvidenceSource?:
+    | "discussion"
+    | "commit_message"
+    | "patch_excerpt"
+    | "inferred";
+  rationaleEvidenceScope?: FunctionEvidenceScope | "unresolved";
 }
 
-export interface SummaryChangeContrastSeed {
+export interface SummaryChangeContrastSeed
+  extends FunctionScopedChangeMetadata {
   change: SummaryChangeKind;
   significance: SummaryChangeSignificance;
   group: SummaryChangeGroup;
@@ -358,6 +505,7 @@ export interface GeneratedIssueSummary {
   background: string;
   discussionNarratives: SummaryDiscussionNarrative[];
   whatChanged: SummaryWhatChangedEntry[];
+  functionChangeInstances?: FunctionChangeInstance[];
   significanceFlags?: SummarySignificanceFlag[];
   changeContrast?: SummaryChangeContrastEntry[];
   changeSize?: SummaryChangeSize;
@@ -396,6 +544,7 @@ export interface SnapshotSummaryIndex {
   generatedAt: string;
   model: string;
   templatePath: string;
+  functionLineages?: FunctionLineageRecord[];
   issues: GeneratedIssueSummary[];
 }
 

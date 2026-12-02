@@ -1,0 +1,30 @@
+{
+  "artifactType": "actual_evaluation_inventory",
+  "revisionCompatibility": "pre_function_granularity_revision",
+  "totalRepositories": 3,
+  "totalPullRequests": 9,
+  "datasets": [
+    {
+      "repository": "microsoft/vscode",
+      "snapshotId": "microsoft-vscode-2026-11-10T05-55-09-991Z",
+      "pullRequests": [163845, 166126, 166459],
+      "metricEngine": "bert-score",
+      "macroF1": 0.8274332682291666
+    },
+    {
+      "repository": "nodejs/node",
+      "snapshotId": "nodejs-node-2026-11-10T07-51-21-865Z",
+      "pullRequests": [41761, 41749, 41696],
+      "metricEngine": "bert-score",
+      "macroF1": 0.7922158241271973
+    },
+    {
+      "repository": "vercel/next.js",
+      "snapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+      "pullRequests": [94726, 95065, 95069],
+      "metricEngine": "bert-score",
+      "macroF1": 0.8047319253285726
+    }
+  ],
+  "warning": "Scores describe the pre-revision PR-level pipeline and must not be attributed to the revised function-level pipeline."
+}

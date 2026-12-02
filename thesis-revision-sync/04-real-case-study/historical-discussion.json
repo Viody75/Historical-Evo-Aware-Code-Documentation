@@ -1,0 +1,84 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_system_output",
+    "generatedAt": "2026-12-01T14:51:54.728Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "discussion": [
+    {
+      "id": 4771868521,
+      "type": "issue_comment",
+      "author": "github-actions[bot]",
+      "createdAt": "2026-06-22T18:56:53Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#issuecomment-4771868521",
+      "body": "<!-- __NEXT_TEST_REPORT_COMMENT__ -->\n## Tests Passed\n\n<!-- ## Failing test suites -->\nCommit: 0df634bbbdfd486d4d5397587a8f58a7850bcbbc\n"
+    },
+    {
+      "id": 4771868691,
+      "type": "issue_comment",
+      "author": "github-actions[bot]",
+      "createdAt": "2026-06-22T18:56:54Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#issuecomment-4771868691",
+      "body": "<!-- __NEXT_STATS_COMMENT__ -->\n## Stats cancelled\n\nCommit: 0df634bbbdfd486d4d5397587a8f58a7850bcbbc\n[View workflow run](https://github.com/vercel/next.js/actions/runs/27986153560)\n"
+    },
+    {
+      "id": 3455086844,
+      "type": "review_comment",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:01:13Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455086844",
+      "body": "Now this name doesn't make sense. `CodeModuleIdsAndAssetIdents`?"
+    },
+    {
+      "id": 3455088448,
+      "type": "review_comment",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:01:31Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455088448",
+      "body": "This is getting path through `AssetIdent`"
+    },
+    {
+      "id": 3455100599,
+      "type": "review_comment",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:03:48Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455100599",
+      "body": "Let's sort by path, and then the rest of the id.\n\nIf it's easy to add `Ord` to `AssetIdent` and get an asset ident here, do that, otherwise just produce tuples of `(path, id)`."
+    },
+    {
+      "id": 3455102149,
+      "type": "review_comment",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:04:05Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455102149",
+      "body": "Let's also sort this by path to get the same gzip benefits."
+    },
+    {
+      "id": 3455630630,
+      "type": "review_comment",
+      "author": "sampoder",
+      "createdAt": "2026-06-22T21:46:56Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455630630",
+      "body": "Fixed, changed to `CodeModuleIdsAndPaths`"
+    },
+    {
+      "id": 3455633309,
+      "type": "review_comment",
+      "author": "sampoder",
+      "createdAt": "2026-06-22T21:47:34Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633309",
+      "body": "Talked IRL - deriving `Ord` on `AssetIdent` is challenging because of `FileSystemPath`"
+    },
+    {
+      "id": 3455633958,
+      "type": "review_comment",
+      "author": "sampoder",
+      "createdAt": "2026-06-22T21:47:44Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633958",
+      "body": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633309"
+    }
+  ]
+}

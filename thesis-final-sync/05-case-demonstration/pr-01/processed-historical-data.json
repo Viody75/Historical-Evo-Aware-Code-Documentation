@@ -1,0 +1,1634 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-02T13:53:56.911Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true
+  },
+  "metrics": {
+    "discussionCount": 17,
+    "commitCount": 5,
+    "fileChangedCount": 10,
+    "codeChangeCount": 28,
+    "additions": 234,
+    "deletions": 87,
+    "hunkCount": 29
+  },
+  "changeSize": {
+    "level": "large",
+    "rationale": "The change spans many files, commits, or hunks, so it has a broad cross-area impact."
+  },
+  "functionChanges": [
+    {
+      "changeId": "chg_1nv8ls5",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 101978,
+      "commitSha": "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+      "committedAt": "2026-11-18T00:53:38Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_1fyqydz",
+        "functionId": "fn_0v5580s",
+        "commitSha": "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1218,
+        "endLine": 1223,
+        "rangeSource": "hunk_estimate",
+        "snippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_183jnly",
+        "functionId": "fn_0v5580s",
+        "commitSha": "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1218,
+        "endLine": 1241,
+        "rangeSource": "hunk_estimate",
+        "snippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 1218,
+      "endLine": 1241,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts",
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_1yxg35o",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 101978,
+      "commitSha": "fa157cd61fb930255035a0becf34669a78142aed",
+      "committedAt": "2026-11-24T19:14:42Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1cf1vk8",
+      "afterVersionId": "fv_01imnxz",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_1cf1vk8",
+        "functionId": "fn_0v5580s",
+        "commitSha": "fa157cd61fb930255035a0becf34669a78142aed",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1220,
+        "endLine": 1235,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_01imnxz",
+        "functionId": "fn_0v5580s",
+        "commitSha": "fa157cd61fb930255035a0becf34669a78142aed",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1220,
+        "endLine": 1239,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 1220,
+      "endLine": 1239,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,16 +1220,20 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1235,
+          "afterStart": 1220,
+          "afterEnd": 1239,
+          "addedLines": 10,
+          "deletedLines": 6,
+          "evidenceRef": "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "evidenceRefs": [
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts",
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_0sijtx8",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 101978,
+      "commitSha": "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+      "committedAt": "2026-11-25T07:10:08Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0ya4oig",
+      "afterVersionId": "fv_1vlv3yf",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_0ya4oig",
+        "functionId": "fn_0v5580s",
+        "commitSha": "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1220,
+        "endLine": 1243,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_1vlv3yf",
+        "functionId": "fn_0v5580s",
+        "commitSha": "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1220,
+        "endLine": 1246,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError\n        err.code = 'NON_STANDARD_NODE_ENV_BUILD'\n        throw err\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 1220,
+      "endLine": 1246,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,24 +1220,27 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1243,
+          "afterStart": 1220,
+          "afterEnd": 1246,
+          "addedLines": 12,
+          "deletedLines": 9,
+          "evidenceRef": "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError\n        err.code = 'NON_STANDARD_NODE_ENV_BUILD'\n        throw err\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "evidenceRefs": [
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts",
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_10ickcc",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 101978,
+      "commitSha": "4c2121488153dae33806167fc2c618f20320f45e",
+      "committedAt": "2026-11-30T19:46:05Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1qbsdnc",
+      "afterVersionId": "fv_1n1gds7",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_1qbsdnc",
+        "functionId": "fn_0v5580s",
+        "commitSha": "4c2121488153dae33806167fc2c618f20320f45e",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1220,
+        "endLine": 1236,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_1n1gds7",
+        "functionId": "fn_0v5580s",
+        "commitSha": "4c2121488153dae33806167fc2c618f20320f45e",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1220,
+        "endLine": 1235,
+        "rangeSource": "hunk_estimate",
+        "snippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. A runtime value of 'development' makes modules that pick\n      // an implementation at runtime (e.g. `module.compiled.js`) load\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      // Other non-standard values only get the generic warning from the CLI.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 1220,
+      "endLine": 1236,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,17 +1220,16 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1236,
+          "afterStart": 1220,
+          "afterEnd": 1235,
+          "addedLines": 4,
+          "deletedLines": 5,
+          "evidenceRef": "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. A runtime value of 'development' makes modules that pick\n      // an implementation at runtime (e.g. `module.compiled.js`) load\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      // Other non-standard values only get the generic warning from the CLI.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "evidenceRefs": [
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts",
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    },
+    {
+      "changeId": "chg_1rkfswc",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 101978,
+      "commitSha": "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b",
+      "committedAt": "2026-11-30T20:07:21Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1u4u14o",
+      "afterVersionId": "fv_0mmkyg7",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_1u4u14o",
+        "functionId": "fn_0v5580s",
+        "commitSha": "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1234,
+        "endLine": 1240,
+        "rangeSource": "hunk_estimate",
+        "snippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_0mmkyg7",
+        "functionId": "fn_0v5580s",
+        "commitSha": "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 1234,
+        "endLine": 1240,
+        "rangeSource": "hunk_estimate",
+        "snippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from the environment that runs \\`next build\\` (e.g. your shell, Dockerfile or CI settings). ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 1234,
+      "endLine": 1240,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1234,7 +1234,7 @@ export default async function build(",
+          "beforeStart": 1234,
+          "beforeEnd": 1240,
+          "afterStart": 1234,
+          "afterEnd": 1240,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "beforeSnippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+      "afterSnippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from the environment that runs \\`next build\\` (e.g. your shell, Dockerfile or CI settings). ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+      "evidenceRefs": [
+        "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts",
+        "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts:hunk:0"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    }
+  ],
+  "seeds": [
+    {
+      "changeId": "chg_1nv8ls5:comment-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch only inserts or deletes comments, so it does not change runtime behavior.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1nv8ls5:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1nv8ls5:control-structure-condition",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Control structure condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "reason": "The patch changes a control-structure condition, so the program's decision path may change.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1nv8ls5:loop-condition",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Loop condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "reason": "The patch changes a loop condition, so the iteration count or termination condition may change.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1yxg35o:comment-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1cf1vk8",
+      "afterVersionId": "fv_01imnxz",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,16 +1220,20 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1235,
+          "afterStart": 1220,
+          "afterEnd": 1239,
+          "addedLines": 10,
+          "deletedLines": 6,
+          "evidenceRef": "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "change": "Comment update",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch updates comment text, so it changes documentation but not runtime behavior.",
+      "relatedCommitIds": [
+        "fa157cd61fb930255035a0becf34669a78142aed"
+      ],
+      "evidenceRefs": [
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1yxg35o:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1cf1vk8",
+      "afterVersionId": "fv_01imnxz",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,16 +1220,20 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1235,
+          "afterStart": 1220,
+          "afterEnd": 1239,
+          "addedLines": 10,
+          "deletedLines": 6,
+          "evidenceRef": "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "fa157cd61fb930255035a0becf34669a78142aed"
+      ],
+      "evidenceRefs": [
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0sijtx8:comment-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0ya4oig",
+      "afterVersionId": "fv_1vlv3yf",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,24 +1220,27 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1243,
+          "afterStart": 1220,
+          "afterEnd": 1246,
+          "addedLines": 12,
+          "deletedLines": 9,
+          "evidenceRef": "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError\n        err.code = 'NON_STANDARD_NODE_ENV_BUILD'\n        throw err\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "change": "Comment update",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch updates comment text, so it changes documentation but not runtime behavior.",
+      "relatedCommitIds": [
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+      ],
+      "evidenceRefs": [
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0sijtx8:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0ya4oig",
+      "afterVersionId": "fv_1vlv3yf",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,24 +1220,27 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1243,
+          "afterStart": 1220,
+          "afterEnd": 1246,
+          "addedLines": 12,
+          "deletedLines": 9,
+          "evidenceRef": "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError\n        err.code = 'NON_STANDARD_NODE_ENV_BUILD'\n        throw err\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+      ],
+      "evidenceRefs": [
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_10ickcc:comment-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1qbsdnc",
+      "afterVersionId": "fv_1n1gds7",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,17 +1220,16 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1236,
+          "afterStart": 1220,
+          "afterEnd": 1235,
+          "addedLines": 4,
+          "deletedLines": 5,
+          "evidenceRef": "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. A runtime value of 'development' makes modules that pick\n      // an implementation at runtime (e.g. `module.compiled.js`) load\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      // Other non-standard values only get the generic warning from the CLI.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "change": "Comment update",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch updates comment text, so it changes documentation but not runtime behavior.",
+      "relatedCommitIds": [
+        "4c2121488153dae33806167fc2c618f20320f45e"
+      ],
+      "evidenceRefs": [
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_10ickcc:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1qbsdnc",
+      "afterVersionId": "fv_1n1gds7",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,17 +1220,16 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1236,
+          "afterStart": 1220,
+          "afterEnd": 1235,
+          "addedLines": 4,
+          "deletedLines": 5,
+          "evidenceRef": "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. A runtime value of 'development' makes modules that pick\n      // an implementation at runtime (e.g. `module.compiled.js`) load\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      // Other non-standard values only get the generic warning from the CLI.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "4c2121488153dae33806167fc2c618f20320f45e"
+      ],
+      "evidenceRefs": [
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1rkfswc:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1u4u14o",
+      "afterVersionId": "fv_0mmkyg7",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1234,7 +1234,7 @@ export default async function build(",
+          "beforeStart": 1234,
+          "beforeEnd": 1240,
+          "afterStart": 1234,
+          "afterEnd": 1240,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+      "afterSnippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from the environment that runs \\`next build\\` (e.g. your shell, Dockerfile or CI settings). ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch updates a statement without indicating a major contract change, so its effect is relatively low.",
+      "relatedCommitIds": [
+        "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+      ],
+      "evidenceRefs": [
+        "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ],
+  "rationales": [
+    {
+      "changeId": "chg_1nv8ls5:comment-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "before": "build() did not contain an explanatory comment about why NODE_ENV may be forced to production during next build.",
+      "after": "build() now has a comment explaining that when experimental.allowDevelopmentBuild is not enabled, bundles inline NODE_ENV as 'production' and keeping 'development' at runtime causes modules to disagree and can fail prerendering; therefore the build uses production for the rest of the build/workers.",
+      "rationale": "Because keeping a mismatched runtime NODE_ENV (development) while the bundles are built for production can load development artifacts alongside production ones and break prerendering. Therefore, add an explanatory comment in build() describing why runtime NODE_ENV may be coerced to production. Solution: insert the explanatory comment above the NODE_ENV handling logic in build().",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4688694506"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_1nv8ls5:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "build() did not warn or modify process.env.NODE_ENV when it was set to 'development' and experimental.allowDevelopmentBuild was not enabled.",
+      "after": "build() warns that NODE_ENV is set to development and then sets process.env.NODE_ENV to 'production' (via Object.assign) when experimental.allowDevelopmentBuild is not enabled.",
+      "rationale": "Because when users run next build with NODE_ENV=development without opting into development builds, the runtime and inlined build-time NODE_ENV disagree, causing prerender failures. Therefore, the build now warns and coerces NODE_ENV to 'production' to ensure consistent behavior. Solution: emit a warning and Object.assign(process.env, { NODE_ENV: 'production' }) when NODE_ENV==='development' and experimental.allowDevelopmentBuild is falsy.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4688694506"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_1nv8ls5:control-structure-condition",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Control structure condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "before": "The build() function did not check NODE_ENV and experimental.allowDevelopmentBuild before deciding to coerce runtime NODE_ENV.",
+      "after": "The build() function now checks that process.env.NODE_ENV === 'development' and that config.experimental.allowDevelopmentBuild is falsy before warning and coercing NODE_ENV to 'production'.",
+      "rationale": "Because the decision to coerce NODE_ENV must only apply when the caller explicitly set 'development' and development builds are not allowed; otherwise other NODE_ENVs (like 'test') should be left alone. Therefore, add a control-structure condition that only triggers on NODE_ENV==='development' and no experimental.allowDevelopmentBuild. Solution: add an if checking process.env.NODE_ENV === 'development' && !config.experimental.allowDevelopmentBuild before warning and setting NODE_ENV to 'production'.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4688694506"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_1nv8ls5:loop-condition",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1fyqydz",
+      "afterVersionId": "fv_183jnly",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+          "beforeStart": 1218,
+          "beforeEnd": 1223,
+          "afterStart": 1218,
+          "afterEnd": 1241,
+          "addedLines": 18,
+          "deletedLines": 0,
+          "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+      "change": "Loop condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "before": "build() used the calling process.env.NODE_ENV value during the build and its workers without normalizing non-production values.",
+      "after": "build() warns when NODE_ENV is 'development' (and allowDevelopmentBuild is not enabled) and sets process.env.NODE_ENV to 'production' for the remainder of the build to avoid runtime/bundle mismatches.",
+      "rationale": "Because NODE_ENV='development' at build time made inlined bundles (which assume production) disagree with the runtime environment, causing modules (e.g. React) to load mixed dev/prod code and fail during prerendering. Therefore, builds with NODE_ENV='development' could crash or behave inconsistently. Solution: detect 'development' and, unless explicitly opted into development builds, log a warning and set NODE_ENV='production' for the rest of the build.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_1yxg35o:comment-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1cf1vk8",
+      "afterVersionId": "fv_01imnxz",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,16 +1220,20 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1235,
+          "afterStart": 1220,
+          "afterEnd": 1239,
+          "addedLines": 10,
+          "deletedLines": 6,
+          "evidenceRef": "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "change": "Comment update",
+      "significance": "None",
+      "group": "body.comments",
+      "before": "build() comment explained only the 'development' case and recommended using production for the rest of the build.",
+      "after": "build() comment now explains that any non-production value (except 'test') will be normalized to production and documents why differing runtime values can cause duplicate dev/prod runtimes.",
+      "rationale": "Because the build logic was changed to detect and warn on any non-production/non-test NODE_ENV values and to preserve 'test', the explanatory comment was expanded to explain disagreement between bundles and runtime and the 'test' exception. Therefore, the comment was rewritten to describe the broader normalization behavior and its rationale. Solution: replace the original comment with a more general explanation and mention the 'test' exception.",
+      "relatedCommitIds": [
+        "fa157cd61fb930255035a0becf34669a78142aed"
+      ],
+      "evidenceRefs": [
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4688694506"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "file"
+    },
+    {
+      "changeId": "chg_1yxg35o:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1cf1vk8",
+      "afterVersionId": "fv_01imnxz",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,16 +1220,20 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1235,
+          "afterStart": 1220,
+          "afterEnd": 1239,
+          "addedLines": 10,
+          "deletedLines": 6,
+          "evidenceRef": "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "Runtime check: if process.env.NODE_ENV === 'development' && !config.experimental.allowDevelopmentBuild then warn and set production for the build.",
+      "after": "Runtime check broadened: compute nodeEnv; if nodeEnv exists and is not 'production' and not 'test' and experimental.allowDevelopmentBuild is false, then warn and normalize to production for the build.",
+      "rationale": "Because maintaining a runtime value that disagrees with compiled bundles can load development runtimes alongside production ones (causing prerender failures), the check was broadened to catch any non-production/non-test NODE_ENV and warn unless development builds are explicitly allowed. Therefore, the condition was changed from an exact 'development' check to a general non-production/non-test check, and a warning now includes the actual NODE_ENV value. Solution: replace the old equality check with a nodeEnv existence and exclusion test (not 'production' and not 'test') and emit a warning referencing the current value.",
+      "relatedCommitIds": [
+        "fa157cd61fb930255035a0becf34669a78142aed"
+      ],
+      "evidenceRefs": [
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4688694506"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "file"
+    },
+    {
+      "changeId": "chg_0sijtx8:comment-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0ya4oig",
+      "afterVersionId": "fv_1vlv3yf",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,24 +1220,27 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1243,
+          "afterStart": 1220,
+          "afterEnd": 1246,
+          "addedLines": 12,
+          "deletedLines": 9,
+          "evidenceRef": "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError\n        err.code = 'NON_STANDARD_NODE_ENV_BUILD'\n        throw err\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "change": "Comment update",
+      "significance": "None",
+      "group": "body.comments",
+      "before": "A comment in build() explained that next build would set NODE_ENV to 'production' for the rest of the build, leaving 'test' as-is.",
+      "after": "The comment now explains that any non-production/test runtime value can disagree with compiled bundles, that changing it can't fix the inconsistency, and that the build now fails before compiling.",
+      "rationale": "Because changing the runtime value after next.config.js evaluation cannot ensure consistency between compiled bundles and runtime, leading to prerender failures. Therefore, the comment was updated to reflect the decision to fail early. Solution: replace the old comment with an explanation that the build fails before compiling on non-standard NODE_ENV unless allowed.",
+      "relatedCommitIds": [
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+      ],
+      "evidenceRefs": [
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4688694506",
+        "review_comment:4669351666",
+        "commit:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "file"
+    },
+    {
+      "changeId": "chg_0sijtx8:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0ya4oig",
+      "afterVersionId": "fv_1vlv3yf",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,24 +1220,27 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1243,
+          "afterStart": 1220,
+          "afterEnd": 1246,
+          "addedLines": 12,
+          "deletedLines": 9,
+          "evidenceRef": "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping another value at runtime makes modules that read\n      // it at runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Use 'production' for the rest\n      // of the build and its workers instead. 'test' is left as-is.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError\n        err.code = 'NON_STANDARD_NODE_ENV_BUILD'\n        throw err\n      }\n\n      // Resolve selective build paths now that the page extensions are known.",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "When a non-production/test NODE_ENV was present, the build logged a warning and set process.env.NODE_ENV to 'production' (Object.assign) and continued.",
+      "after": "When a non-production/test NODE_ENV is present and experimental.allowDevelopmentBuild is not enabled, the build now throws a NON_STANDARD_NODE_ENV_BUILD error with guidance and fails before compiling.",
+      "rationale": "Because silently overwriting NODE_ENV could leave compiled bundles and runtime behavior inconsistent and cause prerender crashes. Therefore, the code now fails early with a specific error code and helpful message. Solution: throw a NextError (NON_STANDARD_NODE_ENV_BUILD) with instructions instead of mutating process.env.",
+      "relatedCommitIds": [
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+      ],
+      "evidenceRefs": [
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4688694506",
+        "review_comment:4669351666",
+        "commit:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_10ickcc:comment-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1qbsdnc",
+      "afterVersionId": "fv_1n1gds7",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,17 +1220,16 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1236,
+          "afterStart": 1220,
+          "afterEnd": 1235,
+          "addedLines": 4,
+          "deletedLines": 5,
+          "evidenceRef": "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. A runtime value of 'development' makes modules that pick\n      // an implementation at runtime (e.g. `module.compiled.js`) load\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      // Other non-standard values only get the generic warning from the CLI.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "change": "Comment update",
+      "significance": "None",
+      "group": "body.comments",
+      "before": "Build comment warned that any non-production runtime value could disagree with bundles and described failing for non-production/test values.",
+      "after": "Build comment now explains that a runtime 'development' value specifically causes modules to load development builds alongside production ones and that other non-standard values only get the generic CLI warning.",
+      "rationale": "Because the change restricts the hard failure to the 'development' case, the explanatory comment was updated to document the specific mismatch risk and note that other non-standard values keep the generic warning. Therefore, comments were adjusted to match the implemented behavior. Solution: update comments in build() to document the 'development' early-fail and the narrower warning behavior.",
+      "relatedCommitIds": [
+        "4c2121488153dae33806167fc2c618f20320f45e"
+      ],
+      "evidenceRefs": [
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4688694506"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "file"
+    },
+    {
+      "changeId": "chg_10ickcc:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1qbsdnc",
+      "afterVersionId": "fv_1n1gds7",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1220,17 +1220,16 @@ export default async function build(",
+          "beforeStart": 1220,
+          "beforeEnd": 1236,
+          "afterStart": 1220,
+          "afterEnd": 1235,
+          "addedLines": 4,
+          "deletedLines": 5,
+          "evidenceRef": "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Any other runtime value makes modules that read it at\n      // runtime disagree with the bundles. With 'development' this loads\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv &&\n        nodeEnv !== 'production' &&\n        nodeEnv !== 'test' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "afterSnippet": "// Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. A runtime value of 'development' makes modules that pick\n      // an implementation at runtime (e.g. `module.compiled.js`) load\n      // development builds next to the production ones (e.g. two copies of\n      // React), which fails during prerendering. Changing the value here can't\n      // fix it: `next.config` was already evaluated with it, and workers would\n      // evaluate it again with a different value. Fail before compiling.\n      // Other non-standard values only get the generic warning from the CLI.\n      const nodeEnv = process.env.NODE_ENV\n      if (\n        nodeEnv === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        const err = new Error(",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "Code checked for any nodeEnv that was set and not 'production' or 'test' and failed unless allowDevelopmentBuild was enabled.",
+      "after": "Code now fails only when nodeEnv === 'development' and allowDevelopmentBuild is not enabled; other non-standard values no longer cause an early failure.",
+      "rationale": "Because mismatches between inlined 'production' bundles and a runtime 'development' value can load development artifacts next to production (breaking prerender), the guard was narrowed to only block NODE_ENV='development'. Therefore, the conditional was simplified to specifically detect development and fail early unless explicitly allowed. Solution: change the conditional in build() to only check for nodeEnv === 'development' before failing.",
+      "relatedCommitIds": [
+        "4c2121488153dae33806167fc2c618f20320f45e"
+      ],
+      "evidenceRefs": [
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4688694506",
+        "review_comment:4669351666"
+      ],
+      "rationaleEvidenceSource": "discussion",
+      "rationaleEvidenceScope": "file"
+    },
+    {
+      "changeId": "chg_1rkfswc:statement-update",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_1u4u14o",
+      "afterVersionId": "fv_0mmkyg7",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1234,7 +1234,7 @@ export default async function build(",
+          "beforeStart": 1234,
+          "beforeEnd": 1240,
+          "afterStart": 1234,
+          "afterEnd": 1240,
+          "addedLines": 1,
+          "deletedLines": 1,
+          "evidenceRef": "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files. ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+      "afterSnippet": ") {\n        const err = new Error(\n          `\"NODE_ENV\" is set to \"${nodeEnv}\", but \\`next build\\` creates a production build. ` +\n            `Remove NODE_ENV from the environment that runs \\`next build\\` (e.g. your shell, Dockerfile or CI settings). ` +\n            `To create a development build instead, set NODE_ENV=development and enable \\`experimental.allowDevelopmentBuild\\`. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        ) as NextError",
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "Error message told users to \"Remove NODE_ENV from your environment and `.env*` files.\"",
+      "after": "Error message now tells users to remove NODE_ENV from the environment that runs `next build` (for example: your shell, Dockerfile, or CI settings).",
+      "rationale": "Because the original message incorrectly pointed users at `.env*` files and could mislead people about where NODE_ENV was coming from. Therefore, users might not remove the setting from the actual environment that runs the build and the error would persist. Solution: update the error text to point at the environment that runs `next build` (shell, Dockerfile, CI).",
+      "relatedCommitIds": [
+        "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+      ],
+      "evidenceRefs": [
+        "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "commit:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+      ],
+      "rationaleEvidenceSource": "commit_message",
+      "rationaleEvidenceScope": "diff_hunk"
+    }
+  ],
+  "retrievalContext": {
+    "query": "\"docs/01-app/02-guides/environment-variables.mdx\" OR \"errors/non-standard-node-env.mdx\" OR \"packages/next/src/build/define-env.ts\" OR \"packages/next/src/build/index.ts\" OR \"test/e2e/non-standard-node-env-warning/non-standard-node-env-warning.test.ts\" OR \"test/production/app-dir/build-node-env-development/app/layout.tsx\" OR \"test/production/app-dir/build-node-env-development/app/page.tsx\" OR \"test/production/app-dir/build-node-env-development/build-node-env-development.test.ts\" OR \"test/production/app-dir/build-node-env-development/next.config.ts\" OR \"packages/next/src/cli/next-build.ts\" OR \"fail\" OR \"next\" OR \"build\" OR \"early\" OR \"when\" OR \"node_env\" OR \"development\" OR \"what\"",
+    "targetAt": "2026-11-30T20:07:21.000Z",
+    "retrievalMethod": "postgres-full-text",
+    "documents": [
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 100612,
+        "commitSha": "064ee6835617c78920a241b9c52d93da715272e8",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 064ee68 for PR #100612",
+        "sourceAt": "2026-11-12T21:47:04.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+          "commit:064ee6835617c78920a241b9c52d93da715272e8"
+        ],
+        "score": 1.3214285969734192
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 100612,
+        "commitSha": "0812bab3efebb543d7f898ec19e4f84856ebe7c6",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 0812bab for PR #100612",
+        "sourceAt": "2026-11-12T21:47:07.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+          "commit:0812bab3efebb543d7f898ec19e4f84856ebe7c6"
+        ],
+        "score": 1.1428571343421936
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101540,
+        "commitSha": "cbc19549823e96fbc644336220219864316c31e9",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in cbc1954 for PR #101540",
+        "sourceAt": "2026-11-12T09:20:54.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts",
+          "commit:cbc19549823e96fbc644336220219864316c31e9"
+        ],
+        "score": 1.1428571343421936
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:summary:100612:chunk-3",
+        "kind": "summary",
+        "issueNumber": 100612,
+        "commitSha": null,
+        "filename": null,
+        "title": "Generated summary for PR #100612: Remove stale .next/dev/types in next typegen and next build (part 3/22)",
+        "sourceAt": "2026-11-12T21:47:07.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "summary:issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/type-paths.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/runTypeCheck.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/page.tsx",
+          "patch:701b2748be7f814f7799adfcad8dba67a20d0d6a:test/production/next-server-nft/next-server-nft.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.ts",
+          "patch:37d3cb200c41b0900e383c97de49e3d59cba84eb:packages/next/src/build/lockfile.test.ts",
+          "patch:720af3cf25b38fabb29ea1fc6ac5d9dfcaee7c4f:packages/next/src/build/lockfile.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/06-cli/next.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/cli/next-typegen.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/layout.tsx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/production/app-dir/typescript-cli/typescript-cli.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/cli/next-typegen.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "review_comment:4371608636",
+          "review_comment:4371609063",
+          "review_comment:4371618054",
+          "review_comment:4371639867",
+          "review_comment:4371641750",
+          "review_comment:4371642989"
+        ],
+        "score": 0.9418604373931885
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:summary:100612:chunk-4",
+        "kind": "summary",
+        "issueNumber": 100612,
+        "commitSha": null,
+        "filename": null,
+        "title": "Generated summary for PR #100612: Remove stale .next/dev/types in next typegen and next build (part 4/22)",
+        "sourceAt": "2026-11-12T21:47:07.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "summary:issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/type-paths.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/runTypeCheck.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/page.tsx",
+          "patch:701b2748be7f814f7799adfcad8dba67a20d0d6a:test/production/next-server-nft/next-server-nft.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.ts",
+          "patch:37d3cb200c41b0900e383c97de49e3d59cba84eb:packages/next/src/build/lockfile.test.ts",
+          "patch:720af3cf25b38fabb29ea1fc6ac5d9dfcaee7c4f:packages/next/src/build/lockfile.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/06-cli/next.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/cli/next-typegen.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/layout.tsx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/production/app-dir/typescript-cli/typescript-cli.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/cli/next-typegen.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "review_comment:4371608636",
+          "review_comment:4371609063",
+          "review_comment:4371618054",
+          "review_comment:4371639867",
+          "review_comment:4371641750",
+          "review_comment:4371642989"
+        ],
+        "score": 0.9358974099159241
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:issue:100612:chunk-1",
+        "kind": "issue",
+        "issueNumber": 100612,
+        "commitSha": null,
+        "filename": null,
+        "title": "PR #100612: Remove stale .next/dev/types in next typegen and next build",
+        "sourceAt": "2026-10-22T19:36:16.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "issue:100612"
+        ],
+        "score": 0.9342105388641357
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:summary:100612:chunk-21",
+        "kind": "summary",
+        "issueNumber": 100612,
+        "commitSha": null,
+        "filename": null,
+        "title": "Generated summary for PR #100612: Remove stale .next/dev/types in next typegen and next build (part 21/22)",
+        "sourceAt": "2026-11-12T21:47:07.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "summary:issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/type-paths.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/runTypeCheck.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/page.tsx",
+          "patch:701b2748be7f814f7799adfcad8dba67a20d0d6a:test/production/next-server-nft/next-server-nft.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.ts",
+          "patch:37d3cb200c41b0900e383c97de49e3d59cba84eb:packages/next/src/build/lockfile.test.ts",
+          "patch:720af3cf25b38fabb29ea1fc6ac5d9dfcaee7c4f:packages/next/src/build/lockfile.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/06-cli/next.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/cli/next-typegen.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/layout.tsx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/production/app-dir/typescript-cli/typescript-cli.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/cli/next-typegen.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "review_comment:4371608636",
+          "review_comment:4371609063",
+          "review_comment:4371618054",
+          "review_comment:4371639867",
+          "review_comment:4371641750",
+          "review_comment:4371642989"
+        ],
+        "score": 0.9324324131011963
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:summary:100612:chunk-5",
+        "kind": "summary",
+        "issueNumber": 100612,
+        "commitSha": null,
+        "filename": null,
+        "title": "Generated summary for PR #100612: Remove stale .next/dev/types in next typegen and next build (part 5/22)",
+        "sourceAt": "2026-11-12T21:47:07.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "summary:issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/type-paths.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/runTypeCheck.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/page.tsx",
+          "patch:701b2748be7f814f7799adfcad8dba67a20d0d6a:test/production/next-server-nft/next-server-nft.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.ts",
+          "patch:37d3cb200c41b0900e383c97de49e3d59cba84eb:packages/next/src/build/lockfile.test.ts",
+          "patch:720af3cf25b38fabb29ea1fc6ac5d9dfcaee7c4f:packages/next/src/build/lockfile.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/06-cli/next.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/cli/next-typegen.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/layout.tsx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/production/app-dir/typescript-cli/typescript-cli.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/cli/next-typegen.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "review_comment:4371608636",
+          "review_comment:4371609063",
+          "review_comment:4371618054",
+          "review_comment:4371639867",
+          "review_comment:4371641750",
+          "review_comment:4371642989"
+        ],
+        "score": 0.9324324131011963
+      }
+    ]
+  }
+}

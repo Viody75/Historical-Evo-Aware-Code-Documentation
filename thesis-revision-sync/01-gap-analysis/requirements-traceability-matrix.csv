@@ -1,0 +1,15 @@
+requirement_id,description,baseline_status,revision_status,evidence,acceptance_test
+FR-01,Function identification,NOT_IMPLEMENTED_AT_BASELINE,IMPLEMENTED_HEURISTICALLY,02-function-granularity/function-change-instances.json,TEST-01
+FR-02,Function identity across revisions,NOT_IMPLEMENTED_AT_BASELINE,IMPLEMENTED_LIMITED,02-function-granularity/function-history-example.json; function-lineages.json,TEST-04
+FR-03,Function-level patch mapping,NOT_IMPLEMENTED_AT_BASELINE,IMPLEMENTED,affectedHunks in actual output,TEST-01
+FR-04,Function-level rationale,NOT_IMPLEMENTED_AT_BASELINE,CONTEXT_IMPLEMENTED_LLM_RERUN_PENDING,03-context-engineering/prompt-context-example.json,TEST-05
+FR-05,Function-level evidence mapping,PARTIALLY_IMPLEMENTED,IMPLEMENTED_LIMITED,evidenceScope and affectedHunks,TEST-03
+FR-06,Cross-PR lineage,NOT_IMPLEMENTED_AT_BASELINE,IMPLEMENTED_STABLE_NAME_PATH_ONLY,02-function-granularity/function-lineages.json,TEST-04
+FR-07,Seed instance preservation,PARTIALLY_IMPLEMENTED,IMPLEMENTED,03-context-engineering/generated-seed.json,TEST-02;TEST-03
+FR-08,Before-after representation,PARTIALLY_IMPLEMENTED,IMPLEMENTED_PATCH_SIDE,patch-side snippets and version IDs,TEST-01
+FR-09,Evidence relevance,PARTIALLY_IMPLEMENTED,PARTIAL_RESEARCHER_REVIEW_REQUIRED,04-real-case-study/claim-evidence-audit.csv,TEST-05;TEST-08
+FR-10,Real case study,PARTIALLY_IMPLEMENTED,IMPLEMENTED,04-real-case-study/case-study.md,CASE-01
+FR-11,Reproducibility,PARTIALLY_IMPLEMENTED,IMPLEMENTED_WITH_MISSING_EVAL_ENV,version manifest and execution log,DOC-01
+FR-12,Functional verification,NOT_IMPLEMENTED_AT_BASELINE,IMPLEMENTED,05-testing-evidence/test-execution.log,TEST-01..TEST-08
+FR-13,Developer function visualization,NOT_IMPLEMENTED_AT_BASELINE,IMPLEMENTED,FunctionEvolutionExplorer.tsx,VIS-01
+

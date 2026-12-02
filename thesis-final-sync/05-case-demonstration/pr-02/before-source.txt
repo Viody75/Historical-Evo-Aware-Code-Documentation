@@ -1,0 +1,17 @@
+Actual patch-side snippets, not a complete checkout file.
+
+// cbc19549823e96fbc644336220219864316c31e9 · patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1
+printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)
+      }
+
+      if (bundler === Bundler.Turbopack) {
+        await nextBuildSpan
+          .traceChild('write-route-bundle-stats')
+          .traceAsyncFn(() =>
+            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)
+          )
+      }
+
+      await nextBuildSpan
+        .traceChild('telemetry-flush')
+        .traceAsyncFn(() => telemetry.flush())

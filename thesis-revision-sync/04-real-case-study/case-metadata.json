@@ -1,0 +1,47 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_system_output",
+    "generatedAt": "2026-12-01T14:51:54.728Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "publicUrl": "https://github.com/vercel/next.js/pull/95065",
+  "title": "[turbopack] Sort modules in files by path not ID",
+  "fetchedAt": "2026-11-10T08:05:29.018Z",
+  "commits": [
+    {
+      "sha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "message": "[turbopack] Sort modules in files by path not ID",
+      "committedAt": "2026-06-22T18:51:12Z",
+      "changedFileCount": 3
+    },
+    {
+      "sha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "message": "Add ID as a backup + fix name of method",
+      "committedAt": "2026-06-22T20:50:57Z",
+      "changedFileCount": 5
+    },
+    {
+      "sha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "message": "Update tests",
+      "committedAt": "2026-06-22T21:45:03Z",
+      "changedFileCount": 5
+    }
+  ],
+  "discussionCount": 9,
+  "metrics": {
+    "discussionCount": 9,
+    "commitCount": 3,
+    "fileChangedCount": 11,
+    "codeChangeCount": 13,
+    "additions": 81,
+    "deletions": 63,
+    "hunkCount": 21
+  },
+  "changeSize": {
+    "level": "large",
+    "rationale": "The change spans many files, commits, or hunks, so it has a broad cross-area impact."
+  }
+}

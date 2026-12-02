@@ -1,0 +1,28 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_system_output",
+    "generatedAt": "2026-12-01T14:51:54.728Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "metrics": {
+    "discussionCount": 9,
+    "commitCount": 3,
+    "fileChangedCount": 11,
+    "codeChangeCount": 13,
+    "additions": 81,
+    "deletions": 63,
+    "hunkCount": 21
+  },
+  "changeSize": {
+    "level": "large",
+    "rationale": "The change spans many files, commits, or hunks, so it has a broad cross-area impact."
+  },
+  "functionMapping": {
+    "total": 21,
+    "unresolved": 15,
+    "mapped": 6
+  }
+}

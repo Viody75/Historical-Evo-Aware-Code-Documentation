@@ -1,0 +1,10 @@
+// Actual patch excerpt: after side (not a complete source file).
+// patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:2
+}) => {
+            let id = chunk_item.id().await?;
+            let code = chunk_item.code(async_info.map(|info| *info));
+            let path = chunk_item.asset_ident().to_string().owned().await?;
+            smallvec![(id, code.await?, path)]
+        }
+        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch
+            .await?

@@ -1,0 +1,7 @@
+Problem ID,Research Problem,Requirement,Design Component,Implementation,Verification Evidence,Status
+RPROB-01,PR/file history is too coarse for function rationale,"FR-03, FR-04",Diff-hunk mapping and distinct identities,app/history-viewer/lib/functionGranularity.ts,TC-01..TC-03,PASS
+RPROB-02,One function evolves through multiple PRs,FR-05,Name/path lineage with ordered versions,functionGranularity.ts; FunctionEvolutionExplorer.tsx,TC-04; final-data-audit,PASS
+RPROB-03,Rationale may be detached from evidence,"FR-08, FR-09",Evidence-aware generation and sanitizer,SnapshotSummaryService.ts; evidenceValidation.ts,"TC-05, TC-08, TC-09",PASS
+RPROB-04,Historical context is scattered,"FR-06, FR-07",Deterministic seeds plus temporal PostgreSQL FTS,issueAnalysis.ts; PostgresHistoryStore.ts,Stored retrieval trace; source inspection,PASS
+RPROB-05,Developer needs navigable chronology,"FR-10, FR-11",Function Explorer and Evolution Timeline selection,FunctionEvolutionExplorer.tsx; EvolutionTimelineViewer.tsx,Type/build; manual screenshot,PASS / NOT_EXECUTED
+RPROB-06,Documentation should integrate with repository events,FR-13,Webhook/trigger routes and ingestion service,app/api/webhook/route.ts; app/api/ingestion/trigger/route.ts,Source inspection; external workflow,PASS / NOT_EXECUTED

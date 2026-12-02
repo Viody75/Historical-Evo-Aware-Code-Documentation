@@ -1,0 +1,140 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_pre_revision_retrieval_trace",
+    "generatedAt": "2026-11-10T08:07:11.200Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "retrievalContext": {
+    "query": "\"turbopack/crates/turbopack-browser/src/ecmascript/content.rs\" OR \"turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs\" OR \"turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs\" OR \"turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs\" OR \"turbopack/crates/turbopack-ecmascript/src/chunk/content.rs\" OR \"turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs\" OR \"test/development/acceptance/reactrefreshlogbox.test.ts\" OR \"turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\" OR \"turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map\" OR \"turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js\" OR \"turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map\" OR \"turbopack\" OR \"sort\" OR \"modules\" OR \"files\" OR \"path\" OR \"not\" OR \"sorting-by-id\"",
+    "targetAt": "2026-06-22T21:45:03.000Z",
+    "retrievalMethod": "postgres-full-text",
+    "documents": [
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:discussion:issue_comment:4773812743:chunk-2",
+        "kind": "discussion",
+        "issueNumber": 95069,
+        "commitSha": null,
+        "filename": null,
+        "title": "issue_comment by github-actions[bot] on PR #95069 (part 2/4)",
+        "sourceAt": "2026-06-22T22:49:25.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "issue_comment:4773812743"
+        ],
+        "score": 0.9180327653884888
+      },
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:summary:94726:chunk-2",
+        "kind": "summary",
+        "issueNumber": 94726,
+        "commitSha": null,
+        "filename": null,
+        "title": "Generated summary for PR #94726: [turbopack] Rename the edge runtime to the self-contained runtime (part 2/2)",
+        "sourceAt": "2026-06-11T18:49:00.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "summary:issue:94726",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/js/package.json",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/src/browser_runtime.rs",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/js/src/browser/runtime/self-contained/dev-backend-self-contained.ts",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/js/src/browser/runtime/self-contained/runtime-backend-self-contained.ts",
+          "issue_comment:4776126798"
+        ],
+        "score": 0.807692289352417
+      },
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:summary:94726:chunk-1",
+        "kind": "summary",
+        "issueNumber": 94726,
+        "commitSha": null,
+        "filename": null,
+        "title": "Generated summary for PR #94726: [turbopack] Rename the edge runtime to the self-contained runtime (part 1/2)",
+        "sourceAt": "2026-06-11T18:49:00.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "summary:issue:94726",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/js/package.json",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/src/browser_runtime.rs",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/js/src/browser/runtime/self-contained/dev-backend-self-contained.ts",
+          "patch:5b917b2606e69e061a40d4ee8159d0968115949e:turbopack/crates/turbopack-ecmascript-runtime/js/src/browser/runtime/self-contained/runtime-backend-self-contained.ts",
+          "issue_comment:4776126798"
+        ],
+        "score": 0.75
+      },
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:discussion:issue_comment:4773812743:chunk-3",
+        "kind": "discussion",
+        "issueNumber": 95069,
+        "commitSha": null,
+        "filename": null,
+        "title": "issue_comment by github-actions[bot] on PR #95069 (part 3/4)",
+        "sourceAt": "2026-06-22T22:49:25.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "issue_comment:4773812743"
+        ],
+        "score": 0.6153846383094788
+      },
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:commit:5b917b2606e69e061a40d4ee8159d0968115949e:chunk-1",
+        "kind": "commit",
+        "issueNumber": 94726,
+        "commitSha": "5b917b2606e69e061a40d4ee8159d0968115949e",
+        "filename": null,
+        "title": "Commit 5b917b2: [turbopack] Rename the edge runtime to the self-contained runtime",
+        "sourceAt": "2026-06-11T18:49:00.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "commit:5b917b2606e69e061a40d4ee8159d0968115949e"
+        ],
+        "score": 0.5833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:issue:94726:chunk-1",
+        "kind": "issue",
+        "issueNumber": 94726,
+        "commitSha": null,
+        "filename": null,
+        "title": "PR #94726: [turbopack] Rename the edge runtime to the self-contained runtime",
+        "sourceAt": "2026-06-11T20:25:49.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "issue:94726"
+        ],
+        "score": 0.5833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:patch:e4d79d514be62d0c967a81e433a64aa6bfcd124b:skills/next-cache-components-adoption/SKILL.md:chunk-1",
+        "kind": "patch",
+        "issueNumber": 95069,
+        "commitSha": "e4d79d514be62d0c967a81e433a64aa6bfcd124b",
+        "filename": "skills/next-cache-components-adoption/SKILL.md",
+        "title": "skills/next-cache-components-adoption/SKILL.md changed in e4d79d5 for PR #95069",
+        "sourceAt": "2026-06-22T22:48:34.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:e4d79d514be62d0c967a81e433a64aa6bfcd124b:skills/next-cache-components-adoption/SKILL.md",
+          "commit:e4d79d514be62d0c967a81e433a64aa6bfcd124b"
+        ],
+        "score": 0.5454545617103577
+      },
+      {
+        "documentId": "vercel-next-js-2026-11-10T08-05-29-044Z:discussion:issue_comment:4773812743:chunk-1",
+        "kind": "discussion",
+        "issueNumber": 95069,
+        "commitSha": null,
+        "filename": null,
+        "title": "issue_comment by github-actions[bot] on PR #95069 (part 1/4)",
+        "sourceAt": "2026-06-22T22:49:25.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "issue_comment:4773812743"
+        ],
+        "score": 0.4444444477558136
+      }
+    ]
+  }
+}

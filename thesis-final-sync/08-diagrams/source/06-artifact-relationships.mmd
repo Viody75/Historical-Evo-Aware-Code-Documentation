@@ -1,0 +1,7 @@
+erDiagram
+  PULL_REQUEST ||--o{ DISCUSSION : contains
+  PULL_REQUEST ||--o{ COMMIT : groups
+  COMMIT ||--o{ PATCH : contains
+  PATCH ||--o{ FUNCTION_CHANGE : maps
+  FUNCTION ||--o{ FUNCTION_CHANGE : evolves
+  RATIONALE }o--o{ EVIDENCE_REF : cites

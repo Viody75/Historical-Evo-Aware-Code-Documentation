@@ -1,0 +1,439 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-02T13:53:56.911Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true
+  },
+  "metrics": {
+    "discussionCount": 26,
+    "commitCount": 3,
+    "fileChangedCount": 21,
+    "codeChangeCount": 31,
+    "additions": 842,
+    "deletions": 464,
+    "hunkCount": 71
+  },
+  "changeSize": {
+    "level": "large",
+    "rationale": "The change spans many files, commits, or hunks, so it has a broad cross-area impact."
+  },
+  "functionChanges": [
+    {
+      "changeId": "chg_1vehn0r",
+      "repository": "vercel/next.js",
+      "pullRequestNumber": 101540,
+      "commitSha": "cbc19549823e96fbc644336220219864316c31e9",
+      "committedAt": "2026-11-12T09:20:54Z",
+      "parentCommitSha": null,
+      "filePath": "packages/next/src/build/index.ts",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0cn48jt",
+      "afterVersionId": "fv_1067vs4",
+      "functionName": "build",
+      "qualifiedName": "build",
+      "signature": "export default async function build(",
+      "functionKind": "function",
+      "identity": {
+        "functionId": "fn_0v5580s",
+        "repository": "vercel/next.js",
+        "functionName": "build",
+        "qualifiedName": "build",
+        "currentFilePath": "packages/next/src/build/index.ts",
+        "functionKind": "function"
+      },
+      "beforeVersion": {
+        "versionId": "fv_0cn48jt",
+        "functionId": "fn_0v5580s",
+        "commitSha": "cbc19549823e96fbc644336220219864316c31e9",
+        "side": "before",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 4852,
+        "endLine": 4866,
+        "rangeSource": "hunk_estimate",
+        "snippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+        "detectionMethod": "unified_diff_header"
+      },
+      "afterVersion": {
+        "versionId": "fv_1067vs4",
+        "functionId": "fn_0v5580s",
+        "commitSha": "cbc19549823e96fbc644336220219864316c31e9",
+        "side": "after",
+        "filePath": "packages/next/src/build/index.ts",
+        "signature": "export default async function build(",
+        "startLine": 4852,
+        "endLine": 4857,
+        "rangeSource": "hunk_estimate",
+        "snippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+        "detectionMethod": "unified_diff_header"
+      },
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "startLine": 4852,
+      "endLine": 4865,
+      "rangeSource": "hunk_estimate",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -4853,14 +4852,6 @@ export default async function build(",
+          "beforeStart": 4853,
+          "beforeEnd": 4866,
+          "afterStart": 4852,
+          "afterEnd": 4857,
+          "addedLines": 0,
+          "deletedLines": 8,
+          "evidenceRef": "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "beforeSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "afterSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "evidenceRefs": [
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts",
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+      ],
+      "evidenceScope": "diff_hunk",
+      "lineageStatus": "supported_same_path_and_name"
+    }
+  ],
+  "seeds": [
+    {
+      "changeId": "chg_1vehn0r:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0cn48jt",
+      "afterVersionId": "fv_1067vs4",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -4853,14 +4852,6 @@ export default async function build(",
+          "beforeStart": 4853,
+          "beforeEnd": 4866,
+          "afterStart": 4852,
+          "afterEnd": 4857,
+          "addedLines": 0,
+          "deletedLines": 8,
+          "evidenceRef": "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "afterSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "evidenceRefs": [
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_1vehn0r:control-structure-condition",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0cn48jt",
+      "afterVersionId": "fv_1067vs4",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -4853,14 +4852,6 @@ export default async function build(",
+          "beforeStart": 4853,
+          "beforeEnd": 4866,
+          "afterStart": 4852,
+          "afterEnd": 4857,
+          "addedLines": 0,
+          "deletedLines": 8,
+          "evidenceRef": "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "afterSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "change": "Control structure condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "reason": "The patch changes a control-structure condition, so the program's decision path may change.",
+      "relatedCommitIds": [
+        "cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "evidenceRefs": [
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ],
+  "rationales": [
+    {
+      "changeId": "chg_1vehn0r:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0cn48jt",
+      "afterVersionId": "fv_1067vs4",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -4853,14 +4852,6 @@ export default async function build(",
+          "beforeStart": 4853,
+          "beforeEnd": 4866,
+          "afterStart": 4852,
+          "afterEnd": 4857,
+          "addedLines": 0,
+          "deletedLines": 8,
+          "evidenceRef": "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "afterSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "The build flow explicitly called writeRouteBundleStats for Turbopack builds before telemetry flush.",
+      "after": "The explicit Turbopack-only writeRouteBundleStats call was removed; telemetry flush now follows directly.",
+      "rationale": "Because route bundle stats emission was moved into the normal output assets emission in Rust. Therefore, the explicit JS step in build is no longer needed. Solution: remove the conditional Turbopack write-route-bundle-stats invocation from build.",
+      "relatedCommitIds": [
+        "cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "evidenceRefs": [
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "commit:cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "rationaleEvidenceSource": "patch_excerpt",
+      "rationaleEvidenceScope": "diff_hunk"
+    },
+    {
+      "changeId": "chg_1vehn0r:control-structure-condition",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0cn48jt",
+      "afterVersionId": "fv_1067vs4",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -4853,14 +4852,6 @@ export default async function build(",
+          "beforeStart": 4853,
+          "beforeEnd": 4866,
+          "afterStart": 4852,
+          "afterEnd": 4857,
+          "addedLines": 0,
+          "deletedLines": 8,
+          "evidenceRef": "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      if (bundler === Bundler.Turbopack) {\n        await nextBuildSpan\n          .traceChild('write-route-bundle-stats')\n          .traceAsyncFn(() =>\n            writeRouteBundleStats(pageKeys, buildManifest, distDir, dir)\n          )\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "afterSnippet": "printPrerenderMatchers(prerenderManifest, routesManifest.dynamicRoutes)\n      }\n\n      await nextBuildSpan\n        .traceChild('telemetry-flush')\n        .traceAsyncFn(() => telemetry.flush())",
+      "change": "Control structure condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "before": "The build had a conditional block that ran writeRouteBundleStats when bundler === Bundler.Turbopack.",
+      "after": "That conditional block was removed, changing the control flow so the Turbopack-specific step no longer runs.",
+      "rationale": "Because the stats are now emitted as part of the general output assets process and not selectively for Turbopack. Therefore, the Bundler.Turbopack guard around the JS stat writer was unnecessary. Solution: remove the conditional and its body so the build no longer performs the JS-only stats write.",
+      "relatedCommitIds": [
+        "cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "evidenceRefs": [
+        "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt",
+      "rationaleEvidenceRefs": [
+        "commit:cbc19549823e96fbc644336220219864316c31e9"
+      ],
+      "rationaleEvidenceSource": "patch_excerpt",
+      "rationaleEvidenceScope": "diff_hunk"
+    }
+  ],
+  "retrievalContext": {
+    "query": "\"crates/next-api/src/app.rs\" OR \"crates/next-api/src/instrumentation.rs\" OR \"crates/next-api/src/lib.rs\" OR \"crates/next-api/src/middleware.rs\" OR \"crates/next-api/src/pages.rs\" OR \"crates/next-api/src/route.rs\" OR \"crates/next-api/src/route_bundle_stats.rs\" OR \"crates/next-core/src/next_manifests/mod.rs\" OR \"crates/next-core/src/next_manifests/route_bundle_stats.rs\" OR \"crates/next-napi-bindings/src/next_api/project.rs\" OR \"packages/next/src/build/index.ts\" OR \"packages/next/src/build/route-bundle-stats.ts\" OR \"test/production/route-bundle-stats/app/handler/route.ts\" OR \"test/production/route-bundle-stats/pages/api/hello.ts\" OR \"test/production/route-bundle-stats/route-bundle-stats.test.ts\" OR \"test/production/route-bundle-stats/app/parallel\" OR \"slot/page.tsx\" OR \"slot/slot.tsx\"",
+    "targetAt": "2026-11-19T10:26:26.000Z",
+    "retrievalMethod": "postgres-full-text",
+    "documents": [
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 100612,
+        "commitSha": "064ee6835617c78920a241b9c52d93da715272e8",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 064ee68 for PR #100612",
+        "sourceAt": "2026-11-12T21:47:04.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+          "commit:064ee6835617c78920a241b9c52d93da715272e8"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 100612,
+        "commitSha": "0812bab3efebb543d7f898ec19e4f84856ebe7c6",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 0812bab for PR #100612",
+        "sourceAt": "2026-11-12T21:47:07.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+          "commit:0812bab3efebb543d7f898ec19e4f84856ebe7c6"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in ab296f8 for PR #101978",
+        "sourceAt": "2026-11-18T00:53:38.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts",
+          "commit:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 062fc1d for PR #101978",
+        "sourceAt": "2026-11-25T07:10:08.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts",
+          "commit:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 148ad9a for PR #101978",
+        "sourceAt": "2026-11-30T20:07:21.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts",
+          "commit:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "4c2121488153dae33806167fc2c618f20320f45e",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in 4c21214 for PR #101978",
+        "sourceAt": "2026-11-30T19:46:05.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/index.ts",
+          "commit:4c2121488153dae33806167fc2c618f20320f45e"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts:chunk-1",
+        "kind": "patch",
+        "issueNumber": 101978,
+        "commitSha": "fa157cd61fb930255035a0becf34669a78142aed",
+        "filename": "packages/next/src/build/index.ts",
+        "title": "packages/next/src/build/index.ts changed in fa157cd for PR #101978",
+        "sourceAt": "2026-11-24T19:14:42.000Z",
+        "temporalDirection": "future",
+        "evidenceRefs": [
+          "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/index.ts",
+          "commit:fa157cd61fb930255035a0becf34669a78142aed"
+        ],
+        "score": 1.0833333134651184
+      },
+      {
+        "documentId": "vercel-next-js-2026-12-01T17-09-21-464Z:summary:100612:chunk-5",
+        "kind": "summary",
+        "issueNumber": 100612,
+        "commitSha": null,
+        "filename": null,
+        "title": "Generated summary for PR #100612: Remove stale .next/dev/types in next typegen and next build (part 5/22)",
+        "sourceAt": "2026-11-12T21:47:07.000Z",
+        "temporalDirection": "past",
+        "evidenceRefs": [
+          "summary:issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+          "issue:100612",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/type-paths.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/runTypeCheck.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/page.tsx",
+          "patch:701b2748be7f814f7799adfcad8dba67a20d0d6a:test/production/next-server-nft/next-server-nft.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.ts",
+          "patch:37d3cb200c41b0900e383c97de49e3d59cba84eb:packages/next/src/build/lockfile.test.ts",
+          "patch:720af3cf25b38fabb29ea1fc6ac5d9dfcaee7c4f:packages/next/src/build/lockfile.test.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:docs/01-app/03-api-reference/06-cli/next.mdx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/cli/next-typegen.ts",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/layout.tsx",
+          "patch:064ee6835617c78920a241b9c52d93da715272e8:test/production/app-dir/typescript-cli/typescript-cli.test.ts",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+          "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/lockfile.test.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/cli/next-typegen.ts",
+          "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:test/development/stale-dev-types/stale-dev-types.test.ts",
+          "review_comment:4371608636",
+          "review_comment:4371609063",
+          "review_comment:4371618054",
+          "review_comment:4371639867",
+          "review_comment:4371641750",
+          "review_comment:4371642989"
+        ],
+        "score": 0.5454545617103577
+      }
+    ]
+  }
+}

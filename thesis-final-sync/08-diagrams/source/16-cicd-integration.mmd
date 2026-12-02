@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant G as GitHub merged PR
+  participant W as POST /api/webhook
+  participant I as Ingestion Service
+  participant S as Snapshot/DB
+  participant A as Summary Service
+  G->>W: pull_request closed + merged
+  W->>I: synchronous issue ingestion
+  I->>S: history snapshot
+  opt WEBHOOK_GENERATE_SUMMARIES=true
+    I->>A: deterministic + RAG + LLM
+    A->>S: summary and AST
+  end
+  W-->>G: HTTP 202 after processing

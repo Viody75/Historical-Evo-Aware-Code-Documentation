@@ -1,0 +1,13 @@
+test_id,requirement_id,input_type,expected_result,actual_result,status,test_command,evidence,relevant_source
+T01,FG-01,synthetic,"single function mapped with versions","mapped; before/after IDs and line counts present",PASS,"npm run test:function-granularity","test-execution.log","functionGranularity.ts"
+T02,FG-02,synthetic,"two functions stay separate","2 instances with distinct function/change IDs",PASS,"npm run test:function-granularity","test-execution.log","functionGranularity.ts"
+T03,SEED-01,synthetic,"same category remains per-function","2 control-condition seeds with distinct IDs/hunks",PASS,"npm run test:function-granularity","test-execution.log","issueAnalysis.ts"
+T04,LINEAGE-01,synthetic,"same stable function links across PRs","function ID equal; 4 versions; changes ordered a1 then b2",PASS,"npm run test:function-granularity","test-execution.log","functionGranularity.ts"
+T05,EVID-01,synthetic,"no unsupported intent claim","seeds cite patch evidence only",PASS,"npm run test:function-granularity","test-execution.log","issueAnalysis.ts"
+T06,LINEAGE-02,synthetic,"rename is unresolved","null function ID and ambiguity method",PASS,"npm run test:function-granularity","test-execution.log","functionGranularity.ts"
+T07,FG-03,synthetic,"config not assigned to function","outside_function and no function ID",PASS,"npm run test:function-granularity","test-execution.log","functionGranularity.ts"
+T08,EVID-02,synthetic,"invalid ref rejected","invalid discussion ref replaced by real commit and inferred",PASS,"npm run test:function-granularity","test-execution.log","evidenceValidation.ts"
+TC,BUILD-01,repository,"TypeScript contracts compile","tsc completed with exit code 0",PASS,"npx tsc --noEmit","test-execution.log","tsconfig.json"
+LINT,BUILD-02,repository,"modified application sources pass ESLint","targeted ESLint completed with exit code 0",PASS,"npx eslint <modified files>","test-execution.log","eslint.config.mjs"
+NEXT,BUILD-03,repository,"production application compiles","webpack production build completed",PASS,"npx next build --webpack","test-execution.log","Next.js build output"
+VIS-01,UI-01,actual snapshot,"developer visualization exposes mapped/unresolved tabs search code chronology and rationale","production HTML contains new explorer tabs code history chronology and rationale markers",PASS,"next build + production HTTP smoke test","test-execution.log","FunctionEvolutionExplorer.tsx"

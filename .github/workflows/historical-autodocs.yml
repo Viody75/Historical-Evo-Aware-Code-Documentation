@@ -1,0 +1,134 @@
+name: Historical Autodocs Continuous Documentation
+
+on:
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      run_isolated_scenarios:
+        description: Run the local normal, slow, and failed documentation scenarios
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  critical-path:
+    name: Build and test critical path
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Function-level tests
+        run: npm run test:function-granularity
+
+      - name: Production build
+        run: npm run build -- --webpack
+
+  trigger-documentation:
+    name: Trigger deployed documentation pipeline
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
+    needs: critical-path
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    env:
+      TRIGGER_URL: ${{ secrets.HISTORICAL_AUTODOCS_TRIGGER_URL }}
+      TRIGGER_SECRET: ${{ secrets.HISTORICAL_AUTODOCS_TRIGGER_SECRET }}
+    steps:
+      - name: Validate test-repository configuration
+        run: |
+          test -n "$TRIGGER_URL"
+          test -n "$TRIGGER_SECRET"
+
+      - name: Record documentation start
+        run: echo "DOCUMENTATION_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+
+      - name: Trigger Historical Autodocs
+        id: documentation
+        continue-on-error: true
+        run: |
+          start_seconds=$(date +%s)
+          http_code=$(curl --silent --show-error --max-time 900 \
+            --output response.json \
+            --write-out "%{http_code}" \
+            --request POST "$TRIGGER_URL" \
+            --header "content-type: application/json" \
+            --header "authorization: Bearer $TRIGGER_SECRET" \
+            --data "{\"repo\":\"${GITHUB_REPOSITORY}\",\"mode\":\"issue\",\"issueNumber\":${{ github.event.pull_request.number }},\"batchSize\":1,\"generateSummaries\":true}")
+          end_seconds=$(date +%s)
+          duration_seconds=$((end_seconds - start_seconds))
+          printf '{"httpCode":%s,"durationSeconds":%s}\n' "$http_code" "$duration_seconds" > execution.json
+          test "$http_code" -ge 200
+          test "$http_code" -lt 300
+
+      - name: Write integration summary
+        if: always()
+        run: |
+          echo "### Continuous documentation" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Critical path: PASS" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Documentation step: ${{ steps.documentation.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Started: ${DOCUMENTATION_STARTED_AT:-not-started}" >> "$GITHUB_STEP_SUMMARY"
+          test -f execution.json && cat execution.json >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload documentation integration log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-integration-${{ github.event.pull_request.number }}
+          path: |
+            execution.json
+            response.json
+          if-no-files-found: warn
+
+  isolated-scenarios:
+    name: Verify normal, slow, and failed documentation conditions
+    if: github.event_name == 'workflow_dispatch' && inputs.run_isolated_scenarios
+    needs: critical-path
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run isolated integration suite
+        env:
+          CICD_SLOW_DELAY_MS: 3000
+        run: node scripts/verify-cicd-integration.mjs
+
+      - name: Publish screenshot-ready summary
+        if: always()
+        run: cat thesis-final-sync/07-system-verification/cicd-evidence/SCREENSHOT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload isolated integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-cicd-evidence
+          path: thesis-final-sync/07-system-verification/cicd-evidence/
+          if-no-files-found: error

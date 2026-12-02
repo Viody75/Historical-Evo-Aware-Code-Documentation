@@ -8,14 +8,21 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
 import re
 import sys
 from collections import Counter
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
 
 PLACEHOLDER_PREFIX = "REPLACE_WITH_"
+DEFAULT_LANGUAGE = "en"
+DEFAULT_MODEL_TYPE = "roberta-large"
+DEFAULT_NUM_LAYERS = 17
+DEFAULT_BATCH_SIZE = 64
+DEFAULT_NTHREADS = 4
 
 
 def parse_args() -> argparse.Namespace:
@@ -27,8 +34,11 @@ def parse_args() -> argparse.Namespace:
     generated_input.add_argument("--generated-comparison", type=Path)
     parser.add_argument("--ground-truth", required=True, type=Path)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--language", default=None)
-    parser.add_argument("--model-type", default=None)
+    parser.add_argument("--language", default=DEFAULT_LANGUAGE)
+    parser.add_argument("--model-type", default=DEFAULT_MODEL_TYPE)
+    parser.add_argument("--num-layers", type=int, default=DEFAULT_NUM_LAYERS)
+    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    parser.add_argument("--nthreads", type=int, default=DEFAULT_NTHREADS)
     parser.add_argument("--rescale-with-baseline", action="store_true")
     parser.add_argument("--allow-lexical-fallback", action="store_true")
     return parser.parse_args()
@@ -129,7 +139,10 @@ def bert_scores(
     candidates: list[str],
     references: list[str],
     language: str,
-    model_type: str | None,
+    model_type: str,
+    num_layers: int,
+    batch_size: int,
+    nthreads: int,
     rescale_with_baseline: bool,
 ) -> tuple[list[float], list[float], list[float]]:
     try:
@@ -144,11 +157,13 @@ def bert_scores(
         "cands": candidates,
         "refs": references,
         "lang": language,
+        "model_type": model_type,
+        "num_layers": num_layers,
+        "batch_size": batch_size,
+        "nthreads": nthreads,
         "verbose": False,
         "rescale_with_baseline": rescale_with_baseline,
     }
-    if model_type:
-        kwargs["model_type"] = model_type
 
     precision, recall, f1 = score(**kwargs)
     return precision.tolist(), recall.tolist(), f1.tolist()
@@ -203,7 +218,10 @@ def calculate_similarity_scores(
     candidates: list[str],
     references: list[str],
     language: str,
-    model_type: str | None,
+    model_type: str,
+    num_layers: int,
+    batch_size: int,
+    nthreads: int,
     rescale_with_baseline: bool,
 ) -> tuple[list[float], list[float], list[float]]:
     if engine == "bert-score":
@@ -212,9 +230,78 @@ def calculate_similarity_scores(
             references,
             language,
             model_type,
+            num_layers,
+            batch_size,
+            nthreads,
             rescale_with_baseline,
         )
     return token_overlap_scores(candidates, references)
+
+
+def package_version(name: str) -> str | None:
+    try:
+        return version(name)
+    except PackageNotFoundError:
+        return None
+
+
+def evaluation_runtime_metadata(
+    metric_engine: str,
+    model_type: str,
+    num_layers: int,
+    rescale_with_baseline: bool,
+) -> dict[str, Any]:
+    encoder_revision: str | None = None
+    encoder_hash: str | None = None
+    bert_score_module_version: str | None = None
+
+    if metric_engine == "bert-score":
+        import bert_score
+        from bert_score.utils import get_hash
+
+        bert_score_module_version = getattr(bert_score, "__version__", None)
+        encoder_hash = get_hash(
+            model_type,
+            num_layers,
+            False,
+            rescale_with_baseline,
+            False,
+            False,
+        )
+        try:
+            from huggingface_hub import try_to_load_from_cache
+            from transformers import AutoConfig
+
+            config = AutoConfig.from_pretrained(model_type, local_files_only=True)
+            encoder_revision = getattr(config, "_commit_hash", None)
+            if not encoder_revision:
+                cached_config = try_to_load_from_cache(model_type, "config.json")
+                if isinstance(cached_config, str):
+                    cached_parts = Path(cached_config).parts
+                    if "snapshots" in cached_parts:
+                        snapshot_index = cached_parts.index("snapshots")
+                        encoder_revision = cached_parts[snapshot_index + 1]
+        except (IndexError, OSError, ValueError):
+            encoder_revision = None
+
+    return {
+        "python": platform.python_version(),
+        "packages": {
+            "bert-score": package_version("bert-score"),
+            "bert-score-module": bert_score_module_version,
+            "transformers": package_version("transformers"),
+            "torch": package_version("torch"),
+            "tokenizers": package_version("tokenizers"),
+            "huggingface-hub": package_version("huggingface-hub"),
+            "numpy": package_version("numpy"),
+        },
+        "encoder": {
+            "identifier": model_type,
+            "revision": encoder_revision,
+            "numLayers": num_layers,
+            "hash": encoder_hash,
+        },
+    }
 
 
 def main() -> int:
@@ -225,7 +312,7 @@ def main() -> int:
         raise ValueError("A generated comparison or summary index is required")
     generated_input = load_json(generated_input_path)
     ground_truth = load_json(args.ground_truth)
-    language = args.language or ground_truth.get("language") or "en"
+    language = args.language or ground_truth.get("language") or DEFAULT_LANGUAGE
     metric_engine = resolve_metric_engine(args.allow_lexical_fallback)
     summaries = {
         item["issueNumber"]: item for item in generated_input.get("issues", [])
@@ -254,6 +341,9 @@ def main() -> int:
             [ground_truth_issue["referenceRationale"]],
             language,
             args.model_type,
+            args.num_layers,
+            args.batch_size,
+            args.nthreads,
             args.rescale_with_baseline,
         )
 
@@ -313,7 +403,25 @@ def main() -> int:
         "groundTruth": str(args.ground_truth),
         "language": language,
         "modelType": args.model_type,
+        "numLayers": args.num_layers,
+        "batchSize": args.batch_size,
+        "nthreads": args.nthreads,
+        "idf": False,
         "rescaleWithBaseline": args.rescale_with_baseline,
+        "runtime": evaluation_runtime_metadata(
+            metric_engine,
+            args.model_type,
+            args.num_layers,
+            args.rescale_with_baseline,
+        ),
+        "candidateExtractionPolicy": generated_input.get(
+            "candidateExtractionPolicy",
+            {
+                "preferredInput": "generatedClaims",
+                "issueCandidateJoin": "newline in generatedClaims order",
+            },
+        ),
+        "referenceExtractionPolicy": ground_truth.get("selectionPolicy"),
         "metricEngine": {
             "name": metric_engine,
             "semantic": metric_engine == "bert-score",

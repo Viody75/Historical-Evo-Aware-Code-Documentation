@@ -1,0 +1,174 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_system_output",
+    "generatedAt": "2026-12-01T14:51:54.728Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "repo": "vercel/next.js",
+  "fetchedAt": "2026-11-10T08:05:29.018Z",
+  "issue": {
+    "issueNumber": 95065,
+    "title": "[turbopack] Sort modules in files by path not ID",
+    "url": "https://github.com/vercel/next.js/pull/95065",
+    "createdAt": "2026-06-22T18:56:30Z",
+    "summary": "Sorting-by-ID was flagged as bad for g-zipping:\r\n\r\n> This sorts by chunk item id.\r\n> Tobias has been saying that this is bad, because it gzips worse\r\n> We should be sort by path, so that similar modules stay together. E.g. if you have many similar icon modules\r\n> Sorting by chunk item results in random order\r\n\r\nSwitched to sorting by path!",
+    "discussion": [
+      {
+        "id": 4771868521,
+        "type": "issue_comment",
+        "author": "github-actions[bot]",
+        "createdAt": "2026-06-22T18:56:53Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#issuecomment-4771868521",
+        "body": "<!-- __NEXT_TEST_REPORT_COMMENT__ -->\n## Tests Passed\n\n<!-- ## Failing test suites -->\nCommit: 0df634bbbdfd486d4d5397587a8f58a7850bcbbc\n"
+      },
+      {
+        "id": 4771868691,
+        "type": "issue_comment",
+        "author": "github-actions[bot]",
+        "createdAt": "2026-06-22T18:56:54Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#issuecomment-4771868691",
+        "body": "<!-- __NEXT_STATS_COMMENT__ -->\n## Stats cancelled\n\nCommit: 0df634bbbdfd486d4d5397587a8f58a7850bcbbc\n[View workflow run](https://github.com/vercel/next.js/actions/runs/27986153560)\n"
+      },
+      {
+        "id": 3455086844,
+        "type": "review_comment",
+        "author": "bgw",
+        "createdAt": "2026-06-22T20:01:13Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455086844",
+        "body": "Now this name doesn't make sense. `CodeModuleIdsAndAssetIdents`?"
+      },
+      {
+        "id": 3455088448,
+        "type": "review_comment",
+        "author": "bgw",
+        "createdAt": "2026-06-22T20:01:31Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455088448",
+        "body": "This is getting path through `AssetIdent`"
+      },
+      {
+        "id": 3455100599,
+        "type": "review_comment",
+        "author": "bgw",
+        "createdAt": "2026-06-22T20:03:48Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455100599",
+        "body": "Let's sort by path, and then the rest of the id.\n\nIf it's easy to add `Ord` to `AssetIdent` and get an asset ident here, do that, otherwise just produce tuples of `(path, id)`."
+      },
+      {
+        "id": 3455102149,
+        "type": "review_comment",
+        "author": "bgw",
+        "createdAt": "2026-06-22T20:04:05Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455102149",
+        "body": "Let's also sort this by path to get the same gzip benefits."
+      },
+      {
+        "id": 3455630630,
+        "type": "review_comment",
+        "author": "sampoder",
+        "createdAt": "2026-06-22T21:46:56Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455630630",
+        "body": "Fixed, changed to `CodeModuleIdsAndPaths`"
+      },
+      {
+        "id": 3455633309,
+        "type": "review_comment",
+        "author": "sampoder",
+        "createdAt": "2026-06-22T21:47:34Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633309",
+        "body": "Talked IRL - deriving `Ord` on `AssetIdent` is challenging because of `FileSystemPath`"
+      },
+      {
+        "id": 3455633958,
+        "type": "review_comment",
+        "author": "sampoder",
+        "createdAt": "2026-06-22T21:47:44Z",
+        "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633958",
+        "body": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633309"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "message": "[turbopack] Sort modules in files by path not ID",
+        "author": "Sam Poder",
+        "committedAt": "2026-06-22T18:51:12Z",
+        "url": "https://github.com/vercel/next.js/commit/08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "codeChanges": [
+          {
+            "filename": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+            "patch": "@@ -119,9 +119,11 @@ impl EcmascriptBrowserChunkContent {\n \n         let content = this.content.await?;\n         let mut chunk_items = content.chunk_item_code_and_ids().await?;\n-        chunk_items.sort_by_key(|item| item.first().map(|(id, _)| id.clone()));\n+        // Sort items by their module path so that similar modules stay\n+        // together so that the chunks gzips better.\n+        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n         for item in &chunk_items {\n-            for (id, item_code) in &**item {\n+            for (id, item_code, _) in &**item {\n                 write!(code, \"\\n{}, \", StringifyJs(id))?;\n                 code.push_code(item_code);\n                 write!(code, \",\")?;"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+            "patch": "@@ -1,9 +1,10 @@\n use anyhow::Result;\n use rustc_hash::FxHashMap;\n use smallvec::{SmallVec, smallvec};\n-use turbo_tasks::{ReadRef, TryJoinIterExt, Vc};\n+use turbo_rcstr::RcStr;\n+use turbo_tasks::{ReadRef, TryJoinIterExt, ValueToString, Vc};\n use turbopack_core::{\n-    chunk::{ChunkItemExt, ModuleId},\n+    chunk::{ChunkItem, ChunkItemExt, ModuleId},\n     code_builder::Code,\n };\n \n@@ -13,7 +14,7 @@ use crate::chunk::{\n };\n \n #[turbo_tasks::value(transparent, serialization = \"skip\")]\n-pub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>); 1]>);\n+pub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n \n #[turbo_tasks::value(transparent, serialization = \"skip\")]\n pub struct BatchGroupCodeAndIds(\n@@ -49,7 +50,8 @@ pub async fn item_code_and_ids(\n         }) => {\n             let id = chunk_item.id().await?;\n             let code = chunk_item.code(async_info.map(|info| *info));\n-            smallvec![(id, code.await?)]\n+            let path = chunk_item.asset_ident().to_string().owned().await?;\n+            smallvec![(id, code.await?, path)]\n         }\n         EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n             .await?\n@@ -61,6 +63,7 @@ pub async fn item_code_and_ids(\n                     item.chunk_item\n                         .code(item.async_info.map(|info| *info))\n                         .await?,\n+                    item.chunk_item.asset_ident().to_string().owned().await?,\n                 ))\n             })\n             .try_join()"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+            "patch": "@@ -70,7 +70,7 @@ impl EcmascriptBuildNodeChunkContent {\n         let content = self.content.await?;\n         let chunk_items = content.chunk_item_code_and_ids().await?;\n         for item in &chunk_items {\n-            for (id, item_code) in &**item {\n+            for (id, item_code, _) in &**item {\n                 write!(code, \"\\n{}, \", StringifyJs(id))?;\n                 code.push_code(item_code);\n                 write!(code, \",\")?;"
+          }
+        ]
+      },
+      {
+        "sha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+        "message": "Add ID as a backup + fix name of method",
+        "author": "Sam Poder",
+        "committedAt": "2026-06-22T20:50:57Z",
+        "url": "https://github.com/vercel/next.js/commit/80e0c204caccccd4b2c5c370ff799c25ac30644b",
+        "codeChanges": [
+          {
+            "filename": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+            "patch": "@@ -118,10 +118,11 @@ impl EcmascriptBrowserChunkContent {\n         )?;\n \n         let content = this.content.await?;\n-        let mut chunk_items = content.chunk_item_code_and_ids().await?;\n+        let mut chunk_items = content.chunk_item_code_module_ids_and_paths().await?;\n         // Sort items by their module path so that similar modules stay\n         // together so that the chunks gzips better.\n-        chunk_items.sort_by_key(|item| item.first().map(|(_, _, path)| path.clone()));\n+        chunk_items\n+            .sort_by_key(|item| item.first().map(|(id, _, path)| (path.clone(), id.clone())));\n         for item in &chunk_items {\n             for (id, item_code, _) in &**item {\n                 write!(code, \"\\n{}, \", StringifyJs(id))?;"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+            "patch": "@@ -14,23 +14,28 @@ use crate::chunk::{\n };\n \n #[turbo_tasks::value(transparent, serialization = \"skip\")]\n-pub struct CodeAndIds(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n+pub struct CodeModuleIdsAndPaths(SmallVec<[(ModuleId, ReadRef<Code>, RcStr); 1]>);\n \n #[turbo_tasks::value(transparent, serialization = \"skip\")]\n-pub struct BatchGroupCodeAndIds(\n-    FxHashMap<EcmascriptChunkItemOrBatchWithAsyncInfo, ReadRef<CodeAndIds>>,\n+pub struct BatchGroupCodeModuleIdsAndPaths(\n+    FxHashMap<EcmascriptChunkItemOrBatchWithAsyncInfo, ReadRef<CodeModuleIdsAndPaths>>,\n );\n \n #[turbo_tasks::function]\n-pub async fn batch_group_code_and_ids(\n+pub async fn batch_group_code_module_ids_and_paths(\n     batch_group: Vc<EcmascriptChunkItemBatchGroup>,\n-) -> Result<Vc<BatchGroupCodeAndIds>> {\n+) -> Result<Vc<BatchGroupCodeModuleIdsAndPaths>> {\n     Ok(Vc::cell(\n         batch_group\n             .await?\n             .items\n             .iter()\n-            .map(async |item| Ok((item.clone(), item_code_and_ids(item.clone()).await?)))\n+            .map(async |item| {\n+                Ok((\n+                    item.clone(),\n+                    item_code_module_ids_and_paths(item.clone()).await?,\n+                ))\n+            })\n             .try_join()\n             .await?\n             .into_iter()\n@@ -39,9 +44,9 @@ pub async fn batch_group_code_and_ids(\n }\n \n #[turbo_tasks::function]\n-pub async fn item_code_and_ids(\n+pub async fn item_code_module_ids_and_paths(\n     item: EcmascriptChunkItemOrBatchWithAsyncInfo,\n-) -> Result<Vc<CodeAndIds>> {\n+) -> Result<Vc<CodeModuleIdsAndPaths>> {\n     Ok(Vc::cell(match item {\n         EcmascriptChunkItemOrBatchWithAsyncInfo::ChunkItem(EcmascriptChunkItemWithAsyncInfo {\n             chunk_item,"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+            "patch": "@@ -6,9 +6,9 @@ use turbo_tasks::{ReadRef, ResolvedVc, TryJoinIterExt, Vc};\n use turbopack_core::chunk::{ChunkItem, ChunkItems, batch_info};\n \n use crate::chunk::{\n-    CodeAndIds,\n+    CodeModuleIdsAndPaths,\n     batch::{EcmascriptChunkItemBatchGroup, EcmascriptChunkItemOrBatchWithAsyncInfo},\n-    batch_group_code_and_ids, item_code_and_ids,\n+    batch_group_code_module_ids_and_paths, item_code_module_ids_and_paths,\n };\n \n #[turbo_tasks::value(shared)]\n@@ -49,12 +49,14 @@ impl EcmascriptChunkContent {\n }\n \n impl EcmascriptChunkContent {\n-    pub async fn chunk_item_code_and_ids(&self) -> Result<Vec<ReadRef<CodeAndIds>>> {\n+    pub async fn chunk_item_code_module_ids_and_paths(\n+        &self,\n+    ) -> Result<Vec<ReadRef<CodeModuleIdsAndPaths>>> {\n         batch_info(\n             &self.batch_groups,\n             &self.chunk_items,\n-            |batch| batch_group_code_and_ids(batch).into_future(),\n-            |item| item_code_and_ids(item.clone()).into_future(),\n+            |batch| batch_group_code_module_ids_and_paths(batch).into_future(),\n+            |item| item_code_module_ids_and_paths(item.clone()).into_future(),\n         )\n         .await\n     }"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+            "patch": "@@ -1,6 +1,6 @@\n pub(crate) mod batch;\n pub(crate) mod chunk_type;\n-pub(crate) mod code_and_ids;\n+pub(crate) mod code_module_ids_and_paths;\n pub(crate) mod content;\n pub(crate) mod content_entry;\n pub(crate) mod data;\n@@ -30,7 +30,10 @@ pub use self::{\n         EcmascriptChunkItemOrBatchWithAsyncInfo,\n     },\n     chunk_type::EcmascriptChunkType,\n-    code_and_ids::{BatchGroupCodeAndIds, CodeAndIds, batch_group_code_and_ids, item_code_and_ids},\n+    code_module_ids_and_paths::{\n+        BatchGroupCodeModuleIdsAndPaths, CodeModuleIdsAndPaths,\n+        batch_group_code_module_ids_and_paths, item_code_module_ids_and_paths,\n+    },\n     content::EcmascriptChunkContent,\n     content_entry::{EcmascriptChunkContentEntries, EcmascriptChunkContentEntry},\n     data::EcmascriptChunkData,"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+            "patch": "@@ -68,7 +68,9 @@ impl EcmascriptBuildNodeChunkContent {\n         write!(code, \"module.exports = [\")?;\n \n         let content = self.content.await?;\n-        let chunk_items = content.chunk_item_code_and_ids().await?;\n+        let mut chunk_items = content.chunk_item_code_module_ids_and_paths().await?;\n+        chunk_items\n+            .sort_by_key(|item| item.first().map(|(id, _, path)| (path.clone(), id.clone())));\n         for item in &chunk_items {\n             for (id, item_code, _) in &**item {\n                 write!(code, \"\\n{}, \", StringifyJs(id))?;"
+          }
+        ]
+      },
+      {
+        "sha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+        "message": "Update tests",
+        "author": "Sam Poder",
+        "committedAt": "2026-06-22T21:45:03Z",
+        "url": "https://github.com/vercel/next.js/commit/0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+        "codeChanges": [
+          {
+            "filename": "test/development/acceptance/ReactRefreshLogBox.test.ts",
+            "patch": "@@ -169,7 +169,7 @@ describe('ReactRefreshLogBox', () => {\n            \"stack\": [\n              \"module evaluation index.js (3:7)\",\n              \"module evaluation pages/index.js (1:1)\",\n-             \"module evaluation pages/index.js (1:1)\",\n+             \"module evaluation index.js (9:16)\",\n              \"<FIXME-next-dist-dir>\",\n            ],\n          }"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+            "patch": "@@ -1,15 +1,4 @@\n module.exports = [\n-\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n-\"use strict\";\n-\n-__turbopack_context__.s([\n-    \"foo\",\n-    ()=>foo\n-]);\n-function foo(value) {\n-    console.assert(value);\n-}\n-}),\n \"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\", ((__turbopack_context__) => {\n \"use strict\";\n \n@@ -23,6 +12,17 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbo\n (0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$foo$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"foo\"])(true);\n (0, __TURBOPACK__imported__module__$5b$project$5d2f$turbopack$2f$crates$2f$turbopack$2d$tests$2f$tests$2f$snapshot$2f$basic$2f$async_chunk_build$2f$input$2f$node_modules$2f$bar$2f$index$2e$js__$5b$test$5d$__$28$ecmascript$29$__[\"bar\"])(true);\n }),\n+\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n+\"use strict\";\n+\n+__turbopack_context__.s([\n+    \"foo\",\n+    ()=>foo\n+]);\n+function foo(value) {\n+    console.assert(value);\n+}\n+}),\n ];\n \n //# sourceMappingURL=1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map\n\\ No newline at end of file"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+            "patch": "@@ -2,6 +2,6 @@\n   \"version\": 3,\n   \"sources\": [],\n   \"sections\": [\n-    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js\"],\"sourcesContent\":[\"export function foo(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"foo\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n-    {\"offset\": {\"line\": 15, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js\"],\"sourcesContent\":[\"import { foo } from 'foo'\\nimport { bar } from 'bar'\\nimport './shared'\\n\\nfoo(true)\\nbar(true)\\n\"],\"names\":[],\"mappings\":\";AAAA;AACA;AACA;;;;AAEA,IAAA,sOAAG,EAAC;AACJ,IAAA,sOAAG,EAAC\"}}]\n+    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js\"],\"sourcesContent\":[\"import { foo } from 'foo'\\nimport { bar } from 'bar'\\nimport './shared'\\n\\nfoo(true)\\nbar(true)\\n\"],\"names\":[],\"mappings\":\";AAAA;AACA;AACA;;;;AAEA,IAAA,sOAAG,EAAC;AACJ,IAAA,sOAAG,EAAC\"}},\n+    {\"offset\": {\"line\": 17, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/foo/index.js\"],\"sourcesContent\":[\"export function foo(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"foo\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}}]\n }\n\\ No newline at end of file"
+          },
+          {
+            "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+            "patch": "@@ -1,18 +1,13 @@\n module.exports = [\n-\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n-\"use strict\";\n-\n-__turbopack_context__.s([\n-    \"bar\",\n-    ()=>bar\n-]);\n-function bar(value) {\n-    console.assert(value);\n-}\n-}),\n-\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n+\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n \n-// shared package\n+__turbopack_context__.v((parentImport) => {\n+    return Promise.all([\n+  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n+].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n+        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n+    });\n+});\n }),\n \"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n \"use strict\";\n@@ -27,15 +22,20 @@ __turbopack_context__.A(\"[project]/turbopack/crates/turbopack-tests/tests/snapsh\n     foo(true);\n });\n }),\n-\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript, async loader)\", ((__turbopack_context__) => {\n+\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js [test] (ecmascript)\", ((__turbopack_context__) => {\n+\"use strict\";\n \n-__turbopack_context__.v((parentImport) => {\n-    return Promise.all([\n-  \"output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js\"\n-].map((chunk) => __turbopack_context__.l(chunk))).then(() => {\n-        return parentImport(\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/import.js [test] (ecmascript)\");\n-    });\n-});\n+__turbopack_context__.s([\n+    \"bar\",\n+    ()=>bar\n+]);\n+function bar(value) {\n+    console.assert(value);\n+}\n+}),\n+\"[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js [test] (ecmascript)\", ((__turbopack_context__, module, exports) => {\n+\n+// shared package\n }),\n ];\n "
+          },
+          {
+            "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map",
+            "patch": "@@ -2,7 +2,7 @@\n   \"version\": 3,\n   \"sources\": [],\n   \"sections\": [\n-    {\"offset\": {\"line\": 4, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n-    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}},\n-    {\"offset\": {\"line\": 19, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}}]\n+    {\"offset\": {\"line\": 14, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/index.js\"],\"sourcesContent\":[\"import { bar } from 'bar'\\nimport './shared'\\n\\nbar(true)\\n\\nimport('./import').then(({ foo }) => {\\n  foo(true)\\n})\\n\"],\"names\":[\"then\",\"foo\"],\"mappings\":\";AAAA;AACA;;;AAEA,IAAA,sOAAG,EAAC;AAEJ,+JAAmBA,IAAI,CAAC,CAAC,EAAEC,GAAG,EAAE;IAC9BA,IAAI;AACN\"}},\n+    {\"offset\": {\"line\": 27, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/node_modules/bar/index.js\"],\"sourcesContent\":[\"export function bar(value) {\\n  console.assert(value);\\n}\\n\"],\"names\":[\"bar\",\"value\",\"console\",\"assert\"],\"mappings\":\";;;;AAAO,SAASA,IAAIC,KAAK;IACvBC,QAAQC,MAAM,CAACF;AACjB\",\"ignoreList\":[0]}},\n+    {\"offset\": {\"line\": 37, \"column\": 0}, \"map\": {\"version\":3,\"sources\":[\"turbopack:///[project]/turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/input/shared.js\"],\"sourcesContent\":[\"// shared package\\n\"],\"names\":[],\"mappings\":\"AAAA,iBAAiB\"}}]\n }\n\\ No newline at end of file"
+          }
+        ]
+      }
+    ]
+  }
+}

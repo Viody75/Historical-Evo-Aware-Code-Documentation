@@ -1,0 +1,259 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-02T13:53:56.911Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true
+  },
+  "referenceExtractionPolicy": {
+    "maximumClaimsPerIssue": 24,
+    "maximumCharactersPerClaim": 1500,
+    "evidenceSelection": "balanced-round-robin",
+    "evidenceTypes": [
+      "issue",
+      "discussion",
+      "commit",
+      "patch"
+    ]
+  },
+  "candidateExtractionPolicy": {
+    "preferredInput": "generatedClaims",
+    "issueCandidateJoin": "newline in generatedClaims order"
+  },
+  "candidateUnits": [
+    {
+      "issueNumber": 101978,
+      "generatedClaims": [
+        {
+          "id": "discussionNarrative:0",
+          "text": "Reviewer suggested broadening the check beyond only 'development' because NODE_ENV can be other non-standard values; the author experimented with normalizing non-standard values and then iterated to restrict failure to the 'development' case after discussing tradeoffs about other non-standard values and prerendering behavior. Decision: fail early only when NODE_ENV==='development' (unless experimental.allowDevelopmentBuild is enabled); other non-standard values keep the existing warning or earlier behavior.",
+          "evidenceRefs": [
+            "review_comment:4669330347",
+            "review_comment:4669351666",
+            "review_comment:4688694506"
+          ],
+          "source": "discussionNarrative"
+        },
+        {
+          "id": "whatChanged:0",
+          "text": "Fail next build early when NODE_ENV=development and experimental.allowDevelopmentBuild is not enabled. Because a runtime NODE_ENV of 'development' can make modules read development builds at runtime while the bundles were compiled with NODE_ENV='production', causing duplicate runtimes (e.g. two copies of React) and prerender failures. Therefore, continuing the build leads to inconsistent compiled vs runtime behavior and confusing prerender errors. Solution: detect NODE_ENV==='development' during next build and throw a specific error (err.code='NON_STANDARD_NODE_ENV_BUILD') to stop the build before compiling unless experimental.allowDevelopmentBuild is enabled.",
+          "evidenceRefs": [
+            "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts",
+            "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:1",
+          "text": "CLI: consider NON_STANDARD_NODE_ENV_BUILD a build-fatal error and print it consistently. Because build now throws an error with code 'NON_STANDARD_NODE_ENV_BUILD' for non-opted-in development NODE_ENV. Therefore the CLI must treat that error like other build-fatal errors to present a clear message and exit code. Solution: include 'NON_STANDARD_NODE_ENV_BUILD' in next-build's error code list so the CLI prints the error and exits.",
+          "evidenceRefs": [
+            "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/cli/next-build.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:2",
+          "text": "Docs: update non-standard NODE_ENV guidance and environment-variables docs to describe failing behavior and remediation. Because the build behavior changed to fail early when NODE_ENV=development (and earlier variants normalized or warned for other non-standard values), users need clear guidance. Therefore, docs and error message content must explain that NODE_ENV in the environment running next build can cause failure and how to fix or opt into development builds. Solution: update errors/non-standard-node-env.mdx and environment-variables.mdx to explain the failure, recommend removing NODE_ENV from the build environment, and document experimental.allowDevelopmentBuild and --debug-prerender.",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:errors/non-standard-node-env.mdx",
+            "patch:fa157cd61fb930255035a0becf34669a78142aed:errors/non-standard-node-env.mdx",
+            "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:errors/non-standard-node-env.mdx",
+            "patch:4c2121488153dae33806167fc2c618f20320f45e:docs/01-app/02-guides/environment-variables.mdx",
+            "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:errors/non-standard-node-env.mdx"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:3",
+          "text": "getDefineEnv comment and behavior updates to reflect failing/allowed cases. Because builds must inline NODE_ENV for bundles and the runtime value must match that assumption; failing early for development (unless allowed) changes the constraints on runtime values. Therefore the define-env logic and its documentation/comments need to reflect that 'test' is preserved and development builds are opt-in while other cases may warn. Solution: update comments in getDefineEnv to explain that next build fails early for development (or preserves 'test') when development builds aren't allowed.",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/define-env.ts",
+            "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/define-env.ts",
+            "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/define-env.ts",
+            "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/define-env.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:4",
+          "text": "Tests: add and update E2E tests covering failing-before-compile for NODE_ENV=development, preserving test, and non-standard value behaviors. Because the runtime failure mode and CLI behavior changed, existing tests had to be updated and new tests added to assert early failure for development, allow test, and keep/give warnings for other non-standard values. Therefore tests and fixtures were added/modified to assert new exit codes, messages, and absence/presence of prerendered output. Solution: add test/production/app-dir/build-node-env-development suite and update non-standard-node-env-warning e2e tests to assert the new failure behaviors.",
+          "evidenceRefs": [
+            "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+            "patch:fa157cd61fb930255035a0becf34669a78142aed:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+            "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+            "patch:4c2121488153dae33806167fc2c618f20320f45e:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+            "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:test/e2e/non-standard-node-env-warning/non-standard-node-env-warning.test.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        }
+      ],
+      "finalCandidateText": "Reviewer suggested broadening the check beyond only 'development' because NODE_ENV can be other non-standard values; the author experimented with normalizing non-standard values and then iterated to restrict failure to the 'development' case after discussing tradeoffs about other non-standard values and prerendering behavior. Decision: fail early only when NODE_ENV==='development' (unless experimental.allowDevelopmentBuild is enabled); other non-standard values keep the existing warning or earlier behavior.\nFail next build early when NODE_ENV=development and experimental.allowDevelopmentBuild is not enabled. Because a runtime NODE_ENV of 'development' can make modules read development builds at runtime while the bundles were compiled with NODE_ENV='production', causing duplicate runtimes (e.g. two copies of React) and prerender failures. Therefore, continuing the build leads to inconsistent compiled vs runtime behavior and confusing prerender errors. Solution: detect NODE_ENV==='development' during next build and throw a specific error (err.code='NON_STANDARD_NODE_ENV_BUILD') to stop the build before compiling unless experimental.allowDevelopmentBuild is enabled.\nCLI: consider NON_STANDARD_NODE_ENV_BUILD a build-fatal error and print it consistently. Because build now throws an error with code 'NON_STANDARD_NODE_ENV_BUILD' for non-opted-in development NODE_ENV. Therefore the CLI must treat that error like other build-fatal errors to present a clear message and exit code. Solution: include 'NON_STANDARD_NODE_ENV_BUILD' in next-build's error code list so the CLI prints the error and exits.\nDocs: update non-standard NODE_ENV guidance and environment-variables docs to describe failing behavior and remediation. Because the build behavior changed to fail early when NODE_ENV=development (and earlier variants normalized or warned for other non-standard values), users need clear guidance. Therefore, docs and error message content must explain that NODE_ENV in the environment running next build can cause failure and how to fix or opt into development builds. Solution: update errors/non-standard-node-env.mdx and environment-variables.mdx to explain the failure, recommend removing NODE_ENV from the build environment, and document experimental.allowDevelopmentBuild and --debug-prerender.\ngetDefineEnv comment and behavior updates to reflect failing/allowed cases. Because builds must inline NODE_ENV for bundles and the runtime value must match that assumption; failing early for development (unless allowed) changes the constraints on runtime values. Therefore the define-env logic and its documentation/comments need to reflect that 'test' is preserved and development builds are opt-in while other cases may warn. Solution: update comments in getDefineEnv to explain that next build fails early for development (or preserves 'test') when development builds aren't allowed.\nTests: add and update E2E tests covering failing-before-compile for NODE_ENV=development, preserving test, and non-standard value behaviors. Because the runtime failure mode and CLI behavior changed, existing tests had to be updated and new tests added to assert early failure for development, allow test, and keep/give warnings for other non-standard values. Therefore tests and fixtures were added/modified to assert new exit codes, messages, and absence/presence of prerendered output. Solution: add test/production/app-dir/build-node-env-development suite and update non-standard-node-env-warning e2e tests to assert the new failure behaviors."
+    },
+    {
+      "issueNumber": 101540,
+      "generatedClaims": [
+        {
+          "id": "discussionNarrative:0",
+          "text": "Multiple reviewers requested adjustments to the initial Rust implementation: ensure forward-slash paths across platforms, avoid unnecessary batching (prefer one turbo-tasks function per route), compute final stats directly instead of extra indirection, and avoid a separate post-build operation when possible. Test and test harness changes were iterated to make tests robust and reuse helper utilities. Author split work into per-route turbo tasks, normalized path separators, replaced intermediary structures with direct computation of stats, and moved emission into normal output-assets emission. Tests were updated to exercise multiple distDir cases and App Router page grouping.",
+          "evidenceRefs": [
+            "review_comment:4547821462",
+            "review_comment:4547831339",
+            "review_comment:4547833846",
+            "review_comment:4547849306",
+            "review_comment:4547876686",
+            "review_comment:4548598002",
+            "review_comment:4548641099",
+            "review_comment:4548655317",
+            "review_comment:4626700884",
+            "review_comment:4626715101",
+            "review_comment:4626737721",
+            "review_comment:4626787318",
+            "review_comment:4626926227"
+          ],
+          "source": "discussionNarrative"
+        },
+        {
+          "id": "whatChanged:0",
+          "text": "Add Rust turbo-tasks implementation to compute route bundle stats and emit diagnostics/route-bundle-stats.json from the build. Because the previous JS writeRouteBundleStats step required requiring each page manifest on the main thread which limited Turbopack scaling. Therefore, reading first-load chunks from endpoints and computing stats in Rust avoids main-thread require() costs and scales better. Solution: implement route_bundle_stats in crates/next-api and supporting next-core manifest helper, compute per-route stats from endpoint first-load chunks, dedupe by path, sum sizes, and emit the JSON as an output asset.",
+          "evidenceRefs": [
+            "commit:cbc19549823e96fbc644336220219864316c31e9",
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/route_bundle_stats.rs",
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-core/src/next_manifests/route_bundle_stats.rs"
+          ],
+          "evidenceSource": "commit_message",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:1",
+          "text": "Include first-load chunk metadata on endpoint outputs so route stats can read them. Because per-route stats must read the already-computed first-load chunks from each endpoint's output. Therefore, endpoint output types were extended to carry first-load chunks. Solution: add FirstLoadJs/FirstLoadChunks types and include first_load_* fields on EndpointOutput across app/pages/middleware/instrumentation endpoints.",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-api/src/route.rs",
+            "patch:bbd0dc668f3cfb9a85d2e59fb9f0ac8dfac0b570:crates/next-api/src/route.rs"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:2",
+          "text": "Use turbopack asset size API and treat missing/redirects as zero; compute sizes via Asset::size(). Because route stats need uncompressed sizes and some files may be missing or redirects. Therefore, missing files and redirects must not crash the sum and should be excluded from totals. Solution: add Asset::size() in turbopack-core and use chunk.size() returning Option<u64>, filtering None when summing.",
+          "evidenceRefs": [
+            "patch:197ab62cf9520ea17665e2121c178ebe6f96e30c:turbopack/crates/turbopack-core/src/asset.rs",
+            "patch:197ab62cf9520ea17665e2121c178ebe6f96e30c:crates/next-api/src/route_bundle_stats.rs"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:3",
+          "text": "Emit the route-bundle-stats asset via normal output asset aggregation (output_assets_operation) and remove the JS writeRouteBundleStats step from the Node build. Because the new Rust asset should be written like other diagnostic files during asset emission and avoid a separate JS post-build step. Therefore, the Node-side writeRouteBundleStats call was removed and the Rust asset is added to output assets collection. Solution: remove writeRouteBundleStats import/use and chain route_bundle_stats_asset_if_enabled into output_assets_operation.",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:packages/next/src/build/index.ts",
+            "patch:cbc19549823e96fbc644336220219864316c31e9:crates/next-napi-bindings/src/next_api/project.rs"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:4",
+          "text": "Tests: add production e2e tests and update to verify App Router multi-page entries and exclude routes with no client JS. Because behavior changed in which routes are reported (exclude API/route handlers) and App Router routes can load entry JS from multiple pages. Therefore, tests needed to read emitted manifests and validate expected stats across distDir and generateComponentChunks permutations. Solution: add/modify route-bundle-stats.test.ts and app test pages to assert emitted diagnostics and expected computed rows.",
+          "evidenceRefs": [
+            "patch:cbc19549823e96fbc644336220219864316c31e9:test/production/route-bundle-stats/route-bundle-stats.test.ts",
+            "patch:197ab62cf9520ea17665e2121c178ebe6f96e30c:test/production/route-bundle-stats/route-bundle-stats.test.ts",
+            "patch:bbd0dc668f3cfb9a85d2e59fb9f0ac8dfac0b570:test/production/route-bundle-stats/route-bundle-stats.test.ts"
+          ],
+          "evidenceSource": "discussion",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:5",
+          "text": "Exclude Pages Router API routes and App Router route handlers that ship no client JS from the stats output. Because API and route handler endpoints ship no client JS and therefore have no first-load chunks. Therefore, they should not appear as rows in the route-bundle-stats.json. Solution: filter such route kinds when constructing the list of StatsRoute and skip those that have no client chunks.",
+          "evidenceRefs": [
+            "patch:bbd0dc668f3cfb9a85d2e59fb9f0ac8dfac0b570:crates/next-api/src/route_bundle_stats.rs"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        }
+      ],
+      "finalCandidateText": "Multiple reviewers requested adjustments to the initial Rust implementation: ensure forward-slash paths across platforms, avoid unnecessary batching (prefer one turbo-tasks function per route), compute final stats directly instead of extra indirection, and avoid a separate post-build operation when possible. Test and test harness changes were iterated to make tests robust and reuse helper utilities. Author split work into per-route turbo tasks, normalized path separators, replaced intermediary structures with direct computation of stats, and moved emission into normal output-assets emission. Tests were updated to exercise multiple distDir cases and App Router page grouping.\nAdd Rust turbo-tasks implementation to compute route bundle stats and emit diagnostics/route-bundle-stats.json from the build. Because the previous JS writeRouteBundleStats step required requiring each page manifest on the main thread which limited Turbopack scaling. Therefore, reading first-load chunks from endpoints and computing stats in Rust avoids main-thread require() costs and scales better. Solution: implement route_bundle_stats in crates/next-api and supporting next-core manifest helper, compute per-route stats from endpoint first-load chunks, dedupe by path, sum sizes, and emit the JSON as an output asset.\nInclude first-load chunk metadata on endpoint outputs so route stats can read them. Because per-route stats must read the already-computed first-load chunks from each endpoint's output. Therefore, endpoint output types were extended to carry first-load chunks. Solution: add FirstLoadJs/FirstLoadChunks types and include first_load_* fields on EndpointOutput across app/pages/middleware/instrumentation endpoints.\nUse turbopack asset size API and treat missing/redirects as zero; compute sizes via Asset::size(). Because route stats need uncompressed sizes and some files may be missing or redirects. Therefore, missing files and redirects must not crash the sum and should be excluded from totals. Solution: add Asset::size() in turbopack-core and use chunk.size() returning Option<u64>, filtering None when summing.\nEmit the route-bundle-stats asset via normal output asset aggregation (output_assets_operation) and remove the JS writeRouteBundleStats step from the Node build. Because the new Rust asset should be written like other diagnostic files during asset emission and avoid a separate JS post-build step. Therefore, the Node-side writeRouteBundleStats call was removed and the Rust asset is added to output assets collection. Solution: remove writeRouteBundleStats import/use and chain route_bundle_stats_asset_if_enabled into output_assets_operation.\nTests: add production e2e tests and update to verify App Router multi-page entries and exclude routes with no client JS. Because behavior changed in which routes are reported (exclude API/route handlers) and App Router routes can load entry JS from multiple pages. Therefore, tests needed to read emitted manifests and validate expected stats across distDir and generateComponentChunks permutations. Solution: add/modify route-bundle-stats.test.ts and app test pages to assert emitted diagnostics and expected computed rows.\nExclude Pages Router API routes and App Router route handlers that ship no client JS from the stats output. Because API and route handler endpoints ship no client JS and therefore have no first-load chunks. Therefore, they should not appear as rows in the route-bundle-stats.json. Solution: filter such route kinds when constructing the list of StatsRoute and skip those that have no client chunks."
+    },
+    {
+      "issueNumber": 100612,
+      "generatedClaims": [
+        {
+          "id": "discussionNarrative:0",
+          "text": "Reviewer (lukesandberg) requested removing or simplifying documentation of the deletion behavior and suggested shortening the remove-stale-dev-types comment and making unlock unobtrusive (unlock should not throw). Tests and comments were adjusted per this feedback. Author simplified wording and adjusted tests and lockfile handling so unlock is tolerant; docs edits were refined.",
+          "evidenceRefs": [
+            "review_comment:4371608636",
+            "review_comment:4371609063",
+            "review_comment:4371618054",
+            "review_comment:4371639867",
+            "review_comment:4371641750",
+            "review_comment:4371642989"
+          ],
+          "source": "discussionNarrative"
+        },
+        {
+          "id": "whatChanged:0",
+          "text": "Added removeStaleDevTypes utility that deletes .next/<distDirRoot>/dev/types when no next dev lock is held; logs warnings on failure and never fails the overall command. Because tsconfig includes both production and dev type output and stopped dev servers leave stale dev types that can cause type-check failures. Therefore, builds and typegen that run TypeScript checks can fail due to references to deleted or moved routes. Solution: implement removeStaleDevTypes to detect and remove the dev types directory when no dev lock is present, logging failure but not failing the command.",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+            "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/lib/typescript/remove-stale-dev-types.ts",
+            "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/lib/typescript/remove-stale-dev-types.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:1",
+          "text": "Call removeStaleDevTypes from next typegen and from next build before TypeScript checking to remove stale dev types when no dev server is running. Because next typegen and next build run type-check steps that can include .next/dev/types from tsconfig. Therefore, stale dev types can cause tsc/typegen to fail after routes change. Solution: invoke removeStaleDevTypes from next-typegen and build flows so the dev-only types are removed prior to type checking when no dev lock is held.",
+          "evidenceRefs": [
+            "issue:100612"
+          ],
+          "evidenceSource": "inferred",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:2",
+          "text": "Update TypeScript path handling and comments to document that dev types are removed by build/typegen once dev is stopped; include .next/dev types in glob patterns but note cleanup. Because the project intentionally includes both .next/types and .next/dev/types to avoid tsconfig churn. Therefore, the code and docs must explain and account for dev-type cleanup to avoid surprises. Solution: update getTypeDefinitionGlobPatterns, runTypeCheck comments and docs to reflect removal behavior.",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/type-paths.ts",
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/lib/typescript/runTypeCheck.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:3",
+          "text": "Add and adapt tests: e2e tests exercising typegen/build behavior with a running dev server and stale dev types, and update TypeScript CLI tests and next-server NFT snapshot to include new module. Because the change affects when and how dev types are removed and how the TypeScript CLI is exercised. Therefore, tests must assert that builds/typegen do not fail with stale dev types and that running dev preserves its types. Solution: add/modify tests under test/development/stale-dev-types and test/production to validate behavior and update snapshots.",
+          "evidenceRefs": [
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/stale-dev-types.test.ts",
+            "patch:064ee6835617c78920a241b9c52d93da715272e8:test/development/stale-dev-types/fixture/app/before/page.tsx",
+            "patch:701b2748be7f814f7799adfcad8dba67a20d0d6a:test/production/next-server-nft/next-server-nft.test.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        },
+        {
+          "id": "whatChanged:4",
+          "text": "Make Lockfile.unlock tolerant of native unlock failures (catch and remove listener in finally) and update tests accordingly. Because releasing a native lockfile can fail due to IO and that should not destabilize unlock callers. Therefore, tests and callers previously relying on unlock throwing could fail. Solution: wrap native unlock in try/catch and always remove exit listener in finally, and adjust unit tests to be less process-spy dependent.",
+          "evidenceRefs": [
+            "patch:52d6c23e48172d6b42b977275c85c29b457af598:packages/next/src/build/lockfile.ts",
+            "patch:37d3cb200c41b0900e383c97de49e3d59cba84eb:packages/next/src/build/lockfile.test.ts",
+            "patch:720af3cf25b38fabb29ea1fc6ac5d9dfcaee7c4f:packages/next/src/build/lockfile.test.ts"
+          ],
+          "evidenceSource": "patch_excerpt",
+          "source": "whatChanged"
+        }
+      ],
+      "finalCandidateText": "Reviewer (lukesandberg) requested removing or simplifying documentation of the deletion behavior and suggested shortening the remove-stale-dev-types comment and making unlock unobtrusive (unlock should not throw). Tests and comments were adjusted per this feedback. Author simplified wording and adjusted tests and lockfile handling so unlock is tolerant; docs edits were refined.\nAdded removeStaleDevTypes utility that deletes .next/<distDirRoot>/dev/types when no next dev lock is held; logs warnings on failure and never fails the overall command. Because tsconfig includes both production and dev type output and stopped dev servers leave stale dev types that can cause type-check failures. Therefore, builds and typegen that run TypeScript checks can fail due to references to deleted or moved routes. Solution: implement removeStaleDevTypes to detect and remove the dev types directory when no dev lock is present, logging failure but not failing the command.\nCall removeStaleDevTypes from next typegen and from next build before TypeScript checking to remove stale dev types when no dev server is running. Because next typegen and next build run type-check steps that can include .next/dev/types from tsconfig. Therefore, stale dev types can cause tsc/typegen to fail after routes change. Solution: invoke removeStaleDevTypes from next-typegen and build flows so the dev-only types are removed prior to type checking when no dev lock is held.\nUpdate TypeScript path handling and comments to document that dev types are removed by build/typegen once dev is stopped; include .next/dev types in glob patterns but note cleanup. Because the project intentionally includes both .next/types and .next/dev/types to avoid tsconfig churn. Therefore, the code and docs must explain and account for dev-type cleanup to avoid surprises. Solution: update getTypeDefinitionGlobPatterns, runTypeCheck comments and docs to reflect removal behavior.\nAdd and adapt tests: e2e tests exercising typegen/build behavior with a running dev server and stale dev types, and update TypeScript CLI tests and next-server NFT snapshot to include new module. Because the change affects when and how dev types are removed and how the TypeScript CLI is exercised. Therefore, tests must assert that builds/typegen do not fail with stale dev types and that running dev preserves its types. Solution: add/modify tests under test/development/stale-dev-types and test/production to validate behavior and update snapshots.\nMake Lockfile.unlock tolerant of native unlock failures (catch and remove listener in finally) and update tests accordingly. Because releasing a native lockfile can fail due to IO and that should not destabilize unlock callers. Therefore, tests and callers previously relying on unlock throwing could fail. Solution: wrap native unlock in try/catch and always remove exit listener in finally, and adjust unit tests to be less process-spy dependent."
+    }
+  ]
+}

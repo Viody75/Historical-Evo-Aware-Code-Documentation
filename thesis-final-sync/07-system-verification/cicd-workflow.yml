@@ -1,0 +1,21 @@
+# Compact thesis reference. Actual workflow: .github/workflows/historical-autodocs.yml
+name: Historical Autodocs
+on:
+  pull_request:
+    types: [closed]
+jobs:
+  generate-historical-documentation:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger deployed Historical Autodocs
+        env:
+          ENDPOINT: ${{ secrets.HISTORICAL_AUTODOCS_TRIGGER_URL }}
+          TRIGGER_SECRET: ${{ secrets.HISTORICAL_AUTODOCS_TRIGGER_SECRET }}
+        run: |
+          test -n "$ENDPOINT"
+          curl --fail-with-body --silent --show-error \
+            -X POST "$ENDPOINT" \
+            -H "content-type: application/json" \
+            -H "authorization: Bearer $TRIGGER_SECRET" \
+            --data "{\"repo\":\"${{ github.repository }}\",\"mode\":\"issue\",\"issueNumber\":${{ github.event.pull_request.number }},\"batchSize\":1,\"generateSummaries\":true}"

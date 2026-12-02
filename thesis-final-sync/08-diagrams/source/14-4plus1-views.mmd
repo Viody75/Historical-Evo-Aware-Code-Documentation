@@ -1,0 +1,5 @@
+flowchart TB
+  S[Scenario: inspect and generate] --> L[Logical: issue, function, evidence]
+  L --> P[Process: ingest, retrieve, generate, validate]
+  P --> D[Development: UI/API/services/stores]
+  D --> H[Physical: browser, Node, FS, PostgreSQL, external APIs]

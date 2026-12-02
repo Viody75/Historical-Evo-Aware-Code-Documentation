@@ -1,0 +1,26 @@
+Actual patch-side snippets, not a complete checkout file.
+
+// 064ee6835617c78920a241b9c52d93da715272e8 · patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1
+routeTypesManifest,
+            path.join(distDir, 'types', 'root-params.d.ts')
+          )
+
+          // The TypeScript CLI type check includes every file in tsconfig,
+          // so types left behind by a stopped `next dev` would fail it after
+          // routes are moved or deleted. `next dev` writes below the
+          // configured `distDir`, which can differ from the build output with
+          // `output: 'export'`.
+          await removeStaleDevTypes({
+            distDirRoot: path.join(dir, config.distDirRoot),
+            lockDistDir: Boolean(config.experimental.lockDistDir),
+          })
+        })
+
+      // Turbopack already handles conflicting app and page routes.
+
+// 0812bab3efebb543d7f898ec19e4f84856ebe7c6 · patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:hunk:0
+// `output: 'export'`.
+          await removeStaleDevTypes({
+            distDirRoot: path.join(dir, config.distDirRoot),
+          })
+        })

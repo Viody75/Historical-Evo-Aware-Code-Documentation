@@ -1,0 +1,17 @@
+Attribute,Original Source,Treatment,Transformation Rule,Justification,Output,Potential Information Loss
+issue.number,GitHub issue/PR,retain,integer preserved,stable PR identity,issueNumber,none
+issue.body,GitHub PR body,retain + trim for prompt,raw stored; Markdown/link/HTML stripped and capped at 2000 chars only in prompt,preserve evidence while controlling tokens,summary/raw + prompt summary,formatting and tail text omitted from prompt
+issue comments,GitHub issue comments,retain,id/type/author/time/url/body normalized,discussion evidence,discussion[],pagination limited to first 100 by acquisition endpoint
+review comments,GitHub review comments,retain + enrich,"preserve path, commit IDs, diff hunk, line and side",route rationale to local change,discussion[],pagination limited to first 100
+bot comments,discussion[],retain in history; exclude from LLM discussion context,author contains [bot] or ends with bot,reduce deployment/status noise,raw retained; prompt excluded,bot text unavailable to generation
+discussion body,discussion[],normalize + truncate for prompt,strip Markdown/HTML; 2000 characters with 75/25 head-tail middle omission,token control while keeping conclusion,prompt discussion.body,middle text may be omitted
+review diff hunk,review comment,truncate for prompt,maximum 1000 characters,retain local review context,prompt discussion.diffHunk,tail may be omitted
+commit SHA,GitHub commit,retain,full SHA preserved; short SHA presentation only,revision identity,commit.sha,none
+commit message,GitHub commit,retain,message preserved,potential rationale evidence,commit.message,none
+commit author date,GitHub commit,normalize,ISO timestamp,chronology,committedAt,timezone normalized
+file patch,GitHub commit file,retain + excerpt for prompt,raw patch stored; prompt max 120 lines/6000 chars under 60000-char total budget,implementation evidence and token control,codeChanges[].patch + patchExcerpt,prompt may omit later lines
+missing patch,GitHub commit file,default,undefined becomes empty string,stable schema,"patch: """"",change cannot be locally analyzed
+duplicate issue,ingestion workspace,merge,key by issueNumber; updated entry replaces existing,incremental ingestion,unique issue in payload,older local representation replaced
+duplicate seed,changed patch lines,deduplicate,key = commit:file:hunk:changeKind,preserve one classification per local scope,unique seed,repeated same-kind lines collapse
+RAG text,issue/discussion/commit/patch/summary,normalize + chunk,CRLF→LF; >2 blank lines→2; 4000-char chunks with 400 overlap,PostgreSQL retrieval,rag_documents,boundary context is approximate
+invalid evidence ref,LLM response,discard/fallback,allow-list against original non-future refs; fallback to related commit or issue,prevent invented references,sanitized evidenceRefs,specific unsupported ref is removed

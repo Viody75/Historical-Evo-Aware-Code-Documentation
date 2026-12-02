@@ -1,0 +1,212 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_system_output",
+    "generatedAt": "2026-12-01T14:51:54.728Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "scopeNote": "Actual lineage record sharing the stable logical ID based on repository, file path, and function name.",
+  "logicalFunctionId": "fn_0l7r6io",
+  "lineage": {
+    "functionId": "fn_0l7r6io",
+    "identity": {
+      "functionId": "fn_0l7r6io",
+      "repository": "vercel/next.js",
+      "functionName": "item_code_and_ids",
+      "qualifiedName": "item_code_and_ids",
+      "currentFilePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+      "functionKind": "function"
+    },
+    "firstSeenAt": "2026-06-22T18:51:12Z",
+    "lastSeenAt": "2026-06-22T18:51:12Z",
+    "pullRequestNumbers": [
+      95065
+    ],
+    "versions": [
+      {
+        "versionId": "fv_1m0nfwu",
+        "functionId": "fn_0l7r6io",
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "side": "before",
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "signature": "pub async fn item_code_and_ids(",
+        "startLine": 63,
+        "endLine": 66,
+        "rangeSource": "hunk_estimate",
+        "snippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                ))\n            })\n            .try_join()",
+        "detectionMethod": "unified_diff_header"
+      },
+      {
+        "versionId": "fv_1ka180p",
+        "functionId": "fn_0l7r6io",
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "side": "after",
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "signature": "pub async fn item_code_and_ids(",
+        "startLine": 63,
+        "endLine": 69,
+        "rangeSource": "hunk_estimate",
+        "snippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                    item.chunk_item.asset_ident().to_string().owned().await?,\n                ))\n            })\n            .try_join()",
+        "detectionMethod": "unified_diff_header"
+      }
+    ],
+    "changes": [
+      {
+        "changeId": "chg_0f4y8uf",
+        "repository": "vercel/next.js",
+        "pullRequestNumber": 95065,
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "committedAt": "2026-06-22T18:51:12Z",
+        "parentCommitSha": null,
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "functionId": "fn_0l7r6io",
+        "beforeVersionId": "fv_1m0nfwu",
+        "afterVersionId": "fv_1ka180p",
+        "functionName": "item_code_and_ids",
+        "qualifiedName": "item_code_and_ids",
+        "signature": "pub async fn item_code_and_ids(",
+        "functionKind": "function",
+        "identity": {
+          "functionId": "fn_0l7r6io",
+          "repository": "vercel/next.js",
+          "functionName": "item_code_and_ids",
+          "qualifiedName": "item_code_and_ids",
+          "currentFilePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "functionKind": "function"
+        },
+        "beforeVersion": {
+          "versionId": "fv_1m0nfwu",
+          "functionId": "fn_0l7r6io",
+          "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+          "side": "before",
+          "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "signature": "pub async fn item_code_and_ids(",
+          "startLine": 50,
+          "endLine": 55,
+          "rangeSource": "hunk_estimate",
+          "snippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            smallvec![(id, code.await?)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+          "detectionMethod": "unified_diff_header"
+        },
+        "afterVersion": {
+          "versionId": "fv_1ka180p",
+          "functionId": "fn_0l7r6io",
+          "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+          "side": "after",
+          "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "signature": "pub async fn item_code_and_ids(",
+          "startLine": 50,
+          "endLine": 57,
+          "rangeSource": "hunk_estimate",
+          "snippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            let path = chunk_item.asset_ident().to_string().owned().await?;\n            smallvec![(id, code.await?, path)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+          "detectionMethod": "unified_diff_header"
+        },
+        "mappingStatus": "mapped",
+        "confidence": "high",
+        "detectionMethod": "unified_diff_header",
+        "startLine": 50,
+        "endLine": 57,
+        "rangeSource": "hunk_estimate",
+        "affectedHunks": [
+          {
+            "hunkIndex": 2,
+            "header": "@@ -49,7 +50,8 @@ pub async fn item_code_and_ids(",
+            "beforeStart": 49,
+            "beforeEnd": 55,
+            "afterStart": 50,
+            "afterEnd": 57,
+            "addedLines": 2,
+            "deletedLines": 1,
+            "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:2"
+          }
+        ],
+        "beforeSnippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            smallvec![(id, code.await?)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+        "afterSnippet": "}) => {\n            let id = chunk_item.id().await?;\n            let code = chunk_item.code(async_info.map(|info| *info));\n            let path = chunk_item.asset_ident().to_string().owned().await?;\n            smallvec![(id, code.await?, path)]\n        }\n        EcmascriptChunkItemOrBatchWithAsyncInfo::Batch(batch) => batch\n            .await?",
+        "evidenceRefs": [
+          "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:2"
+        ],
+        "evidenceScope": "diff_hunk",
+        "lineageStatus": "supported_same_path_and_name"
+      },
+      {
+        "changeId": "chg_0nfkrqy",
+        "repository": "vercel/next.js",
+        "pullRequestNumber": 95065,
+        "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "committedAt": "2026-06-22T18:51:12Z",
+        "parentCommitSha": null,
+        "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "functionId": "fn_0l7r6io",
+        "beforeVersionId": "fv_1m0nfwu",
+        "afterVersionId": "fv_1ka180p",
+        "functionName": "item_code_and_ids",
+        "qualifiedName": "item_code_and_ids",
+        "signature": "pub async fn item_code_and_ids(",
+        "functionKind": "function",
+        "identity": {
+          "functionId": "fn_0l7r6io",
+          "repository": "vercel/next.js",
+          "functionName": "item_code_and_ids",
+          "qualifiedName": "item_code_and_ids",
+          "currentFilePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "functionKind": "function"
+        },
+        "beforeVersion": {
+          "versionId": "fv_1m0nfwu",
+          "functionId": "fn_0l7r6io",
+          "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+          "side": "before",
+          "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "signature": "pub async fn item_code_and_ids(",
+          "startLine": 63,
+          "endLine": 66,
+          "rangeSource": "hunk_estimate",
+          "snippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                ))\n            })\n            .try_join()",
+          "detectionMethod": "unified_diff_header"
+        },
+        "afterVersion": {
+          "versionId": "fv_1ka180p",
+          "functionId": "fn_0l7r6io",
+          "commitSha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+          "side": "after",
+          "filePath": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "signature": "pub async fn item_code_and_ids(",
+          "startLine": 63,
+          "endLine": 69,
+          "rangeSource": "hunk_estimate",
+          "snippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                    item.chunk_item.asset_ident().to_string().owned().await?,\n                ))\n            })\n            .try_join()",
+          "detectionMethod": "unified_diff_header"
+        },
+        "mappingStatus": "mapped",
+        "confidence": "high",
+        "detectionMethod": "unified_diff_header",
+        "startLine": 63,
+        "endLine": 69,
+        "rangeSource": "hunk_estimate",
+        "affectedHunks": [
+          {
+            "hunkIndex": 3,
+            "header": "@@ -61,6 +63,7 @@ pub async fn item_code_and_ids(",
+            "beforeStart": 61,
+            "beforeEnd": 66,
+            "afterStart": 63,
+            "afterEnd": 69,
+            "addedLines": 1,
+            "deletedLines": 0,
+            "evidenceRef": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:3"
+          }
+        ],
+        "beforeSnippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                ))\n            })\n            .try_join()",
+        "afterSnippet": "item.chunk_item\n                        .code(item.async_info.map(|info| *info))\n                        .await?,\n                    item.chunk_item.asset_ident().to_string().owned().await?,\n                ))\n            })\n            .try_join()",
+        "evidenceRefs": [
+          "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs:hunk:3"
+        ],
+        "evidenceScope": "diff_hunk",
+        "lineageStatus": "supported_same_path_and_name"
+      }
+    ]
+  }
+}

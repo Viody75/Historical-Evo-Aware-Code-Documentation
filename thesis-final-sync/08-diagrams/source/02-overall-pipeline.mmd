@@ -1,0 +1,8 @@
+flowchart LR
+  A[(Stored GitHub data)] --> B[Normalize and clean]
+  B --> C[Deterministic analysis]
+  C --> D[Function mapping and seeds]
+  D --> E[(PostgreSQL FTS)]
+  E --> F[LLM structured generation]
+  F --> G[Evidence validation]
+  G --> H[(Processed history)]

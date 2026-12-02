@@ -1,0 +1,6 @@
+flowchart LR
+  D[Issue/discussion/commit/patch docs] --> C[4000-char chunks / 400 overlap]
+  C --> P[(rag_documents + GIN tsvector)]
+  Q[18-term OR query + filenames] --> P
+  P --> R[ts_rank_cd + filename boost]
+  R --> T[Temporal selection: past/future/unknown]

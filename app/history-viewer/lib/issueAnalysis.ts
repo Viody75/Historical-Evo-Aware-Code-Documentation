@@ -5,7 +5,8 @@ import type {
   SummaryChangeKind,
   SummaryChangeSize,
 } from "@/app/history-viewer/types";
-import { getChangeSignificanceRule } from "@/app/history-viewer/lib/changeSignificanceRules";
+import { getChangeSignificanceRule } from "./changeSignificanceRules.ts";
+import { identifyFunctionChanges } from "./functionGranularity.ts";
 
 export interface IssueMetrics {
   discussionCount: number;
@@ -57,6 +58,7 @@ type PatchChangeLine = {
   raw: string;
   filename: string;
   sha: string;
+  hunkIndex: number;
 };
 
 function isPatchAddition(line: string) {
@@ -174,6 +176,7 @@ function collectChangedPatchLines(issue: HistoricalIssueEntry) {
   for (const commit of issue.commits) {
     for (const change of commit.codeChanges) {
       let currentGroup: PatchChangeLine[] = [];
+      let hunkIndex = -1;
 
       for (const line of (change.patch || "").split("\n")) {
         if (line.startsWith("@@")) {
@@ -181,6 +184,7 @@ function collectChangedPatchLines(issue: HistoricalIssueEntry) {
             groups.push(currentGroup);
           }
           currentGroup = [];
+          hunkIndex += 1;
           continue;
         }
 
@@ -194,6 +198,7 @@ function collectChangedPatchLines(issue: HistoricalIssueEntry) {
           raw: line,
           filename: change.filename,
           sha: commit.sha,
+          hunkIndex,
         });
       }
 
@@ -297,35 +302,56 @@ export function classifyChangeSize(metrics: IssueMetrics): SummaryChangeSize {
 
 export function inferChangeContrastSeeds(
   issue: HistoricalIssueEntry,
+  repository = "unknown-repository",
 ): SummaryChangeContrastSeed[] {
   const patchGroups = collectChangedPatchLines(issue);
-  const hints = new Map<SummaryChangeKind, SummaryChangeContrastSeed>();
+  const functionChanges = identifyFunctionChanges(issue, repository);
+  const functionChangeByHunk = new Map(
+    functionChanges.map((change) => [
+      `${change.commitSha}:${change.filePath}:${change.affectedHunks[0]?.hunkIndex ?? -1}`,
+      change,
+    ]),
+  );
+  const hints = new Map<string, SummaryChangeContrastSeed>();
 
   const register = (
     changeKind: SummaryChangeKind,
-    sha: string,
-    filename: string,
+    entry: PatchChangeLine,
   ) => {
     const rule = getChangeSignificanceRule(changeKind);
-    const existing = hints.get(changeKind);
-    if (existing) {
-      if (!existing.relatedCommitIds.includes(sha)) {
-        existing.relatedCommitIds.push(sha);
-      }
-      const patchRef = `patch:${sha}:${filename}`;
-      if (!existing.evidenceRefs.includes(patchRef)) {
-        existing.evidenceRefs.push(patchRef);
-      }
+    const scopeKey = `${entry.sha}:${entry.filename}:${entry.hunkIndex}`;
+    const instance = functionChangeByHunk.get(scopeKey);
+    const seedKey = `${scopeKey}:${changeKind}`;
+    if (hints.has(seedKey)) {
       return;
     }
 
-    hints.set(changeKind, {
+    const patchRef = `patch:${entry.sha}:${entry.filename}`;
+    hints.set(seedKey, {
+      changeId: instance
+        ? `${instance.changeId}:${changeKind.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
+        : `${scopeKey}:${changeKind}`,
+      functionId: instance?.functionId ?? null,
+      beforeVersionId: instance?.beforeVersionId ?? null,
+      afterVersionId: instance?.afterVersionId ?? null,
+      functionName: instance?.functionName ?? null,
+      functionSignature: instance?.signature ?? null,
+      functionKind: instance?.functionKind ?? null,
+      mappingStatus: instance?.mappingStatus ?? "unresolved",
+      confidence: instance?.confidence ?? "unresolved",
+      detectionMethod:
+        instance?.detectionMethod || "no_matching_function_change_instance",
+      affectedFile: entry.filename,
+      affectedHunks: instance?.affectedHunks || [],
+      evidenceScope: instance?.evidenceScope || "diff_hunk",
+      beforeSnippet: instance?.beforeSnippet || "",
+      afterSnippet: instance?.afterSnippet || "",
       change: changeKind,
       significance: rule.significance,
       group: rule.group,
       reason: rule.reason,
-      relatedCommitIds: [sha],
-      evidenceRefs: [`patch:${sha}:${filename}`],
+      relatedCommitIds: [entry.sha],
+      evidenceRefs: [patchRef],
       evidenceSource: "patch_excerpt",
     });
   };
@@ -354,16 +380,14 @@ export function inferChangeContrastSeeds(
         hasAddedComment && hasDeletedComment
           ? "Comment update"
           : "Comment insert/delete",
-        commentLines[0].sha,
-        commentLines[0].filename,
+        commentLines[0],
       );
     }
 
     if (codeLines.length > 0) {
       register(
         hasAdded && hasDeleted ? "Statement update" : "Statement insert/delete",
-        codeLines[0].sha,
-        codeLines[0].filename,
+        codeLines[0],
       );
     }
 
@@ -390,8 +414,7 @@ export function inferChangeContrastSeeds(
           movedAcrossScope
             ? "Statement parent change"
             : "Statement ordering change",
-          addedLine.sha,
-          addedLine.filename,
+          addedLine,
         );
       }
     }
@@ -400,18 +423,17 @@ export function inferChangeContrastSeeds(
       const declarationInfo = getDeclarationInfo(entry.content);
 
       if (isLoopConditionLine(entry.content)) {
-        register("Loop condition", entry.sha, entry.filename);
+        register("Loop condition", entry);
       }
 
       if (isControlConditionLine(entry.content)) {
-        register("Control structure condition", entry.sha, entry.filename);
+        register("Control structure condition", entry);
       }
 
       if (isElsePartLine(entry.content)) {
         register(
           entry.kind === "add" ? "Else-part insert" : "Else-part delete",
-          entry.sha,
-          entry.filename,
+          entry,
         );
       }
 
@@ -434,8 +456,7 @@ export function inferChangeContrastSeeds(
             : hasMatchingOppositeDeclaration
               ? "Interface update"
               : "Interface insert/delete",
-          entry.sha,
-          entry.filename,
+          entry,
         );
       }
     }
@@ -452,14 +473,14 @@ export function inferChangeContrastSeeds(
         const afterNames = afterParams.map((param) => param.name);
 
         if (beforeParams.length !== afterParams.length) {
-          register("Parameter insert/delete", after.sha, after.filename);
+          register("Parameter insert/delete", after);
         } else if (
           hasSameStringSet(beforeNames, afterNames) &&
           beforeNames.join(",") !== afterNames.join(",")
         ) {
-          register("Parameter ordering change", after.sha, after.filename);
+          register("Parameter ordering change", after);
         } else if (beforeNames.join(",") !== afterNames.join(",")) {
-          register("Parameter renaming", after.sha, after.filename);
+          register("Parameter renaming", after);
         }
 
         const afterParamsByName = new Map(
@@ -478,7 +499,7 @@ export function inferChangeContrastSeeds(
         });
 
         if (hasTypeChange) {
-          register("Parameter type change", after.sha, after.filename);
+          register("Parameter type change", after);
         }
       }
 
@@ -492,13 +513,13 @@ export function inferChangeContrastSeeds(
         ((beforeReturnType && !afterReturnType) ||
           (!beforeReturnType && afterReturnType))
       ) {
-        register("Return type insert/delete", after.sha, after.filename);
+        register("Return type insert/delete", after);
       } else if (
         beforeReturnType &&
         afterReturnType &&
         beforeReturnType !== afterReturnType
       ) {
-        register("Return type update", after.sha, after.filename);
+        register("Return type update", after);
       }
     }
   }

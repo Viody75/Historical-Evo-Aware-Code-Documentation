@@ -7,6 +7,7 @@ import {
   EvidenceReferenceLink,
   EvidenceReferenceLinks,
 } from "@/app/history-viewer/components/EvidenceReferenceLinks";
+import { FunctionEvolutionExplorer } from "@/app/history-viewer/components/FunctionEvolutionExplorer";
 import { HistorySnapshotWorkspace } from "@/app/history-viewer/components/HistorySnapshotWorkspace";
 import { LazyDetails } from "@/app/history-viewer/components/LazyDetails";
 import { MarkdownBody } from "@/app/history-viewer/components/MarkdownBody";
@@ -19,6 +20,7 @@ import {
 } from "@/app/history-viewer/lib/issueAnalysis";
 import type {
   HistoricalExportPayload,
+  SnapshotNavigationTarget,
   SnapshotRecord,
   SnapshotSummaryArtifacts,
   SummaryChangeSize,
@@ -59,6 +61,10 @@ export function HistorySnapshotViewer({
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [summaryError, setSummaryError] = useState("");
   const [summaryStatus, setSummaryStatus] = useState("");
+  const [timelineNavigationRequest, setTimelineNavigationRequest] = useState<{
+    target: SnapshotNavigationTarget;
+    requestId: number;
+  } | null>(null);
   const datasetMetrics = calculateDatasetMetrics(payload);
   const generatedIssueCount = summaryArtifacts.index?.issues.length || 0;
   const latestAst = summaryArtifacts.ast;
@@ -79,6 +85,7 @@ export function HistorySnapshotViewer({
         snapshotId: snapshot.id,
         apiKey: openAiApiKey || undefined,
         model: summaryModel,
+        forceRegenerate: hasSavedSummaries,
       });
 
       setSummaryArtifacts({
@@ -456,9 +463,22 @@ export function HistorySnapshotViewer({
         </div>
       </section>
 
+      <FunctionEvolutionExplorer
+        payload={payload}
+        summaryIndex={summaryArtifacts.index}
+        onNavigateTimeline={(target) =>
+          setTimelineNavigationRequest((current) => ({
+            target: { ...target },
+            requestId: (current?.requestId || 0) + 1,
+          }))
+        }
+      />
+
       <HistorySnapshotWorkspace
         payload={payload}
         summaryArtifacts={summaryArtifacts}
+        navigationTarget={timelineNavigationRequest?.target || null}
+        navigationRequestId={timelineNavigationRequest?.requestId || 0}
       />
 
       <QuantitativeTestingPanel snapshotId={snapshot.id} />

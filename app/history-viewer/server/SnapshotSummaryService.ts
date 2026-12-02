@@ -6,11 +6,24 @@ import {
   classifyChangeSize,
   inferChangeContrastSeeds,
 } from "@/app/history-viewer/lib/issueAnalysis";
+import {
+  buildFunctionLineages,
+  identifyFunctionChanges,
+} from "@/app/history-viewer/lib/functionGranularity";
+import {
+  buildAllowedOriginalEvidenceRefs,
+  findCandidateDiscussionEvidence,
+  sanitizeOriginalRationaleEvidence,
+} from "@/app/history-viewer/lib/evidenceValidation";
 import { createHistoryTree } from "@/app/history-viewer/lib/historyTree";
 import {
   renderIssueSummaryMarkdown,
   resolveCommitIdsForIssue,
 } from "@/app/history-viewer/lib/historySummary";
+import {
+  CHANGE_CONTRAST_SYSTEM_INSTRUCTIONS,
+  SUMMARY_SYSTEM_INSTRUCTIONS,
+} from "@/app/history-viewer/lib/summaryPrompt";
 import { PostgresHistoryStore } from "@/app/history-viewer/server/PostgresHistoryStore";
 import type {
   GeneratedIssueSummary,
@@ -35,6 +48,7 @@ const TEMPORAL_CONTEXT_DOCUMENT_LIMIT = 8;
 const TEMPORAL_CONTEXT_DIRECTION_LIMIT = 4;
 const TEMPORAL_CONTEXT_DOCUMENT_LENGTH = 2_500;
 const TOTAL_TEMPORAL_CONTEXT_BUDGET = 18_000;
+const CHANGE_CONTRAST_BATCH_SIZE = 8;
 const TEMPLATE_PATH = path.join(
   process.cwd(),
   "docs",
@@ -42,10 +56,19 @@ const TEMPLATE_PATH = path.join(
   "template.txt",
 );
 
-type GeneratedChangeContrastNarrative = Pick<
-  SummaryChangeContrastEntry,
-  "before" | "after" | "rationale"
->;
+type GeneratedChangeContrastNarrative = {
+  changeId: string;
+  before: string;
+  after: string;
+  rationale: string;
+  rationaleEvidenceRefs: string[];
+  rationaleEvidenceSource: NonNullable<
+    SummaryChangeContrastEntry["rationaleEvidenceSource"]
+  >;
+  rationaleEvidenceScope: NonNullable<
+    SummaryChangeContrastEntry["rationaleEvidenceScope"]
+  >;
+};
 
 type GeneratedSummaryShape = {
   relatedIssue: string | null;
@@ -137,6 +160,14 @@ function summarizeDiscussion(issue: HistoricalIssueEntry) {
       discussionType: entry.type,
       author: entry.author,
       createdAt: entry.createdAt,
+      path: entry.path,
+      commitSha: entry.commitSha,
+      originalCommitSha: entry.originalCommitSha,
+      diffHunk: entry.diffHunk
+        ? truncateText(entry.diffHunk, 1_000)
+        : undefined,
+      line: entry.line,
+      originalLine: entry.originalLine,
       body: truncateDiscussion(stripMarkdown(entry.body)),
     }));
 }
@@ -312,12 +343,49 @@ function buildTemporalPromptDocuments(documents: TemporalContextDocument[]) {
   });
 }
 
+function serializeChangeContrastSeed(
+  issue: HistoricalIssueEntry,
+  seed: SummaryChangeContrastSeed,
+  index: number,
+) {
+  return {
+    index,
+    changeId: seed.changeId,
+    functionId: seed.functionId,
+    beforeVersionId: seed.beforeVersionId,
+    afterVersionId: seed.afterVersionId,
+    functionName: seed.functionName,
+    functionSignature: seed.functionSignature,
+    functionKind: seed.functionKind,
+    mappingStatus: seed.mappingStatus,
+    confidence: seed.confidence,
+    detectionMethod: seed.detectionMethod,
+    affectedFile: seed.affectedFile,
+    affectedHunks: seed.affectedHunks,
+    evidenceScope: seed.evidenceScope,
+    beforeSnippet: seed.beforeSnippet,
+    afterSnippet: seed.afterSnippet,
+    candidateDiscussionEvidence: findCandidateDiscussionEvidence(issue, seed),
+    change: seed.change,
+    significance: seed.significance,
+    group: seed.group,
+    reason: seed.reason,
+    relatedCommitIds: seed.relatedCommitIds,
+    implementationEvidenceRefs: seed.evidenceRefs,
+    implementationEvidenceSource: seed.evidenceSource,
+  };
+}
+
 function buildPromptInput(
   issue: HistoricalIssueEntry,
   temporalContext: TemporalContextPack,
+  repository: string,
+  providedChangeContrastSeeds?: SummaryChangeContrastSeed[],
 ) {
   const metrics = calculateIssueMetrics(issue);
-  const changeContrastSeeds = inferChangeContrastSeeds(issue);
+  const changeContrastSeeds =
+    providedChangeContrastSeeds ?? inferChangeContrastSeeds(issue, repository);
+  const functionChangeInstances = identifyFunctionChanges(issue, repository);
 
   return {
     issueNumber: issue.issueNumber,
@@ -327,16 +395,10 @@ function buildPromptInput(
     temporalAnchorAt: temporalContext.targetAt,
     summary: truncateText(stripMarkdown(issue.summary || ""), 2000),
     metrics,
-    changeContrastSeeds: changeContrastSeeds.map((seed, index) => ({
-      index,
-      change: seed.change,
-      significance: seed.significance,
-      group: seed.group,
-      reason: seed.reason,
-      relatedCommitIds: seed.relatedCommitIds,
-      evidenceRefs: seed.evidenceRefs,
-      evidenceSource: seed.evidenceSource,
-    })),
+    functionChangeInstances,
+    changeContrastSeeds: changeContrastSeeds.map((seed, index) =>
+      serializeChangeContrastSeed(issue, seed, index),
+    ),
     discussion: summarizeDiscussion(issue),
     commits: summarizeCommits(issue, changeContrastSeeds),
     retrievedEvolutionContext: {
@@ -352,7 +414,7 @@ function createIssueSourceFingerprint(
   temporalContext: TemporalContextPack,
 ) {
   return JSON.stringify({
-    summarySchemaVersion: 2,
+    summarySchemaVersion: 7,
     issueNumber: issue.issueNumber,
     title: issue.title,
     summary: issue.summary || "",
@@ -557,63 +619,48 @@ function sanitizeRetrospectiveOutcomes(
   });
 }
 
-function sanitizeOriginalRationaleEvidence(
-  rows: GeneratedIssueSummary["whatChanged"],
-  issue: HistoricalIssueEntry,
-  temporalContext: TemporalContextPack,
-) {
-  const allowedRefs = new Set<string>([`issue:${issue.issueNumber}`]);
-  for (const discussion of issue.discussion) {
-    allowedRefs.add(`${discussion.type}:${discussion.id}`);
-  }
-  for (const commit of issue.commits) {
-    allowedRefs.add(`commit:${commit.sha}`);
-    for (const change of commit.codeChanges) {
-      allowedRefs.add(`patch:${commit.sha}:${change.filename}`);
-    }
-  }
-  for (const document of temporalContext.documents) {
-    if (document.temporalDirection !== "future") {
-      document.evidenceRefs.forEach((evidenceRef) =>
-        allowedRefs.add(evidenceRef),
-      );
-    }
-  }
-
-  return rows.map((row) => {
-    const evidenceRefs = row.evidenceRefs.filter((evidenceRef) =>
-      allowedRefs.has(evidenceRef),
-    );
-    if (evidenceRefs.length > 0) {
-      return { ...row, evidenceRefs };
-    }
-
-    const relatedCommitRefs = row.relatedCommitIds.flatMap((commitId) => {
-      const commit = issue.commits.find((entry) =>
-        entry.sha.startsWith(commitId),
-      );
-      return commit ? [`commit:${commit.sha}`] : [];
-    });
-
-    return {
-      ...row,
-      evidenceRefs:
-        relatedCommitRefs.length > 0
-          ? relatedCommitRefs
-          : [`issue:${issue.issueNumber}`],
-      evidenceSource: "inferred" as const,
-    };
-  });
-}
-
 function mergeChangeContrastEntries(input: {
   seeds: SummaryChangeContrastSeed[];
   narratives: GeneratedChangeContrastNarrative[] | undefined;
+  issue: HistoricalIssueEntry;
+  temporalDocuments: TemporalContextDocument[];
 }) {
-  return input.seeds.map((seed, index) => {
-    const narrative = input.narratives?.[index];
+  const allowedRefs = buildAllowedOriginalEvidenceRefs(
+    input.issue,
+    input.temporalDocuments,
+  );
+  const narrativesByChangeId = new Map(
+    (input.narratives || []).map((narrative) => [
+      narrative.changeId,
+      narrative,
+    ]),
+  );
+
+  return input.seeds.map((seed) => {
+    const narrative = seed.changeId
+      ? narrativesByChangeId.get(seed.changeId)
+      : undefined;
+    const rationaleEvidenceRefs = (
+      narrative?.rationaleEvidenceRefs || []
+    ).filter((evidenceRef) => allowedRefs.has(evidenceRef));
+    const hasValidatedRationaleEvidence = rationaleEvidenceRefs.length > 0;
 
     return {
+      changeId: seed.changeId,
+      functionId: seed.functionId,
+      beforeVersionId: seed.beforeVersionId,
+      afterVersionId: seed.afterVersionId,
+      functionName: seed.functionName,
+      functionSignature: seed.functionSignature,
+      functionKind: seed.functionKind,
+      mappingStatus: seed.mappingStatus,
+      confidence: seed.confidence,
+      detectionMethod: seed.detectionMethod,
+      affectedFile: seed.affectedFile,
+      affectedHunks: seed.affectedHunks,
+      evidenceScope: seed.evidenceScope,
+      beforeSnippet: seed.beforeSnippet,
+      afterSnippet: seed.afterSnippet,
       change: seed.change,
       significance: seed.significance,
       group: seed.group,
@@ -623,6 +670,17 @@ function mergeChangeContrastEntries(input: {
       relatedCommitIds: seed.relatedCommitIds,
       evidenceRefs: seed.evidenceRefs,
       evidenceSource: seed.evidenceSource,
+      rationaleEvidenceRefs: hasValidatedRationaleEvidence
+        ? rationaleEvidenceRefs
+        : seed.evidenceRefs,
+      rationaleEvidenceSource: hasValidatedRationaleEvidence
+        ? narrative?.rationaleEvidenceSource || "inferred"
+        : seed.evidenceSource,
+      rationaleEvidenceScope:
+        narrative?.rationaleEvidenceScope ||
+        (seed.mappingStatus === "unresolved"
+          ? "unresolved"
+          : seed.evidenceScope || "diff_hunk"),
     } satisfies SummaryChangeContrastEntry;
   });
 }
@@ -717,14 +775,43 @@ function createResponseSchema() {
             type: "object",
             additionalProperties: false,
             required: [
+              "changeId",
               "before",
               "after",
               "rationale",
+              "rationaleEvidenceRefs",
+              "rationaleEvidenceSource",
+              "rationaleEvidenceScope",
             ],
             properties: {
+              changeId: { type: "string" },
               before: { type: "string" },
               after: { type: "string" },
               rationale: { type: "string" },
+              rationaleEvidenceRefs: {
+                type: "array",
+                items: { type: "string" },
+              },
+              rationaleEvidenceSource: {
+                type: "string",
+                enum: [
+                  "discussion",
+                  "commit_message",
+                  "patch_excerpt",
+                  "inferred",
+                ],
+              },
+              rationaleEvidenceScope: {
+                type: "string",
+                enum: [
+                  "pull_request",
+                  "commit",
+                  "file",
+                  "function",
+                  "diff_hunk",
+                  "unresolved",
+                ],
+              },
             },
           },
         },
@@ -774,8 +861,235 @@ function extractOutputText(payload: ResponsesApiPayload) {
     .join("");
 }
 
+function createChangeContrastBatchSchema(changeIds: string[]) {
+  return {
+    type: "json_schema" as const,
+    name: "change_contrast_batch",
+    strict: true,
+    schema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["changeContrast"],
+      properties: {
+        changeContrast: {
+          type: "array",
+          minItems: changeIds.length,
+          maxItems: changeIds.length,
+          items: {
+            type: "object",
+            additionalProperties: false,
+            required: [
+              "changeId",
+              "before",
+              "after",
+              "rationale",
+              "rationaleEvidenceRefs",
+              "rationaleEvidenceSource",
+              "rationaleEvidenceScope",
+            ],
+            properties: {
+              changeId: { type: "string", enum: changeIds },
+              before: { type: "string" },
+              after: { type: "string" },
+              rationale: { type: "string" },
+              rationaleEvidenceRefs: {
+                type: "array",
+                items: { type: "string" },
+              },
+              rationaleEvidenceSource: {
+                type: "string",
+                enum: [
+                  "discussion",
+                  "commit_message",
+                  "patch_excerpt",
+                  "inferred",
+                ],
+              },
+              rationaleEvidenceScope: {
+                type: "string",
+                enum: [
+                  "pull_request",
+                  "commit",
+                  "file",
+                  "function",
+                  "diff_hunk",
+                  "unresolved",
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+}
+
+function buildChangeContrastBatchInput(
+  issue: HistoricalIssueEntry,
+  seeds: SummaryChangeContrastSeed[],
+) {
+  const relevantPatchRefs = new Set(
+    seeds.flatMap((seed) =>
+      seed.evidenceRefs.filter((evidenceRef) =>
+        evidenceRef.startsWith("patch:"),
+      ),
+    ),
+  );
+  const commits = summarizeCommits(issue, seeds).flatMap((commit) => {
+    const files = commit.files.filter((file) =>
+      relevantPatchRefs.has(file.patchRef),
+    );
+    return files.length > 0 ? [{ ...commit, files }] : [];
+  });
+
+  return {
+    issueNumber: issue.issueNumber,
+    title: issue.title,
+    issueUrl: issue.url,
+    summary: truncateText(stripMarkdown(issue.summary || ""), 2_000),
+    discussion: summarizeDiscussion(issue),
+    commits,
+    changeContrastSeeds: seeds.map((seed, index) =>
+      serializeChangeContrastSeed(issue, seed, index),
+    ),
+  };
+}
+
+async function callOpenAiChangeContrastBatch(input: {
+  apiKey: string;
+  issue: HistoricalIssueEntry;
+  model: string;
+  seeds: SummaryChangeContrastSeed[];
+}) {
+  const response = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${input.apiKey}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      model: input.model,
+      reasoning: { effort: "low" },
+      max_output_tokens: 8_000,
+      text: {
+        verbosity: "low",
+        format: createChangeContrastBatchSchema(
+          input.seeds.map((seed) => seed.changeId || ""),
+        ),
+      },
+      input: [
+        {
+          role: "system",
+          content: [
+            {
+              type: "input_text",
+              text: CHANGE_CONTRAST_SYSTEM_INSTRUCTIONS.join(" "),
+            },
+          ],
+        },
+        {
+          role: "user",
+          content: [
+            {
+              type: "input_text",
+              text: JSON.stringify(
+                buildChangeContrastBatchInput(input.issue, input.seeds),
+              ),
+            },
+          ],
+        },
+      ],
+    }),
+  });
+  const raw = (await response
+    .json()
+    .catch(() => null)) as ResponsesApiPayload | null;
+  if (!response.ok) {
+    throw new Error(
+      raw?.error?.message || "OpenAI change contrast generation failed",
+    );
+  }
+  const outputText = raw ? extractOutputText(raw) : "";
+  if (!outputText) {
+    throw new Error("OpenAI did not return a change contrast batch");
+  }
+  let result: { changeContrast: GeneratedChangeContrastNarrative[] };
+  try {
+    result = JSON.parse(outputText) as {
+      changeContrast: GeneratedChangeContrastNarrative[];
+    };
+  } catch (error) {
+    throw new Error(
+      `OpenAI returned invalid change contrast JSON: ${
+        error instanceof Error ? error.message : "parse failed"
+      }`,
+    );
+  }
+  const expectedIds = input.seeds.map((seed) => seed.changeId);
+  const actualIds = result.changeContrast.map((entry) => entry.changeId);
+  if (
+    actualIds.length !== expectedIds.length ||
+    actualIds.some((changeId, index) => changeId !== expectedIds[index])
+  ) {
+    throw new Error(
+      `OpenAI returned an incomplete or reordered change contrast batch (${actualIds.length}/${expectedIds.length})`,
+    );
+  }
+  return result.changeContrast;
+}
+
+async function callOpenAiChangeContrastApi(input: {
+  apiKey: string;
+  issue: HistoricalIssueEntry;
+  model: string;
+  seeds: SummaryChangeContrastSeed[];
+}) {
+  const narratives: GeneratedChangeContrastNarrative[] = [];
+  const generateAdaptiveBatch = async (
+    seeds: SummaryChangeContrastSeed[],
+  ): Promise<GeneratedChangeContrastNarrative[]> => {
+    try {
+      return await callOpenAiChangeContrastBatch({
+        apiKey: input.apiKey,
+        issue: input.issue,
+        model: input.model,
+        seeds,
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      const canSplit =
+        seeds.length > 1 &&
+        (message.includes("invalid change contrast JSON") ||
+          message.includes("incomplete or reordered change contrast batch") ||
+          message.includes("did not return a change contrast batch"));
+      if (!canSplit) {
+        throw error;
+      }
+
+      const middle = Math.ceil(seeds.length / 2);
+      const left = await generateAdaptiveBatch(seeds.slice(0, middle));
+      const right = await generateAdaptiveBatch(seeds.slice(middle));
+      return [...left, ...right];
+    }
+  };
+
+  for (
+    let offset = 0;
+    offset < input.seeds.length;
+    offset += CHANGE_CONTRAST_BATCH_SIZE
+  ) {
+    const seeds = input.seeds.slice(
+      offset,
+      offset + CHANGE_CONTRAST_BATCH_SIZE,
+    );
+    narratives.push(...(await generateAdaptiveBatch(seeds)));
+  }
+  return narratives;
+}
+
 async function callOpenAiSummaryApi(input: {
   apiKey: string;
+  repository: string;
   issue: HistoricalIssueEntry;
   model: string;
   temporalContext: TemporalContextPack;
@@ -801,44 +1115,7 @@ async function callOpenAiSummaryApi(input: {
           content: [
             {
               type: "input_text",
-              text: [
-                "You generate standardized pull request summaries.",
-                "Return compact JSON only.",
-                "Write every generated narrative field in English, even when the source discussion uses another language.",
-                "Use only commit IDs provided in the issue context.",
-                "Use only evidence reference IDs provided in the issue context.",
-                "Treat the human-written PR summary/body and human discussion as the primary evidence for intent, motivation, and the final conclusion.",
-                "Create discussionNarratives as a chronological list of substantive human conversation threads, including proposals, concerns, alternatives, decisions, and resolutions when present.",
-                "Each discussionNarratives item must cite one or more discussion refs from the current PR, never patch or commit refs. Return an empty array only when no substantive non-bot discussion exists.",
-                "Synthesize related comments into a concise narrative rather than restating every comment. State when a thread has no explicit resolution.",
-                "Use retrievedEvolutionContext as supplementary historical evidence about the code evolution surrounding the current PR.",
-                "A document marked past may explain an earlier constraint, decision, or alternative that influenced the current change.",
-                "A document marked future must never be presented as the original motivation for the current change.",
-                "Use future documents only in retrospectiveOutcomes to describe later impact, correction, replacement, or validation.",
-                "Every retrospectiveOutcomes item must cite one or more evidenceRefs from a future document. Return an empty array when no supported future outcome exists.",
-                "Use commit messages and patch excerpts to verify what implementation changed and whether it supports that discussion-derived conclusion.",
-                "Patch classifications are navigation pointers to relevant code, not independent proof of author intent.",
-                "When discussion states the cause, alternative, or decision behind a change, use evidenceSource discussion and cite those discussion refs; patch refs may additionally verify the implemented solution.",
-                "Do not choose patch_excerpt as evidenceSource merely because a patch verifies an intent that is explicitly stated in discussion.",
-                "When discussion and code appear inconsistent, report the discrepancy cautiously instead of replacing the discussion with a code-only assumption.",
-                "Do not invent rationale. If the reason is only inferred from the code changes, keep it cautious and mark evidenceSource as inferred.",
-                "Each whatChanged item must include evidenceSource with one of: discussion, commit_message, patch_excerpt, inferred.",
-                "Each whatChanged item must include evidenceRefs that point to concrete evidence IDs from the provided context.",
-                "Every rationale must explain three parts clearly: cause, effect, and solution.",
-                "Use this exact English structure for every rationale: 'Because [cause]. Therefore, [effect]. Solution: [implemented solution].'",
-                "Also produce changeContrast entries to capture before-vs-after contrast for the provided local significance seeds.",
-                "Do not invent or rename change labels or significance levels. The local system has already fixed the change label, significance, evidence refs, commit ids, and evidence source for each changeContrast seed.",
-                "Return one changeContrast item for each provided seed and preserve the same order.",
-                "Each changeContrast entry must explain the reason for the change in the rationale field using the same cause-effect-solution pattern.",
-                "The before and after fields should summarize the contrast, not quote large code snippets.",
-                "Use the provided computed metrics and local changeContrast seeds as deterministic support, but do not repeat them mechanically.",
-                "If evidenceSource is discussion, evidenceRefs should include discussion refs such as issue_comment:123 or review_comment:456.",
-                "If evidenceSource is commit_message, evidenceRefs should include commit refs such as commit:<sha>.",
-                "If evidenceSource is patch_excerpt, evidenceRefs should include patch refs such as patch:<sha>:<filename>.",
-                "If evidenceSource is inferred, still include the closest supporting commit or patch reference when available.",
-                "Prefer short, concrete rationale statements tied to real commits.",
-                "Ignore bot-only noise and deployment chatter.",
-              ].join(" "),
+              text: SUMMARY_SYSTEM_INSTRUCTIONS.join(" "),
             },
           ],
         },
@@ -848,7 +1125,12 @@ async function callOpenAiSummaryApi(input: {
             {
               type: "input_text",
               text: JSON.stringify(
-                buildPromptInput(input.issue, input.temporalContext),
+                buildPromptInput(
+                  input.issue,
+                  input.temporalContext,
+                  input.repository,
+                  [],
+                ),
               ),
             },
           ],
@@ -977,7 +1259,14 @@ export class SnapshotSummaryService {
     for (const issue of chronologicalIssues) {
       const metrics = calculateIssueMetrics(issue);
       const changeSize = classifyChangeSize(metrics);
-      const changeContrastSeeds = inferChangeContrastSeeds(issue);
+      const changeContrastSeeds = inferChangeContrastSeeds(
+        issue,
+        input.payload.repo,
+      );
+      const functionChangeInstances = identifyFunctionChanges(
+        issue,
+        input.payload.repo,
+      );
       const temporalContext = await this.retrieveTemporalContext({
         repo: input.payload.repo,
         snapshotId: input.snapshotId,
@@ -1000,6 +1289,7 @@ export class SnapshotSummaryService {
           ...previousIssueSummary,
           title: issue.title,
           pullRequest: `PR #${issue.issueNumber}`,
+          functionChangeInstances,
           significanceFlags: changeContrastSeeds,
           changeSize,
           metrics,
@@ -1021,13 +1311,22 @@ export class SnapshotSummaryService {
 
       const summary = await callOpenAiSummaryApi({
         apiKey: input.apiKey,
+        repository: input.payload.repo,
         issue,
         model,
         temporalContext,
       });
+      const changeContrastNarratives = await callOpenAiChangeContrastApi({
+        apiKey: input.apiKey,
+        issue,
+        model,
+        seeds: changeContrastSeeds,
+      });
       const changeContrast = mergeChangeContrastEntries({
         seeds: changeContrastSeeds,
-        narratives: summary.changeContrast,
+        narratives: changeContrastNarratives,
+        issue,
+        temporalDocuments: temporalContext.documents,
       });
 
       const retrospectiveOutcomes = sanitizeRetrospectiveOutcomes(
@@ -1037,7 +1336,7 @@ export class SnapshotSummaryService {
       const whatChanged = sanitizeOriginalRationaleEvidence(
         summary.whatChanged,
         issue,
-        temporalContext,
+        temporalContext.documents,
       );
       const discussionNarratives = sanitizeDiscussionNarratives(
         summary.discussionNarratives,
@@ -1052,6 +1351,7 @@ export class SnapshotSummaryService {
         background: summary.background,
         discussionNarratives,
         whatChanged,
+        functionChangeInstances,
         significanceFlags: changeContrastSeeds,
         changeContrast,
         changeSize,
@@ -1091,6 +1391,10 @@ export class SnapshotSummaryService {
       generatedAt,
       model,
       templatePath: "docs/pr-sum-standard/template.txt",
+      functionLineages: buildFunctionLineages(
+        input.payload.issues,
+        input.payload.repo,
+      ),
       issues,
     };
 

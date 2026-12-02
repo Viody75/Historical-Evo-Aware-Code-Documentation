@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DiscussionNarrativeCards } from "@/app/history-viewer/components/DiscussionNarrativeCards";
 import { EvidenceReferenceLinks } from "@/app/history-viewer/components/EvidenceReferenceLinks";
@@ -17,6 +17,7 @@ import type {
   HistoricalCommitEntry,
   HistoricalExportPayload,
   HistoricalIssueEntry,
+  SnapshotNavigationTarget,
   SnapshotSummaryIndex,
   SummaryChangeContrastEntry,
   SummarySignificanceFlag,
@@ -173,9 +174,11 @@ function getSignificanceTone(significance: string) {
 export function EvolutionTimelineViewer({
   payload,
   summaryIndex,
+  navigationTarget,
 }: {
   payload: HistoricalExportPayload;
   summaryIndex: SnapshotSummaryIndex | null;
+  navigationTarget: SnapshotNavigationTarget | null;
 }) {
   const groups = useMemo(
     () => buildTimelineGroups(payload, summaryIndex),
@@ -184,6 +187,18 @@ export function EvolutionTimelineViewer({
   const events = useMemo(
     () => groups.flatMap((group) => group.events),
     [groups],
+  );
+  const navigationEvent = useMemo(
+    () =>
+      navigationTarget?.commitSha
+        ? events.find(
+            (event) =>
+              event.commit.sha === navigationTarget.commitSha &&
+              (!navigationTarget.issueNumber ||
+                event.issue.issueNumber === navigationTarget.issueNumber),
+          ) || null
+        : null,
+    [events, navigationTarget],
   );
   const issueOptions = useMemo(
     () =>
@@ -202,7 +217,7 @@ export function EvolutionTimelineViewer({
     [groups],
   );
   const [selectedIssueNumber, setSelectedIssueNumber] = useState<number | null>(
-    null,
+    navigationEvent?.issue.issueNumber || null,
   );
   const filteredGroups = useMemo(
     () =>
@@ -218,7 +233,7 @@ export function EvolutionTimelineViewer({
     [filteredGroups],
   );
   const [selectedEventId, setSelectedEventId] = useState(
-    filteredEvents[0]?.id || "",
+    navigationEvent?.id || filteredEvents[0]?.id || "",
   );
   const selectedEvent =
     filteredEvents.find((event) => event.id === selectedEventId) ||
@@ -227,7 +242,14 @@ export function EvolutionTimelineViewer({
   const [expandedRationaleKey, setExpandedRationaleKey] = useState("");
   const [activeDetailTab, setActiveDetailTab] =
     useState<TimelineDetailTab>("discussion");
-  const [selectedPatchFile, setSelectedPatchFile] = useState("");
+  const [selectedPatchFile, setSelectedPatchFile] = useState(
+    () =>
+      navigationEvent?.commit.codeChanges.find(
+        (change) => change.filename === navigationTarget?.filePath,
+      )?.filename ||
+      navigationEvent?.commit.codeChanges[0]?.filename ||
+      "",
+  );
   const activePatch =
     selectedEvent?.commit.codeChanges.find(
       (change) => change.filename === selectedPatchFile,
@@ -247,6 +269,22 @@ export function EvolutionTimelineViewer({
     () => getTimelineRange(filteredGroups),
     [filteredGroups],
   );
+  const codeSnippetRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!navigationEvent) {
+      return;
+    }
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        codeSnippetRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    });
+  }, [navigationEvent]);
 
   const selectEvent = (eventId: string) => {
     setSelectedEventId(eventId);
@@ -706,7 +744,10 @@ export function EvolutionTimelineViewer({
               </div>
             </div>
 
-            <div className="min-w-0 p-5">
+            <div
+              ref={codeSnippetRef}
+              className="min-w-0 scroll-mt-4 p-5"
+            >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
                   Code Snippet

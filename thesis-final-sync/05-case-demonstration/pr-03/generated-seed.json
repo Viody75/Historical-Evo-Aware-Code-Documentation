@@ -1,0 +1,133 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-02T13:53:56.911Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true
+  },
+  "seeds": [
+    {
+      "changeId": "chg_0ilz7yh:comment-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0nm3u38",
+      "afterVersionId": "fv_16k4hur",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -1700,6 +1701,16 @@ export default async function build(",
+          "beforeStart": 1700,
+          "beforeEnd": 1705,
+          "afterStart": 1701,
+          "afterEnd": 1716,
+          "addedLines": 10,
+          "deletedLines": 0,
+          "evidenceRef": "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "afterSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "reason": "The patch only inserts or deletes comments, so it does not change runtime behavior.",
+      "relatedCommitIds": [
+        "064ee6835617c78920a241b9c52d93da715272e8"
+      ],
+      "evidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0ilz7yh:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0nm3u38",
+      "afterVersionId": "fv_16k4hur",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 1,
+          "header": "@@ -1700,6 +1701,16 @@ export default async function build(",
+          "beforeStart": 1700,
+          "beforeEnd": 1705,
+          "afterStart": 1701,
+          "afterEnd": 1716,
+          "addedLines": 10,
+          "deletedLines": 0,
+          "evidenceRef": "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts:hunk:1"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "afterSnippet": "routeTypesManifest,\n            path.join(distDir, 'types', 'root-params.d.ts')\n          )\n\n          // The TypeScript CLI type check includes every file in tsconfig,\n          // so types left behind by a stopped `next dev` would fail it after\n          // routes are moved or deleted. `next dev` writes below the\n          // configured `distDir`, which can differ from the build output with\n          // `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })\n\n      // Turbopack already handles conflicting app and page routes.",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "064ee6835617c78920a241b9c52d93da715272e8"
+      ],
+      "evidenceRefs": [
+        "patch:064ee6835617c78920a241b9c52d93da715272e8:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "changeId": "chg_0uhlrbf:statement-insert-delete",
+      "functionId": "fn_0v5580s",
+      "beforeVersionId": "fv_0sxsq4x",
+      "afterVersionId": "fv_05at1fw",
+      "functionName": "build",
+      "functionSignature": "export default async function build(",
+      "functionKind": "function",
+      "mappingStatus": "mapped",
+      "confidence": "high",
+      "detectionMethod": "unified_diff_header",
+      "affectedFile": "packages/next/src/build/index.ts",
+      "affectedHunks": [
+        {
+          "hunkIndex": 0,
+          "header": "@@ -1709,7 +1709,6 @@ export default async function build(",
+          "beforeStart": 1709,
+          "beforeEnd": 1715,
+          "afterStart": 1709,
+          "afterEnd": 1714,
+          "addedLines": 0,
+          "deletedLines": 1,
+          "evidenceRef": "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts:hunk:0"
+        }
+      ],
+      "evidenceScope": "diff_hunk",
+      "beforeSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n            lockDistDir: Boolean(config.experimental.lockDistDir),\n          })\n        })",
+      "afterSnippet": "// `output: 'export'`.\n          await removeStaleDevTypes({\n            distDirRoot: path.join(dir, config.distDirRoot),\n          })\n        })",
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "reason": "The patch inserts or deletes an ordinary statement, so its effect is local to the surrounding execution flow.",
+      "relatedCommitIds": [
+        "0812bab3efebb543d7f898ec19e4f84856ebe7c6"
+      ],
+      "evidenceRefs": [
+        "patch:0812bab3efebb543d7f898ec19e4f84856ebe7c6:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ]
+}

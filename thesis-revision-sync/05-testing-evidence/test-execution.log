@@ -1,0 +1,54 @@
+Execution date: 2026-12-01 Asia/Makassar
+Environment: Node.js v24.7.0; npm 11.5.1
+Command: env -u NODE_EXTRA_CA_CERTS -u NODE_USE_SYSTEM_CA npm run test:function-granularity
+
+PASS Test 01 - maps a single function modification and both patch sides
+PASS Test 02 - keeps multiple functions in one PR as separate instances
+PASS Test 03 - does not merge the same category across different functions
+PASS Test 04 - preserves a logical function ID across separate PRs
+PASS Test 05 - missing rationale remains patch evidence, not human intent
+PASS Test 06 - reports a possible rename as unresolved lineage
+PASS Test 07 - keeps configuration changes outside functions
+PASS Test 08 - removes invalid evidence and falls back to a real commit
+
+Summary: tests 8; pass 8; fail 0; skipped 0.
+
+Command: env -u NODE_EXTRA_CA_CERTS -u NODE_USE_SYSTEM_CA npx tsc --noEmit
+Result: PASS; exit code 0; no diagnostics.
+
+Command: env -u NODE_EXTRA_CA_CERTS -u NODE_USE_SYSTEM_CA npx eslint <modified source and test files>
+Result: PASS; exit code 0; no diagnostics.
+
+Command: env -u NODE_EXTRA_CA_CERTS -u NODE_USE_SYSTEM_CA npm run lint
+Result: PASS after excluding `.venv-evaluation/**`, which contains third-party JavaScript and is not application source.
+
+Command: env -u NODE_EXTRA_CA_CERTS -u NODE_USE_SYSTEM_CA npx next build --webpack
+Result: PASS; production compilation, TypeScript, page-data collection, and 7 static pages completed.
+
+Default Turbopack build note: the first sandbox run was blocked while binding an internal port. The escalated run then stopped on the existing `.venv-evaluation/bin/python` symlink pointing outside Turbopack's filesystem root. Webpack production build was executed successfully without modifying or deleting the user's virtual environment.
+
+Artifact validation: every JSON and CSV file under `thesis-revision-sync/` parsed successfully.
+
+Visualization smoke test:
+Command: start production server on port 3105, then request `/history-snapshots/vercel-next-js-2026-11-10T08-05-29-044Z`.
+Result: PASS. Server-rendered HTML contained `Function Evolution Explorer`, `Selected Change Instance`, `Function lineage timeline`, and `Deterministic · Post-revision`.
+
+Note: Node emitted MODULE_TYPELESS_PACKAGE_JSON warning during the test run. It does not change the test result and no package module mode was changed merely to suppress it.
+
+UI revision verification (2026-12-01 Asia/Makassar):
+- `npm run test:function-granularity`: PASS, 8/8 tests.
+- `npx tsc --noEmit`: PASS.
+- `npm run lint`: PASS.
+- `npx next build --webpack`: PASS.
+- Production HTTP smoke test: PASS. HTML contains `Function Change Explorer`,
+  `Mapped`, `Unresolved`, `Code history`, `Kronologi perubahan`, and
+  `Rationale perubahan`.
+- External LLM regeneration: PASS after explicit user authorization. The first
+  configured key was rejected; the configured replacement key completed with
+  HTTP 200. Saved output contains 28 function change instances, 4 lineages, and
+  36/36 change-contrast rows with change ID and rationale evidence metadata.
+- Database persistence: PASS; 60 RAG documents indexed.
+- Post-regeneration HTTP smoke test: PASS; the selected mapped change renders a
+  rationale and does not render the unavailable-rationale fallback.
+- Evaluation artifacts: NOT REGENERATED; their modification timestamps remain
+  the pre-revision baseline.

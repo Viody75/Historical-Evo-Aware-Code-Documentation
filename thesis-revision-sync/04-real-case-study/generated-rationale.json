@@ -1,0 +1,180 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_pre_revision_llm_output",
+    "generatedAt": "2026-11-10T08:07:11.200Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "whatChanged": [
+    {
+      "change": "Sort chunk items by module path (with id as fallback) instead of by module id.",
+      "rationale": "Because sorting previously used chunk item id which produced effectively random ordering across similar modules and reduced gzip locality. Therefore, gzip efficiency and similarity locality were negatively affected. Solution: the code now collects each chunk item's asset_ident path and sorts chunk item groups by (path, id) before emitting code.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "commit:08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "commit:80e0c204caccccd4b2c5c370ff799c25ac30644b",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs"
+      ],
+      "evidenceSource": "commit_message"
+    },
+    {
+      "change": "Extend CodeAndIds data to include module path (RcStr) and rename to CodeModuleIdsAndPaths; propagate new names through batch/group helpers and content APIs.",
+      "rationale": "Because the implementation needs each chunk item's module path to sort by path. Therefore, existing CodeAndIds lacked the path and related APIs could not provide path-based ordering. Solution: add a path field (RcStr) to the tuple, rename types/functions to CodeModuleIdsAndPaths and update batch_group/item helpers and exports.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Update Node.js and browser content emitters to iterate the new tuple shape and apply the new sort key.",
+      "rationale": "Because the emitted code previously destructured tuples of (id, code) and ordering was id-based. Therefore, the emission code was incompatible with the new tuple shape and did not perform path-based sorting. Solution: adjust loops to unpack (id, code, path) and apply sort_by_key((path.clone(), id.clone())) before emission.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Update tests and snapshots to reflect the new ordering and adjusted source map offsets.",
+      "rationale": "Because changing the emitted module ordering alters generated bundles and source map offsets. Therefore, existing snapshots/tests became mismatched. Solution: update test snapshots and the ReactRefreshLogBox test expected stack entries to match the new module ordering.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "commit:0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ],
+  "changeContrast": [
+    {
+      "change": "Comment insert/delete",
+      "significance": "None",
+      "group": "body.comments",
+      "before": "Patch only changes comments inside turbopack browser content emission code.",
+      "after": "Comments updated to explain sorting by module path for better gzip locality.",
+      "rationale": "Because the patch altered comment text. Therefore, runtime behavior is unchanged. Solution: update comments to document the new path-based sorting approach.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Statement update",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "Statements used previous tuple shapes and id-based lookups across multiple chunk-related files.",
+      "after": "Statements updated to include path fields, new helper names, and path-based sorting calls across the codebase and tests.",
+      "rationale": "Because the patch updates statements to handle path-aware tuples and renamed helpers. Therefore, call sites and data shapes needed adjustment to remain correct. Solution: update statements, function/type names, and call sites to the new CodeModuleIdsAndPaths shape and sorting behavior.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+        "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Loop condition",
+      "significance": "Medium",
+      "group": "body.conditions",
+      "before": "Loops iterated tuples of (id, code) emitting entries without path-aware sorting.",
+      "after": "Loops now iterate (id, code, path) and run a sort_by_key using path (and id fallback) before emission.",
+      "rationale": "Because the loop iteration shape and sort key were changed to support path-based grouping. Therefore, iteration and emission now use the extended tuple and apply the new ordering. Solution: modify loop destructuring and apply sort_by_key((path, id)).",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Statement insert/delete",
+      "significance": "Low",
+      "group": "body.statements",
+      "before": "Some code emitted module code in one order producing specific snapshot outputs.",
+      "after": "Statements were inserted/removed in generated outputs to reflect new ordering; snapshots updated accordingly.",
+      "rationale": "Because emission ordering changed. Therefore, generated snapshots and test outputs differ. Solution: update test snapshots and output files to match the new emitted ordering.",
+      "relatedCommitIds": [
+        "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Parameter insert/delete",
+      "significance": "Crucial",
+      "group": "declaration.parameters",
+      "before": "Function signatures and generated JS snapshots used previous parameter ordering/shape.",
+      "after": "A parameter was added to the emitted tuple (path), changing function parameter counts visible in snapshots.",
+      "rationale": "Because a path value was introduced into the tuple returned by item collection. Therefore, consumers and generated artifacts now include the extra parameter. Solution: include the path value in the tuple and update callers and snapshots to accept the extra parameter.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Parameter renaming",
+      "significance": "Medium",
+      "group": "declaration.parameters",
+      "before": "Some source-map or snapshot mappings used the prior parameter naming/offsets.",
+      "after": "Parameters were renamed in some source-map sections to align with new grouping and ordering.",
+      "rationale": "Because the patch renamed parameters in generated artifacts and source maps. Therefore, the mapping offsets and parameter names changed in snapshots. Solution: regenerate and update source maps and snapshots to reflect the new ordering and names.",
+      "relatedCommitIds": [
+        "0df634bbbdfd486d4d5397587a8f58a7850bcbbc"
+      ],
+      "evidenceRefs": [
+        "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ],
+  "warning": "Actual stored LLM output from before the function-granularity revision; retained for provenance and not reclassified as post-revision output."
+}

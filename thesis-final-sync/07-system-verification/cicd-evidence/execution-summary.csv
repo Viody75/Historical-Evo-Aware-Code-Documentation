@@ -1,0 +1,4 @@
+Kondisi dokumentasi,Pemicu merged PR,Test,Durasi test (ms),Build,Durasi build (ms),Dokumentasi,Durasi dokumentasi (ms),Isolasi jalur kritis,Status akhir
+Normal,PASS,PASS,592.88,PASS,99805.22,PASS,38.97,PASS,PASS
+Lambat,PASS,PASS,592.88,PASS,99805.22,PASS,3048.17,PASS,PASS_WITH_DOCUMENTATION_DELAY
+Gagal,PASS,PASS,592.88,PASS,99805.22,FAIL_EXPECTED,0.11,PASS,CORE_PASS_DOCUMENTATION_FAILED_AS_EXPECTED

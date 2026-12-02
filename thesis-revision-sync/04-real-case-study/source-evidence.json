@@ -1,0 +1,158 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_system_output",
+    "generatedAt": "2026-12-01T14:51:54.728Z",
+    "generator": "scripts/export-thesis-function-evidence.mjs",
+    "sourceSnapshotId": "vercel-next-js-2026-11-10T08-05-29-044Z",
+    "repository": "vercel/next.js",
+    "pullRequestNumber": 95065
+  },
+  "pullRequest": {
+    "ref": "issue:95065",
+    "url": "https://github.com/vercel/next.js/pull/95065",
+    "summary": "Sorting-by-ID was flagged as bad for g-zipping:\r\n\r\n> This sorts by chunk item id.\r\n> Tobias has been saying that this is bad, because it gzips worse\r\n> We should be sort by path, so that similar modules stay together. E.g. if you have many similar icon modules\r\n> Sorting by chunk item results in random order\r\n\r\nSwitched to sorting by path!"
+  },
+  "discussion": [
+    {
+      "ref": "issue_comment:4771868521",
+      "author": "github-actions[bot]",
+      "createdAt": "2026-06-22T18:56:53Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#issuecomment-4771868521",
+      "body": "<!-- __NEXT_TEST_REPORT_COMMENT__ -->\n## Tests Passed\n\n<!-- ## Failing test suites -->\nCommit: 0df634bbbdfd486d4d5397587a8f58a7850bcbbc\n"
+    },
+    {
+      "ref": "issue_comment:4771868691",
+      "author": "github-actions[bot]",
+      "createdAt": "2026-06-22T18:56:54Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#issuecomment-4771868691",
+      "body": "<!-- __NEXT_STATS_COMMENT__ -->\n## Stats cancelled\n\nCommit: 0df634bbbdfd486d4d5397587a8f58a7850bcbbc\n[View workflow run](https://github.com/vercel/next.js/actions/runs/27986153560)\n"
+    },
+    {
+      "ref": "review_comment:3455086844",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:01:13Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455086844",
+      "body": "Now this name doesn't make sense. `CodeModuleIdsAndAssetIdents`?"
+    },
+    {
+      "ref": "review_comment:3455088448",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:01:31Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455088448",
+      "body": "This is getting path through `AssetIdent`"
+    },
+    {
+      "ref": "review_comment:3455100599",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:03:48Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455100599",
+      "body": "Let's sort by path, and then the rest of the id.\n\nIf it's easy to add `Ord` to `AssetIdent` and get an asset ident here, do that, otherwise just produce tuples of `(path, id)`."
+    },
+    {
+      "ref": "review_comment:3455102149",
+      "author": "bgw",
+      "createdAt": "2026-06-22T20:04:05Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455102149",
+      "body": "Let's also sort this by path to get the same gzip benefits."
+    },
+    {
+      "ref": "review_comment:3455630630",
+      "author": "sampoder",
+      "createdAt": "2026-06-22T21:46:56Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455630630",
+      "body": "Fixed, changed to `CodeModuleIdsAndPaths`"
+    },
+    {
+      "ref": "review_comment:3455633309",
+      "author": "sampoder",
+      "createdAt": "2026-06-22T21:47:34Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633309",
+      "body": "Talked IRL - deriving `Ord` on `AssetIdent` is challenging because of `FileSystemPath`"
+    },
+    {
+      "ref": "review_comment:3455633958",
+      "author": "sampoder",
+      "createdAt": "2026-06-22T21:47:44Z",
+      "url": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633958",
+      "body": "https://github.com/vercel/next.js/pull/95065#discussion_r3455633309"
+    }
+  ],
+  "commits": [
+    {
+      "ref": "commit:08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "sha": "08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "message": "[turbopack] Sort modules in files by path not ID",
+      "url": "https://github.com/vercel/next.js/commit/08d64778402e73a9216b88ad71d3ca1cc1491e4e",
+      "patches": [
+        {
+          "ref": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+          "filename": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs"
+        },
+        {
+          "ref": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs",
+          "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/code_and_ids.rs"
+        },
+        {
+          "ref": "patch:08d64778402e73a9216b88ad71d3ca1cc1491e4e:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+          "filename": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs"
+        }
+      ]
+    },
+    {
+      "ref": "commit:80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "sha": "80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "message": "Add ID as a backup + fix name of method",
+      "url": "https://github.com/vercel/next.js/commit/80e0c204caccccd4b2c5c370ff799c25ac30644b",
+      "patches": [
+        {
+          "ref": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-browser/src/ecmascript/content.rs",
+          "filename": "turbopack/crates/turbopack-browser/src/ecmascript/content.rs"
+        },
+        {
+          "ref": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs",
+          "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/code_module_ids_and_paths.rs"
+        },
+        {
+          "ref": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/content.rs",
+          "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/content.rs"
+        },
+        {
+          "ref": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs",
+          "filename": "turbopack/crates/turbopack-ecmascript/src/chunk/mod.rs"
+        },
+        {
+          "ref": "patch:80e0c204caccccd4b2c5c370ff799c25ac30644b:turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs",
+          "filename": "turbopack/crates/turbopack-nodejs/src/ecmascript/node/content.rs"
+        }
+      ]
+    },
+    {
+      "ref": "commit:0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "sha": "0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "message": "Update tests",
+      "url": "https://github.com/vercel/next.js/commit/0df634bbbdfd486d4d5397587a8f58a7850bcbbc",
+      "patches": [
+        {
+          "ref": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:test/development/acceptance/ReactRefreshLogBox.test.ts",
+          "filename": "test/development/acceptance/ReactRefreshLogBox.test.ts"
+        },
+        {
+          "ref": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js",
+          "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js"
+        },
+        {
+          "ref": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map",
+          "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_0aldyki._.js.map"
+        },
+        {
+          "ref": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js",
+          "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js"
+        },
+        {
+          "ref": "patch:0df634bbbdfd486d4d5397587a8f58a7850bcbbc:turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map",
+          "filename": "turbopack/crates/turbopack-tests/tests/snapshot/basic/async_chunk_build/output/1do3_crates_turbopack-tests_tests_snapshot_basic_async_chunk_build_input_1a38y3r._.js.map"
+        }
+      ]
+    }
+  ]
+}

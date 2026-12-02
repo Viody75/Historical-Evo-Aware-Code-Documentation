@@ -1,0 +1,47 @@
+{
+  "artifactMetadata": {
+    "artifactType": "schema_illustration",
+    "note": "Ilustrasi kontrak; bukan keluaran kasus empiris. Kontrak aktual ada di app/history-viewer/types.ts."
+  },
+  "FunctionIdentity": {
+    "functionId": "fn_<stable-hash>",
+    "repository": "owner/repository",
+    "qualifiedName": "detected callable name",
+    "currentFilePath": "path/to/file"
+  },
+  "FunctionVersion": {
+    "versionId": "fv_<stable-hash>",
+    "functionId": "fn_<stable-hash>",
+    "commitSha": "full SHA",
+    "side": "before | after",
+    "signature": "detected signature",
+    "startLine": "number | null",
+    "endLine": "number | null",
+    "rangeSource": "signature_line | hunk_estimate | unavailable"
+  },
+  "FunctionChange": {
+    "changeId": "chg_<stable-hash>",
+    "functionId": "string | null",
+    "beforeVersionId": "string | null",
+    "afterVersionId": "string | null",
+    "identity": "FunctionIdentity | null",
+    "beforeVersion": "FunctionVersion | null",
+    "afterVersion": "FunctionVersion | null",
+    "pullRequestNumber": "number",
+    "commitSha": "string",
+    "filePath": "string",
+    "mappingStatus": "mapped | outside_function | unresolved",
+    "confidence": "high | medium | low | unresolved",
+    "affectedHunks": "FunctionPatchHunk[]",
+    "evidenceRefs": "string[]"
+  },
+  "FunctionLineage": {
+    "functionId": "fn_<stable-hash>",
+    "identity": "FunctionIdentity",
+    "firstSeenAt": "ISO timestamp",
+    "lastSeenAt": "ISO timestamp",
+    "pullRequestNumbers": "number[]",
+    "versions": "FunctionVersion[]",
+    "changes": "FunctionChange[]"
+  }
+}

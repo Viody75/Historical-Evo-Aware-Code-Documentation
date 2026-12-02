@@ -1,0 +1,163 @@
+{
+  "artifactMetadata": {
+    "artifactType": "actual_final_research_state",
+    "generatedAt": "2026-12-01T17:44:09.749Z",
+    "sourceSnapshotId": "vercel-next-js-2026-12-01T17-09-21-464Z",
+    "repository": "vercel/next.js",
+    "sourceVersion": "b2bcec66fc5ed1496c2d564f7fd3bc04d506aa83",
+    "sourceVersionMeaning": "Git base commit; the final implementation also includes the current uncommitted working-tree changes.",
+    "noExternalAcquisitionPerformed": true,
+    "model": "gpt-5-mini"
+  },
+  "note": "Actual stored structured output after validation.",
+  "issueNumber": 101978,
+  "background": "next build now fails early (before compiling) with a clear error when NODE_ENV=development is set and the build isn't opted into development builds. Previously builds could compile then fail during prerendering with confusing runtime errors due to a mismatch between inlined NODE_ENV and the runtime value. The change requires removing NODE_ENV from the environment that runs next build, or opting into a development build with experimental.allowDevelopmentBuild.",
+  "discussionNarratives": [
+    {
+      "narrative": "Reviewer suggested broadening the check beyond only 'development' because NODE_ENV can be other non-standard values; the author experimented with normalizing non-standard values and then iterated to restrict failure to the 'development' case after discussing tradeoffs about other non-standard values and prerendering behavior.",
+      "outcome": "Decision: fail early only when NODE_ENV==='development' (unless experimental.allowDevelopmentBuild is enabled); other non-standard values keep the existing warning or earlier behavior.",
+      "participants": [
+        "bgw",
+        "lukesandberg"
+      ],
+      "evidenceRefs": [
+        "review_comment:4669330347",
+        "review_comment:4669351666",
+        "review_comment:4688694506"
+      ],
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "4c2121488153dae33806167fc2c618f20320f45e"
+      ]
+    }
+  ],
+  "whatChanged": [
+    {
+      "change": "Fail next build early when NODE_ENV=development and experimental.allowDevelopmentBuild is not enabled.",
+      "rationale": "Because a runtime NODE_ENV of 'development' can make modules read development builds at runtime while the bundles were compiled with NODE_ENV='production', causing duplicate runtimes (e.g. two copies of React) and prerender failures. Therefore, continuing the build leads to inconsistent compiled vs runtime behavior and confusing prerender errors. Solution: detect NODE_ENV==='development' during next build and throw a specific error (err.code='NON_STANDARD_NODE_ENV_BUILD') to stop the build before compiling unless experimental.allowDevelopmentBuild is enabled.",
+      "relatedCommitIds": [
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+      ],
+      "evidenceRefs": [
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/index.ts",
+        "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:packages/next/src/build/index.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "CLI: consider NON_STANDARD_NODE_ENV_BUILD a build-fatal error and print it consistently.",
+      "rationale": "Because build now throws an error with code 'NON_STANDARD_NODE_ENV_BUILD' for non-opted-in development NODE_ENV. Therefore the CLI must treat that error like other build-fatal errors to present a clear message and exit code. Solution: include 'NON_STANDARD_NODE_ENV_BUILD' in next-build's error code list so the CLI prints the error and exits.",
+      "relatedCommitIds": [
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb"
+      ],
+      "evidenceRefs": [
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/cli/next-build.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Docs: update non-standard NODE_ENV guidance and environment-variables docs to describe failing behavior and remediation.",
+      "rationale": "Because the build behavior changed to fail early when NODE_ENV=development (and earlier variants normalized or warned for other non-standard values), users need clear guidance. Therefore, docs and error message content must explain that NODE_ENV in the environment running next build can cause failure and how to fix or opt into development builds. Solution: update errors/non-standard-node-env.mdx and environment-variables.mdx to explain the failure, recommend removing NODE_ENV from the build environment, and document experimental.allowDevelopmentBuild and --debug-prerender.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "fa157cd61fb930255035a0becf34669a78142aed",
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "4c2121488153dae33806167fc2c618f20320f45e",
+        "148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:errors/non-standard-node-env.mdx",
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:errors/non-standard-node-env.mdx",
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:errors/non-standard-node-env.mdx",
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:docs/01-app/02-guides/environment-variables.mdx",
+        "patch:148ad9a82e4bf0ba069276ea8cefcf6c356f0b6b:errors/non-standard-node-env.mdx"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "getDefineEnv comment and behavior updates to reflect failing/allowed cases.",
+      "rationale": "Because builds must inline NODE_ENV for bundles and the runtime value must match that assumption; failing early for development (unless allowed) changes the constraints on runtime values. Therefore the define-env logic and its documentation/comments need to reflect that 'test' is preserved and development builds are opt-in while other cases may warn. Solution: update comments in getDefineEnv to explain that next build fails early for development (or preserves 'test') when development builds aren't allowed.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "fa157cd61fb930255035a0becf34669a78142aed",
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "4c2121488153dae33806167fc2c618f20320f45e"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/define-env.ts",
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:packages/next/src/build/define-env.ts",
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:packages/next/src/build/define-env.ts",
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:packages/next/src/build/define-env.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    },
+    {
+      "change": "Tests: add and update E2E tests covering failing-before-compile for NODE_ENV=development, preserving test, and non-standard value behaviors.",
+      "rationale": "Because the runtime failure mode and CLI behavior changed, existing tests had to be updated and new tests added to assert early failure for development, allow test, and keep/give warnings for other non-standard values. Therefore tests and fixtures were added/modified to assert new exit codes, messages, and absence/presence of prerendered output. Solution: add test/production/app-dir/build-node-env-development suite and update non-standard-node-env-warning e2e tests to assert the new failure behaviors.",
+      "relatedCommitIds": [
+        "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9",
+        "fa157cd61fb930255035a0becf34669a78142aed",
+        "062fc1dea1bda16790fb3c3c5dd344f072ed8fcb",
+        "4c2121488153dae33806167fc2c618f20320f45e"
+      ],
+      "evidenceRefs": [
+        "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+        "patch:fa157cd61fb930255035a0becf34669a78142aed:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+        "patch:4c2121488153dae33806167fc2c618f20320f45e:test/production/app-dir/build-node-env-development/build-node-env-development.test.ts",
+        "patch:062fc1dea1bda16790fb3c3c5dd344f072ed8fcb:test/e2e/non-standard-node-env-warning/non-standard-node-env-warning.test.ts"
+      ],
+      "evidenceSource": "patch_excerpt"
+    }
+  ],
+  "changeContrastExample": {
+    "changeId": "chg_1nv8ls5:comment-insert-delete",
+    "functionId": "fn_0v5580s",
+    "beforeVersionId": "fv_1fyqydz",
+    "afterVersionId": "fv_183jnly",
+    "functionName": "build",
+    "functionSignature": "export default async function build(",
+    "functionKind": "function",
+    "mappingStatus": "mapped",
+    "confidence": "high",
+    "detectionMethod": "unified_diff_header",
+    "affectedFile": "packages/next/src/build/index.ts",
+    "affectedHunks": [
+      {
+        "hunkIndex": 0,
+        "header": "@@ -1218,6 +1218,24 @@ export default async function build(",
+        "beforeStart": 1218,
+        "beforeEnd": 1223,
+        "afterStart": 1218,
+        "afterEnd": 1241,
+        "addedLines": 18,
+        "deletedLines": 0,
+        "evidenceRef": "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts:hunk:0"
+      }
+    ],
+    "evidenceScope": "diff_hunk",
+    "beforeSnippet": ")\n      loadedConfig = config\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+    "afterSnippet": ")\n      loadedConfig = config\n\n      // Without `experimental.allowDevelopmentBuild` (which `--debug-prerender`\n      // also enables), the bundles inline `process.env.NODE_ENV` as\n      // 'production'. Keeping 'development' at runtime would make modules that\n      // read it at runtime load development builds next to the production\n      // ones (e.g. two copies of React), which fails during prerendering. Use\n      // 'production' for the rest of the build and its workers instead.\n      if (\n        process.env.NODE_ENV === 'development' &&\n        !config.experimental.allowDevelopmentBuild\n      ) {\n        Log.warn(\n          `\"NODE_ENV\" is set to \"development\", but \\`next build\\` creates a production build by default. Using NODE_ENV=production for this build. ` +\n            `Remove NODE_ENV from your environment and \\`.env*\\` files, or enable \\`experimental.allowDevelopmentBuild\\` to create a development build. ` +\n            `Read more: https://nextjs.org/docs/messages/non-standard-node-env`\n        )\n        Object.assign(process.env, { NODE_ENV: 'production' })\n      }\n\n      // Resolve selective build paths now that the page extensions are known.\n      const debugBuildPaths = debugBuildPathsPatterns\n        ? await (async () => {",
+    "change": "Comment insert/delete",
+    "significance": "None",
+    "group": "body.comments",
+    "before": "build() did not contain an explanatory comment about why NODE_ENV may be forced to production during next build.",
+    "after": "build() now has a comment explaining that when experimental.allowDevelopmentBuild is not enabled, bundles inline NODE_ENV as 'production' and keeping 'development' at runtime causes modules to disagree and can fail prerendering; therefore the build uses production for the rest of the build/workers.",
+    "rationale": "Because keeping a mismatched runtime NODE_ENV (development) while the bundles are built for production can load development artifacts alongside production ones and break prerendering. Therefore, add an explanatory comment in build() describing why runtime NODE_ENV may be coerced to production. Solution: insert the explanatory comment above the NODE_ENV handling logic in build().",
+    "relatedCommitIds": [
+      "ab296f8b66a993a32e86e3b0272eacf9fcb02bc9"
+    ],
+    "evidenceRefs": [
+      "patch:ab296f8b66a993a32e86e3b0272eacf9fcb02bc9:packages/next/src/build/index.ts"
+    ],
+    "evidenceSource": "patch_excerpt",
+    "rationaleEvidenceRefs": [
+      "review_comment:4669330347",
+      "review_comment:4688694506"
+    ],
+    "rationaleEvidenceSource": "discussion",
+    "rationaleEvidenceScope": "diff_hunk"
+  }
+}

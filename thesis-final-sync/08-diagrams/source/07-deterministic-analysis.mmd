@@ -1,0 +1,7 @@
+flowchart LR
+  P[Patch lines] --> M[Counts and metrics]
+  P --> T[Rule-based change type]
+  T --> S[Significance rule]
+  M --> Z[Weighted change size]
+  S --> Seed[Deterministic seed]
+  Z --> Seed

@@ -1,0 +1,8 @@
+erDiagram
+  REPOSITORIES ||--o{ SNAPSHOTS : owns
+  REPOSITORIES ||--o{ ISSUES : owns
+  ISSUES ||--o{ DISCUSSION_ENTRIES : has
+  REPOSITORIES ||--o{ COMMITS : owns
+  COMMITS ||--o{ CODE_CHANGES : has
+  SNAPSHOTS ||--o{ ISSUE_SUMMARIES : stores
+  SNAPSHOTS ||--o{ RAG_DOCUMENTS : indexes

@@ -1,0 +1,7 @@
+flowchart LR
+  U[Researcher/browser] --> N[Next.js UI and API]
+  N --> I[Ingestion and analysis services]
+  I --> FS[(Snapshot filesystem)]
+  I --> DB[(PostgreSQL)]
+  I --> GH[GitHub REST API]
+  I --> AI[OpenAI Responses API]

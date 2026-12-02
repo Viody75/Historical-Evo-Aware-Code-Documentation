@@ -1,0 +1,17 @@
+Test ID,Status,Evidence,Notes
+TC-01,PASS,tests/function-granularity.test.ts,node:test passed
+TC-02,PASS,tests/function-granularity.test.ts,node:test passed
+TC-03,PASS,tests/function-granularity.test.ts,node:test passed
+TC-04,PASS,tests/function-granularity.test.ts,node:test passed
+TC-05,PASS,tests/function-granularity.test.ts,node:test passed
+TC-06,PASS,tests/function-granularity.test.ts,node:test passed
+TC-07,PASS,tests/function-granularity.test.ts,node:test passed
+TC-08,PASS,tests/function-granularity.test.ts,node:test passed
+TC-09,PASS,tests/function-granularity.test.ts,node:test passed
+TC-10,PASS,thesis-final-sync/07-system-verification/final-data-audit.json,All exported boolean assertions true
+TC-11,PASS,npx tsc --noEmit,Exit code 0
+TC-12,PASS,npm run lint,Exit code 0
+TC-13,PASS,npm run build -- --webpack,Next.js 16.2.4 production build completed
+TC-14,NOT_EXECUTED,.github/workflows/historical-autodocs.yml,"Workflow is installed in source, but no external GitHub-hosted run was authorized"
+TC-15,PASS,07-system-verification/cicd-evidence/summary.json,Local normal/slow/failed suite completed; production delivery remains out of scope
+TC-16,PASS,scripts/run-final-rationale-evaluation.mjs; evaluation-configuration.json,Explicit roberta-large evaluation completed without lexical fallback

@@ -1,0 +1,7 @@
+flowchart TD
+  G[Generated narrative + refs] --> A{Reference in allow-list?}
+  A -->|yes| S[Retain with scope]
+  A -->|no| F[Fallback commit/issue ref + inferred]
+  S --> V[Validated structure]
+  F --> V
+  V --> H[Human semantic verification still required]
